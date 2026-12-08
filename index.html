@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Agua">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230a0f1e'/%3E%3Cg transform='translate(256,256)'%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='%233b9eff' opacity='.2'/%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='none' stroke='%233b9eff' stroke-width='18'/%3E%3Crect x='-38' y='-140' width='76' height='30' rx='8' fill='%233b9eff' opacity='.6'/%3E%3Crect x='-24' y='-170' width='48' height='36' rx='8' fill='%233b9eff' opacity='.4'/%3E%3Cpath d='M-105,60 Q-105,140 0,140 Q105,140 105,60' fill='%233b9eff' opacity='.45'/%3E%3Ccircle cx='-28' cy='40' r='10' fill='%23ffffff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230a0f1e'/%3E%3Cg transform='translate(256,256)'%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='%233b9eff' opacity='.2'/%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='none' stroke='%233b9eff' stroke-width='18'/%3E%3Crect x='-38' y='-140' width='76' height='30' rx='8' fill='%233b9eff' opacity='.6'/%3E%3Crect x='-24' y='-170' width='48' height='36' rx='8' fill='%233b9eff' opacity='.4'/%3E%3Cpath d='M-105,60 Q-105,140 0,140 Q105,140 105,60' fill='%233b9eff' opacity='.45'/%3E%3Ccircle cx='-28' cy='40' r='10' fill='%23ffffff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="icons/agua.svg">
+  <link rel="apple-touch-icon" href="icons/agua.svg">
   <link rel="manifest" href="manifest.json">
   <title>Agua 💧</title>
   <style>
@@ -198,6 +198,7 @@
 .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-grid input{min-width:0}.ob-field input:focus-visible,.ob-field select:focus-visible{outline:2px solid #7bc8ff;outline-offset:2px}
 .day-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(94vw,460px);max-height:85vh;padding:20px;margin:auto;overflow:auto}.day-dialog::backdrop{background:#0009}.day-dialog input{color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px;max-width:100%}.day-dialog label{display:block;color:var(--muted);margin-bottom:6px}.edit-entry{display:grid;grid-template-columns:auto minmax(55px,1fr) auto auto;align-items:center;gap:5px;margin-bottom:8px}.edit-entry button{min-height:44px;background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:6px}.edit-entry span{font-size:11px;color:var(--muted)}.day-button{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit}.chart-day{background:none;border:0;color:var(--text);cursor:pointer;min-width:28px;padding:0}.bar-chart{overflow-x:auto}.day-dialog .btn-sheet-primary{width:100%}
 .setting-details{border-bottom:1px solid var(--border);padding:8px 0}.setting-details .ob-field{margin-bottom:10px}.setting-details .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.milestone-note{background:#19332e;border-radius:12px;padding:12px;margin:8px 0;color:#b1f3da;text-align:center;font-size:14px}.milestone-note strong{display:block;font-size:16px;margin-bottom:4px}body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}.header{padding-top:calc(1rem + env(safe-area-inset-top,0px))}#onboarding{padding-top:calc(2rem + env(safe-area-inset-top,0px))}.sheet-inner{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -289,7 +290,7 @@
       <button class="btn-add-c" onclick="addCustom()">+ Agregar</button>
     </div>
 
-    </details><p id="streak-compact" class="compact-remaining"></p><div class="share-row">
+    </details><p id="streak-compact" class="compact-remaining"></p><div id="milestone-note" class="milestone-note" role="status" hidden></div><div class="share-row">
       <button class="btn-share" onclick="shareDay()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         Compartir mi día
@@ -338,7 +339,7 @@
 <div id="settings-sheet">
   <div class="sheet-inner">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">Ajustes</div>
+    <div class="sheet-title">Ajustes</div><div id="install-section" hidden><button id="install-app" class="btn-sheet-secondary" onclick="installAgua()">Instalar Agua</button><p id="install-help" class="goal-note" hidden></p></div>
     <div class="setting-row">
       <div><div class="setting-lbl">Nombre</div></div>
       <div class="setting-val" id="set-name-val">—</div>
@@ -380,6 +381,7 @@
 // ═══════════════════════════════════════════════
 const K_LOG     = 'hydro_log_v3';
 const K_PROFILE = 'hydro_profile_v3';
+const K_MILESTONES="hydro_milestones_v1";
 const K_GOALS = 'hydro_goals_v1';
 function goals(){try{return JSON.parse(localStorage.getItem(K_GOALS))||{}}catch{return {}}}
 function goalFor(k){return goals()[k] || (getProfile()||{}).goal || 2700}
@@ -485,6 +487,15 @@ function finishSimple(){
 function quickAmounts(){return (getProfile()||{}).quick||[250,350,500];}
 function reminderPrefs(){return (getProfile()||{}).reminder||{start:'09:00',end:'20:00',gap:60};}
 function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · cada '+r.gap+' min';}
+let installPrompt=null;
+function installedAgua(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();if(section.hidden)return;document.getElementById('install-help').hidden=true;}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
+window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();});
+async function installAgua(){if(installPrompt){const p=installPrompt;installPrompt=null;await p.prompt();await p.userChoice;refreshInstall();return;}const help=document.getElementById('install-help');help.hidden=false;help.textContent=/iPad|iPhone|iPod/.test(navigator.userAgent)?'En Safari, toca Compartir y luego Añadir a pantalla de inicio.':'Abre el menú de tu navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio, si está disponible.';}
+const MILESTONES=[7,30,100];
+function awardedMilestones(){try{const v=JSON.parse(localStorage.getItem(K_MILESTONES));return Array.isArray(v)?v.filter(n=>MILESTONES.includes(n)):[];}catch{return [];}}
+function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+' días de constancia';note.append(title,document.createTextNode('Un pequeño hábito que ya forma parte de tu día.'));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -494,6 +505,7 @@ function startApp(){
   document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl||900} ml`;
   freezeGoals();
   refreshPreferences();
+  refreshInstall();
   render();
   updateGreeting();
   initReminders();
@@ -734,6 +746,7 @@ function addWater(ml){
   if(before<goal&&after>=goal&&!celebrationShown){
     celebrationShown=true;
     document.getElementById('undo-text').textContent=ml+' ml · Meta alcanzada';
+    celebrateMilestone();
   }
   return true;
 }
@@ -924,7 +937,7 @@ function exportData(){
   const p=getProfile()||{};
   const export_obj={
     exported_at: new Date().toISOString(),
-    app: 'Hydration Tracker', schema_version:2,
+    app: 'Hydration Tracker', schema_version:3, milestones:awardedMilestones(),
     profile:{
       name: p.name,
       daily_goal_ml: p.goal,
@@ -980,7 +993,7 @@ function importData(event){
  const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end&&[30,60,90,120,180].includes(r.gap)?r:{start:'09:00',end:'20:00',gap:60};
  const profile={name:typeof p.name==='string'?p.name.slice(0,100):'',goal:p.daily_goal_ml,bottleMl:p.bottle_ml,quick,reminder};
  if(!confirm('Importar '+Object.keys(newLog).length+' días? Se reemplazará el historial actual.'))return;
- const keys=[K_LOG,K_GOALS,K_PROFILE],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
+ const keys=[K_LOG,K_GOALS,K_PROFILE,K_MILESTONES],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));localStorage.setItem(K_MILESTONES,JSON.stringify(Array.isArray(parsed.milestones)?parsed.milestones.filter(n=>MILESTONES.includes(n)):[]));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
  lastUndo=null;document.getElementById('undo-bar').hidden=true;document.getElementById('settings-sheet').classList.remove('show');startApp();renderHistory();alert('Historial restaurado.');
  }catch(err){alert('No se pudo importar la copia: '+err.message);}finally{event.target.value='';}
  };reader.onerror=()=>{alert('No se pudo leer la copia.');event.target.value='';};reader.readAsText(file);
@@ -1148,6 +1161,7 @@ function openSettings(){
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
   quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;document.getElementById('set-rem-gap').value=r.gap;
+  refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
 }
 function saveSettings(){
@@ -1170,7 +1184,7 @@ function saveSettings(){
 }
 function resetAll(){
   if(!confirm('¿Segura? Esto borra todo tu historial y perfil.')) return;
-  for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF])localStorage.removeItem(k); location.reload();
+  for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF,K_MILESTONES])localStorage.removeItem(k); location.reload();
 }
 document.getElementById('settings-sheet').addEventListener('click',function(e){
   if(e.target===this) this.classList.remove('show');
