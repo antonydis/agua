@@ -2,13 +2,15 @@
 
 A lightweight, local-first hydration tracker for your bottle, with optional NFC shortcuts. No account or backend.
 
-## V1.2 (development preview)
+## V1.3 (development preview)
 
 - Two-step optional personalization; editable suggested goal and inline scientific explanation.
 - One-tap bottle logging, duplicate-tap protection, undo and non-blocking goal feedback.
 - Weekly history with consistent calendar-period statistics, historical goals and day editing.
 - Three customizable quick amounts and configurable reminder hours/inactivity interval.
 - Versioned JSON backups with validation and entry timestamps, compatible with earlier exports within supported ranges.
+- Install action in Settings with platform-specific fallback instructions, standalone icon and safe-area support.
+- Non-blocking 7, 30 and 100 consecutive goal-day milestones, awarded once and included in backups.
 - Offline app shell after a successful online visit and service-worker installation.
 
 ## Hydration estimate
@@ -34,3 +36,7 @@ Data stays in browser localStorage. Existing historical days are assigned the go
 Test fresh setup and existing data migration; duplicate taps and undo; offline reopening after first online load; weekly and longer date filters; editing an unlogged past day; personalized quick buttons and reminder schedule; valid and invalid backup imports; Android and iOS PWA/NFC behavior. Browser/device validation is required before production deployment.
 
 MIT license.
+
+## Cloudflare Pages deployment
+
+Connect this GitHub repository in Cloudflare Pages, set the production branch to main, framework preset None, no build command and output directory ".". Enable preview deployments for development branches. Cloudflare also recommends Workers Builds for new Git-connected projects. Keep the existing GitHub Pages origin available for exports during migration. Browser storage and installed PWAs are origin-specific; users must export/import and reinstall on the new origin, and update NFC URLs. Do not merge until browser and mobile validation is complete.
