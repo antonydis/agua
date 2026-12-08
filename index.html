@@ -196,6 +196,7 @@
 #app{max-width:480px;margin:auto}.header{padding-top:1rem}.view{padding:1rem 1.25rem}.greeting-card{display:none}.ring-wrap{margin:.25rem 0 .8rem}.ring-wrap svg{width:170px;height:170px}.ring-pct{font-size:30px}.ring-sub{font-size:13px;color:#a6b8d0}.btn-main{color:#081524;margin-bottom:.5rem}.compact-remaining{text-align:center;color:#a6b8d0;font-size:14px;margin:.4rem 0 .8rem}.undo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#19332e;padding:8px 12px;border-radius:12px;margin-bottom:10px}.undo-bar button{min-height:44px;background:transparent;border:0;color:#8aebc8;font:inherit;cursor:pointer}.custom-details summary,details summary{cursor:pointer;min-height:44px;padding:10px 0;color:#a6b8d0}.custom-row input{min-width:0}.btn-settings{width:44px;height:44px}.nav-btn{min-height:44px}:root{--muted:#a6b8d0;--hint:#879ab4}button:focus-visible,summary:focus-visible{outline:2px solid #7bc8ff;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .goal-explanation{border:1px solid var(--border);border-radius:12px;padding:0 12px}.goal-explanation summary{color:#7bc8ff;font-size:14px}.goal-explanation p,.goal-note{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}.goal-explanation .goal-source{font-size:11px;overflow-wrap:anywhere}
 .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-grid input{min-width:0}.ob-field input:focus-visible,.ob-field select:focus-visible{outline:2px solid #7bc8ff;outline-offset:2px}
+.day-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(94vw,460px);max-height:85vh;padding:20px;margin:auto;overflow:auto}.day-dialog::backdrop{background:#0009}.day-dialog input{color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px;max-width:100%}.day-dialog label{display:block;color:var(--muted);margin-bottom:6px}.edit-entry{display:grid;grid-template-columns:auto minmax(55px,1fr) auto auto;align-items:center;gap:5px;margin-bottom:8px}.edit-entry button{min-height:44px;background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:6px}.edit-entry span{font-size:11px;color:var(--muted)}.day-button{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit}.chart-day{background:none;border:0;color:var(--text);cursor:pointer;min-width:28px;padding:0}.bar-chart{overflow-x:auto}.day-dialog .btn-sheet-primary{width:100%}
 </style>
 </head>
 <body>
@@ -302,13 +303,13 @@
 
   <!-- HISTORY -->
   <div id="view-history" class="view">
-    <p class="hist-title">Historial completo</p>
+    <p class="hist-title">Tu progreso</p><button class="btn-sheet-secondary" onclick="openDay(todayKey())">Consultar o corregir un día</button>
 
     <div class="hist-summary">
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-days">0</div><div class="hist-sum-lbl">días registrados</div></div>
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-streak">0</div><div class="hist-sum-lbl">mejor racha</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-days">0</div><div class="hist-sum-lbl">días del período</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-streak">0</div><div class="hist-sum-lbl">mejor racha del período</div></div>
       <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-pct">0%</div><div class="hist-sum-lbl">días con meta</div></div>
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-avg">0</div><div class="hist-sum-lbl">promedio diario</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-avg">0</div><div class="hist-sum-lbl">promedio por día registrado</div></div>
     </div>
 
     <div class="hist-chart-wrap">
@@ -322,7 +323,7 @@
     </div>
 
     <div class="hist-filter-row">
-      <button class="btn-filter active" onclick="setHistFilter(14,this)">14 días</button>
+      <button class="btn-filter active" onclick="setHistFilter(7,this)">7 días</button>
       <button class="btn-filter" onclick="setHistFilter(30,this)">30 días</button>
       <button class="btn-filter" onclick="setHistFilter(90,this)">3 meses</button>
       <button class="btn-filter" onclick="setHistFilter(0,this)">Todo</button>
@@ -367,6 +368,7 @@
   </div>
 </div>
 
+<dialog id="day-dialog" class="day-dialog"><div class="sheet-title">Registro del día</div><label for="edit-date">Fecha</label><input id="edit-date" type="date" onchange="if(validDay(this.value)){selectedDay=this.value;renderDay();}else{this.value=selectedDay;}"><p id="edit-total" class="compact-remaining"></p><div id="edit-list"></div><div class="custom-row"><input id="edit-amount" type="number" min="1" max="5000" placeholder="Cantidad (ml)" aria-label="Cantidad en ml"><button class="btn-add-c" onclick="addPast()">Agregar</button></div><button class="btn-sheet-primary" onclick="document.getElementById('day-dialog').close()">Listo</button></dialog>
 <!-- off-screen share canvas -->
 <div id="share-canvas-wrap"><canvas id="share-canvas" width="1080" height="1080"></canvas></div>
 
@@ -875,7 +877,7 @@ function render(){
 // ═══════════════════════════════════════════════
 //  HISTORY — filtro variable, historial completo
 // ═══════════════════════════════════════════════
-let histDays=14;
+let histDays=7;
 
 function setHistFilter(days,btn){
   histDays=days;
@@ -884,76 +886,44 @@ function setHistFilter(days,btn){
   renderHistory();
 }
 
-function renderHistory(){
-  const p=getProfile(); const goal=p?p.goal:2700;
-  const data=allData();
-  const allKeys=Object.keys(data).sort().reverse();
-
-  // Summary stats
-  const totalDays=allKeys.length;
-  const goalDays=allKeys.filter(k=>(data[k]||[]).reduce((s,e)=>s+e.ml,0)>=goalFor(k)).length;
-  const avgTotal=totalDays>0
-    ?Math.round(allKeys.reduce((s,k)=>(data[k]||[]).reduce((ss,e)=>ss+e.ml,0)+s,0)/totalDays):0;
-  document.getElementById('hist-sum-days').textContent=totalDays;
-  document.getElementById('hist-sum-streak').textContent=calcBestStreak();
-  document.getElementById('hist-sum-pct').textContent=totalDays>0?Math.round(goalDays/totalDays*100)+'%':'0%';
-  document.getElementById('hist-sum-avg').textContent=avgTotal>=1000?(avgTotal/1000).toFixed(1).replace('.',',')+' L':avgTotal+' ml';
-
-  // Bar chart — last N days (or all)
-  const chartDays = histDays===0 ? Math.min(allKeys.length, 60) : histDays;
-  const days=[];
-  for(let i=chartDays-1;i>=0;i--){
-    const d=new Date(); d.setDate(d.getDate()-i);
-    const k=dateKey(d);
-    const entries=data[k]||[];
-    const total=entries.reduce((s,e)=>s+e.ml,0);
-    days.push({k,total,date:d});
-  }
-  document.getElementById('hist-chart-label').textContent=
-    histDays===0?`Todo el historial (${chartDays} días mostrados)`:`Últimos ${chartDays} días`;
-
-  const maxVal=Math.max(...days.map(d=>d.total),goal,1);
-  document.getElementById('bar-chart').innerHTML=days.map(d=>{
-    const hp=d.total>0?Math.round((d.total/maxVal)*100):0;
-    const done=d.total>=goalFor(d.k);
-    const isToday=d.k===todayKey();
-    const lbl=d.date.toLocaleDateString('es-CA',{weekday:'short'}).replace('.','');
-    return `<div class="bar-col">
-      <div class="bar-outer"><div class="bar-inner ${done?'done':''}" style="height:${hp}%"></div></div>
-      <div class="bar-day" style="${isToday?'color:var(--blue);font-weight:700':''}">${lbl}</div>
-    </div>`;
-  }).join('');
-
-  // Day list
-  const listKeys = histDays===0 ? allKeys : allKeys.slice(0, histDays);
-  const list=document.getElementById('hist-list');
-  if(listKeys.length===0){
-    list.innerHTML='<div class="hist-empty">Sin historial aún. ¡Empezá a registrar!</div>';
-    return;
-  }
-  list.innerHTML=listKeys.map(k=>{
-    const entries=data[k]||[];
-    const goal=goalFor(k);
-    const total=entries.reduce((s,e)=>s+e.ml,0);
-    const pct=Math.min(100,Math.round((total/goal)*100));
-    const done=total>=goal;
-    const isToday=k===todayKey();
-    const date=new Date(k+'T12:00:00');
-    const label=date.toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
-    return `<div class="hist-day">
-      <div class="hist-day-header">
-        <span class="hist-day-date">${isToday?'Hoy — ':''}${label}</span>
-        <span class="hist-day-total ${done?'done':''}">${total.toLocaleString('es')} ml</span>
-      </div>
-      <div class="hist-bar-bg"><div class="hist-bar-fill ${done?'done':''}" style="width:${pct}%"></div></div>
-      <div class="hist-meta">
-        <span>${pct}% de ${goal.toLocaleString('es')} ml</span>
-        <span>${done?'✅ Meta lograda':'⏳ En progreso'}</span>
-      </div>
-    </div>`;
-  }).join('');
+function periodKeys(data){
+ const end=todayKey(), keys=Object.keys(data).filter(k=>k<=end).sort();
+ if(histDays===0&&!keys.length)return [];
+ const start=new Date();start.setDate(start.getDate()-(histDays||1)+1);
+ if(histDays===0){const first=new Date(keys[0]+'T12:00:00');start.setTime(first.getTime());}
+ const result=[];for(let d=new Date(start);dateKey(d)<=end;d.setDate(d.getDate()+1))result.push(dateKey(d));return result;
 }
-
+function totalFor(data,k){return (data[k]||[]).reduce((s,e)=>s+e.ml,0)}
+function renderHistory(){
+ const data=allData(), keys=periodKeys(data), recorded=keys.filter(k=>(data[k]||[]).length);
+ const achieved=keys.filter(k=>totalFor(data,k)>=goalFor(k)).length;
+ let best=0,streak=0;for(const k of keys){streak=totalFor(data,k)>=goalFor(k)?streak+1:0;best=Math.max(best,streak);}
+ const avg=recorded.length?Math.round(recorded.reduce((s,k)=>s+totalFor(data,k),0)/recorded.length):0;
+ document.getElementById('hist-sum-days').textContent=keys.length;
+ document.getElementById('hist-sum-streak').textContent=best;
+ document.getElementById('hist-sum-pct').textContent=achieved+'/'+keys.length;
+ document.getElementById('hist-sum-avg').textContent=avg>=1000?(avg/1000).toFixed(1).replace('.',',')+' L':avg+' ml';
+ const chartKeys=keys.slice(-60);
+ document.getElementById('hist-chart-label').textContent=histDays===0?'Últimos '+chartKeys.length+' días del historial':'Últimos '+histDays+' días';
+ const max=Math.max(1,...chartKeys.map(k=>Math.max(totalFor(data,k),goalFor(k))));
+ document.getElementById('bar-chart').innerHTML=chartKeys.map(k=>{
+ const t=totalFor(data,k),done=t>=goalFor(k),date=new Date(k+'T12:00:00'),lbl=chartKeys.length<=7?date.toLocaleDateString('es',{weekday:'short'}):date.getDate()+'/'+(date.getMonth()+1);
+ return '<button type="button" class="bar-col chart-day" onclick="openDay(\''+k+'\')" aria-label="'+k+': '+t+' ml"><div class="bar-outer"><div class="bar-inner '+(done?'done':'')+'" style="height:'+Math.round(t/max*100)+'%"></div></div><div class="bar-day">'+lbl+'</div></button>';
+ }).join('');
+ const list=document.getElementById('hist-list');list.innerHTML=keys.slice().reverse().map(k=>{
+ const t=totalFor(data,k),g=goalFor(k),pct=Math.min(100,Math.round(t/g*100)),done=t>=g;
+ const label=new Date(k+'T12:00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
+ return '<button type="button" class="hist-day day-button" onclick="openDay(\''+k+'\')"><div class="hist-day-header"><span class="hist-day-date">'+(k===todayKey()?'Hoy · ':'')+label+'</span><span class="hist-day-total '+(done?'done':'')+'">'+t+' ml ›</span></div><div class="hist-bar-bg"><div class="hist-bar-fill '+(done?'done':'')+'" style="width:'+pct+'%"></div></div><div class="hist-meta"><span>'+pct+'% de '+g+' ml</span><span>'+(done?'Meta lograda':t?'Registrado':'Sin registro')+'</span></div></button>';
+ }).join('')||'<p class="hist-empty">Todavía no hay registros.</p>';
+}
+let selectedDay=null;
+function validDay(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='1900-01-01'&&k<=todayKey()&&dateKey(new Date(k+'T12:00:00'))===k;}
+function openDay(k){if(!validDay(k))return;selectedDay=k;document.getElementById('edit-date').max=todayKey();document.getElementById('edit-date').value=k;document.getElementById('day-dialog').showModal();renderDay();}
+function renderDay(){const entries=allData()[selectedDay]||[], list=document.getElementById('edit-list');list.replaceChildren();document.getElementById('edit-total').textContent=totalFor(allData(),selectedDay)+' ml registrados';for(const [i,e] of entries.entries()){
+ const row=document.createElement('div');row.className='edit-entry';const amount=document.createElement('input');amount.type='number';amount.min=1;amount.max=5000;amount.value=e.ml;amount.setAttribute('aria-label','Cantidad en ml del registro '+(i+1));const time=document.createElement('span');time.textContent=e.time||'';const save=document.createElement('button');save.textContent='Guardar';save.onclick=()=>{if(!amount.reportValidity()||!amount.value)return;changeDay(i,Number(amount.value));};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar este registro?'))changeDay(i,null);};row.append(time,amount,save,del);list.append(row);}
+}
+function changeDay(i,ml){const d=allData(),arr=d[selectedDay]||[];if(!arr[i])return;if(ml===null)arr.splice(i,1);else arr[i].ml=ml;d[selectedDay]=arr;saveAll(d);render();renderHistory();renderDay();}
+function addPast(){const field=document.getElementById('edit-amount');if(!field.value||!field.reportValidity())return;const d=allData(),g=goals();if(!g[selectedDay])g[selectedDay]=goalFor(selectedDay);localStorage.setItem(K_GOALS,JSON.stringify(g));const now=new Date();const ts=selectedDay===todayKey()?now.getTime():new Date(selectedDay+'T12:00:00').getTime();const arr=d[selectedDay]||[];let unique=ts;while(arr.some(e=>e.ts===unique))unique++;arr.push({ml:Number(field.value),time:selectedDay===todayKey()?now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}):'12:00',ts:unique});d[selectedDay]=arr;saveAll(d);field.value='';render();renderHistory();renderDay();}
 // ═══════════════════════════════════════════════
 //  EXPORT JSON
 // ═══════════════════════════════════════════════
