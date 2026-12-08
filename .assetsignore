@@ -4,3 +4,5 @@ wrangler.jsonc
 .github/
 README.md
 LICENSE
+.wrangler/
+node_modules/
