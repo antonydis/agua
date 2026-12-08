@@ -197,6 +197,7 @@
 .goal-explanation{border:1px solid var(--border);border-radius:12px;padding:0 12px}.goal-explanation summary{color:#7bc8ff;font-size:14px}.goal-explanation p,.goal-note{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}.goal-explanation .goal-source{font-size:11px;overflow-wrap:anywhere}
 .setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-grid input{min-width:0}.ob-field input:focus-visible,.ob-field select:focus-visible{outline:2px solid #7bc8ff;outline-offset:2px}
 .day-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(94vw,460px);max-height:85vh;padding:20px;margin:auto;overflow:auto}.day-dialog::backdrop{background:#0009}.day-dialog input{color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px;max-width:100%}.day-dialog label{display:block;color:var(--muted);margin-bottom:6px}.edit-entry{display:grid;grid-template-columns:auto minmax(55px,1fr) auto auto;align-items:center;gap:5px;margin-bottom:8px}.edit-entry button{min-height:44px;background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:6px}.edit-entry span{font-size:11px;color:var(--muted)}.day-button{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit}.chart-day{background:none;border:0;color:var(--text);cursor:pointer;min-width:28px;padding:0}.bar-chart{overflow-x:auto}.day-dialog .btn-sheet-primary{width:100%}
+.setting-details{border-bottom:1px solid var(--border);padding:8px 0}.setting-details .ob-field{margin-bottom:10px}.setting-details .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -279,9 +280,9 @@
 
     <p id="remaining-compact" class="compact-remaining" aria-live="polite"></p><div id="undo-bar" class="undo-bar" hidden><span id="undo-text" role="status"></span><button onclick="undoLast()">Deshacer</button></div>
     <div class="quick-row">
-      <button class="btn-quick" onclick="addWater(250)">☕ 250</button>
-      <button class="btn-quick" onclick="addWater(350)">🥛 350</button>
-      <button class="btn-quick" onclick="addWater(500)">🍶 500</button>
+      <button class="btn-quick" id="quick-0" onclick="addWater(quickAmounts()[0])">+ 250 ml</button>
+      <button class="btn-quick" id="quick-1" onclick="addWater(quickAmounts()[1])">+ 350 ml</button>
+      <button class="btn-quick" id="quick-2" onclick="addWater(quickAmounts()[2])">+ 500 ml</button>
     </div>
     <details class="custom-details"><summary>Otra cantidad</summary><div class="custom-row">
       <input type="number" id="custom-inp" placeholder="Otra cantidad (ml)" min="1" max="5000" inputmode="decimal">
@@ -344,12 +345,13 @@
     </div>
     <div class="setting-row">
       <div><div class="setting-lbl">Meta diaria</div><div class="setting-sub">ml de agua</div></div>
-      <input class="setting-input" type="number" id="set-goal" min="500" max="6000" step="100">
+      <input class="setting-input" type="number" id="set-goal" min="500" max="6000" step="1">
     </div>
     <div class="setting-row">
       <div><div class="setting-lbl">Botella principal</div><div class="setting-sub">ml del botón grande</div></div>
-      <input class="setting-input" type="number" id="set-bottle" min="50" max="3000" step="50">
+      <input class="setting-input" type="number" id="set-bottle" min="50" max="3000" step="1">
     </div>
+    <details class="setting-details"><summary>Cantidades rápidas</summary><div class="setup-grid"><div class="ob-field"><label for="set-quick-0">Botón 1 (ml)</label><input id="set-quick-0" type="number" min="1" max="5000" step="1"></div><div class="ob-field"><label for="set-quick-1">Botón 2 (ml)</label><input id="set-quick-1" type="number" min="1" max="5000" step="1"></div><div class="ob-field"><label for="set-quick-2">Botón 3 (ml)</label><input id="set-quick-2" type="number" min="1" max="5000" step="1"></div></div></details>
     <div class="setting-row">
       <div><div class="setting-lbl">Recordatorios</div><div class="setting-sub" id="notif-status-sub">9am–8pm si no registraste</div></div>
       <button class="btn-toggle" id="btn-notif-toggle" onclick="toggleNotifications()">Activar</button>
@@ -357,7 +359,7 @@
     <div class="notif-note" id="notif-note" style="display:none">
       Las notificaciones funcionan mejor con la app abierta o recién minimizada. Con la app totalmente cerrada, Chrome decide cuándo revisar — puede tardar varias horas en lugar de exactamente cada hora.
     </div>
-    <button class="btn-sheet-secondary" onclick="testNotification()" style="margin-top:8px">🔔 Probar notificación ahora</button>
+    <details class="setting-details"><summary>Horario de recordatorios</summary><div class="setup-grid"><div class="ob-field"><label for="set-rem-start">Desde (hora)</label><input id="set-rem-start" type="time"></div><div class="ob-field"><label for="set-rem-end">Hasta (hora)</label><input id="set-rem-end" type="time"></div></div><div class="ob-field"><label for="set-rem-gap">Tiempo sin registrar</label><select id="set-rem-gap"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option><option value="180">3 horas</option></select></div><button class="btn-sheet-secondary" onclick="testNotification()">Probar notificación</button></details>
     <div class="sheet-actions">
       <button class="btn-sheet-primary" onclick="saveSettings()">Guardar cambios</button>
       <button class="btn-sheet-secondary" onclick="exportData()">⬇ Exportar historial (JSON)</button>
@@ -480,6 +482,9 @@ function finishSimple(){
 // ═══════════════════════════════════════════════
 //  APP INIT
 // ═══════════════════════════════════════════════
+function quickAmounts(){return (getProfile()||{}).quick||[250,350,500];}
+function reminderPrefs(){return (getProfile()||{}).reminder||{start:'09:00',end:'20:00',gap:60};}
+function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · cada '+r.gap+' min';}
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -488,6 +493,7 @@ function startApp(){
     new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl||900} ml`;
   freezeGoals();
+  refreshPreferences();
   render();
   updateGreeting();
   initReminders();
@@ -529,11 +535,7 @@ async function initReminders(){
   // Limpieza de una vez: una versión anterior calculaba la clave de hora en
   // UTC en lugar de hora local, lo que pudo guardar un K_LAST_NOTIF que ya
   // no corresponde a la hora real y bloquea avisos silenciosamente.
-  const storedHourKey = localStorage.getItem(K_LAST_NOTIF);
-  if(storedHourKey && storedHourKey !== currentHourKey()){
-    localStorage.removeItem(K_LAST_NOTIF);
-  }
-
+  if(!Number.isFinite(Number(localStorage.getItem(K_LAST_NOTIF))))localStorage.removeItem(K_LAST_NOTIF);
   try{
     swRegistration = await navigator.serviceWorker.register('./service-worker.js');
   }catch(e){ console.warn('Service worker no se pudo registrar:', e); }
@@ -548,14 +550,14 @@ async function initReminders(){
 
   updateNotifToggleUI();
 
-  if(notifEnabled() && Notification.permission === 'granted'){
+  if(notifEnabled() && 'Notification' in window && Notification.permission === 'granted'){
     startHourlyCheck();
     registerPeriodicSync();
   }
 
   // Chequeo inmediato al abrir/reabrir la app — cubre el caso de que
   // estuvo cerrada y se reabre dentro de la ventana horaria
-  if(notifEnabled() && Notification.permission === 'granted'){
+  if(notifEnabled() && 'Notification' in window && Notification.permission === 'granted'){
     checkReminderNow(false);
   }
 }
@@ -589,23 +591,14 @@ function currentHourKey(){
 }
 
 function checkReminderNow(fromSW){
-  if(!notifEnabled()||!('Notification' in window)||Notification.permission!=='granted')return;
-  const latest=Math.max(0,...todayEntries().map(e=>Number(e.ts)||0));if(Date.now()-latest<3600000)return;
-  const hour = new Date().getHours();
-  if(hour < REM_START_HOUR || hour >= REM_END_HOUR) return;
-
-  const hourKey = currentHourKey();
-  if(localStorage.getItem(K_LAST_NOTIF) === hourKey) return; // ya avisamos esta hora
-
-  const p = getProfile();
-  if(!p) return;
-  const total = todayEntries().reduce((s,e)=>s+e.ml,0);
-  if(total >= p.goal) return; // ya cumplió, no molestar
-
-  localStorage.setItem(K_LAST_NOTIF, hourKey);
-  fireNotification(p, total);
+ if(!notifEnabled()||!('Notification' in window)||Notification.permission!=='granted')return;
+ const p=getProfile();if(!p)return;const r=reminderPrefs(),now=new Date(),minute=now.getHours()*60+now.getMinutes(),clock=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+ if(minute<clock(r.start)||minute>=clock(r.end))return;
+ const latest=Math.max(0,...todayEntries().map(e=>Number(e.ts)||0)),last=Number(localStorage.getItem(K_LAST_NOTIF))||0;
+ if(now.getTime()-Math.max(latest,last)<r.gap*60000)return;
+ const total=todayEntries().reduce((s,e)=>s+e.ml,0);if(total>=p.goal)return;
+ localStorage.setItem(K_LAST_NOTIF,String(now.getTime()));fireNotification(p,total);
 }
-
 function fireNotification(p, total){
   const remaining = Math.max(0, p.goal - total);
   const title = '💧 Hora de hidratarte';
@@ -663,7 +656,7 @@ async function toggleNotifications(){
   // Notificación de confirmación
   if(swRegistration){
     swRegistration.showNotification('💧 Recordatorios activados', {
-      body: `Te avisaremos entre ${REM_START_HOUR}am y ${REM_END_HOUR-12}pm si no registrás agua.`,
+      body: 'Usaremos el horario y el intervalo que elijas en Ajustes.',
       icon: PWA_ICON,
       tag: 'water-reminder-setup',
     });
@@ -931,14 +924,15 @@ function exportData(){
   const p=getProfile()||{};
   const export_obj={
     exported_at: new Date().toISOString(),
-    app: 'Hydration Tracker',
+    app: 'Hydration Tracker', schema_version:2,
     profile:{
       name: p.name,
       daily_goal_ml: p.goal,
       bottle_ml: p.bottleMl,
       sex: p.sex,
       weight_kg: p.weight,
-      height_cm: p.height
+      height_cm: p.height,
+      activity: p.activity,quick:quickAmounts(),reminder:reminderPrefs()
     },
     daily_log: {}
   };
@@ -949,7 +943,7 @@ function exportData(){
       total_ml: entries.reduce((s,e)=>s+e.ml,0),
       goal_ml: goalFor(k),
       goal_reached: entries.reduce((s,e)=>s+e.ml,0)>=goalFor(k),
-      entries: entries.map(e=>({time:e.time,ml:e.ml}))
+      entries: entries.map(e=>({time:e.time,ml:e.ml,ts:e.ts}))
     };
   });
   const blob=new Blob([JSON.stringify(export_obj,null,2)],{type:'application/json'});
@@ -967,90 +961,29 @@ function exportData(){
 //  IMPORT JSON
 // ═══════════════════════════════════════════════
 function importData(event){
-  const file = event.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e){
-    let parsed;
-    try{
-      parsed = JSON.parse(e.target.result);
-    }catch(err){
-      alert('El archivo no es un JSON válido. Asegurate de elegir el archivo exportado desde esta misma app.');
-      event.target.value='';
-      return;
-    }
-
-    if(!parsed.profile || !parsed.daily_log){
-      alert('Este archivo no tiene el formato esperado (falta "profile" o "daily_log"). ¿Es un export de esta app?');
-      event.target.value='';
-      return;
-    }
-
-    const existingProfile = getProfile();
-    const existingDays = Object.keys(allData()).length;
-    const incomingDays = Object.keys(parsed.daily_log).length;
-
-    let warningMsg = `Vas a importar ${incomingDays} día(s) de historial`;
-    if(parsed.profile.name) warningMsg += ` del perfil "${parsed.profile.name}"`;
-    warningMsg += '.\n\n';
-
-    if(existingProfile || existingDays > 0){
-      warningMsg += `Esto VA A REEMPLAZAR tu perfil actual${existingProfile?` ("${existingProfile.name}")`:''} y los ${existingDays} día(s) que ya tenés guardados en este navegador.\n\n¿Confirmás que querés sobrescribir todo con el archivo importado?`;
-    } else {
-      warningMsg += '¿Confirmás la importación?';
-    }
-
-    if(!confirm(warningMsg)){
-      event.target.value='';
-      return;
-    }
-
-    // Reconstruir perfil
-    const prof = parsed.profile;
-    const newProfile = {
-      name: prof.name || 'Sin nombre',
-      goal: prof.daily_goal_ml || 2700,
-      bottleMl: prof.bottle_ml || 900,
-      sex: prof.sex || null,
-      weight: prof.weight_kg || null,
-      height: prof.height_cm || null,
-      activity: prof.activity || '1.2'
-    };
-    saveProfile(newProfile);
-
-    // Reconstruir historial — el export no guarda 'ts' (timestamp único),
-    // así que lo regeneramos a partir de la fecha del día + hora de texto,
-    // o con un valor sintético creciente si no se puede parsear la hora.
-    const newLog = {};
-    Object.keys(parsed.daily_log).forEach(dayKey=>{
-      const dayData = parsed.daily_log[dayKey];
-      const entries = (dayData.entries || []).map((e, idx)=>{
-        let ts;
-        const parsedTime = parseTimeStringToTs(dayKey, e.time);
-        ts = parsedTime !== null ? parsedTime : (new Date(dayKey+'T12:00:00').getTime() + idx);
-        return { ml: e.ml, time: e.time || '--:--', ts };
-      });
-      newLog[dayKey] = entries;
-    });
-    saveAll(newLog);
-    const importedGoals={};for(const k of Object.keys(newLog)){const g=Number(parsed.daily_log[k].goal_ml);importedGoals[k]=Number.isFinite(g)&&g>0?g:newProfile.goal;}localStorage.setItem(K_GOALS,JSON.stringify(importedGoals));
-
-    celebrationShown = false;
-    document.getElementById('settings-sheet').classList.remove('show');
-    event.target.value='';
-
-    alert(`¡Listo! Se importaron ${incomingDays} día(s) de historial para "${newProfile.name}".`);
-
-    // Si el onboarding estaba visible (caso "empezar de cero"), saltamos
-    // directo a la app ya con los datos restaurados.
-    startApp();
-  };
-  reader.onerror = function(){
-    alert('No se pudo leer el archivo. Intentá de nuevo.');
-    event.target.value='';
-  };
-  reader.readAsText(file);
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ const parsed=JSON.parse(reader.result),p=parsed.profile,logs=parsed.daily_log,valid=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+ if(!p||!logs||typeof logs!=='object'||Array.isArray(logs)||!valid(p.daily_goal_ml,500,6000)||!valid(p.bottle_ml,50,3000))throw Error('Perfil o historial inválido');
+ const newLog={},newGoals={};
+ for(const [k,d] of Object.entries(logs)){
+ if(!validDay(k)||!d||!Array.isArray(d.entries))throw Error('Fecha o registros inválidos');
+ const used=new Set();newLog[k]=d.entries.map((e,i)=>{
+ if(!e||!valid(e.ml,1,5000)||typeof e.time!=='string'||e.time.length>32||/[<>]/.test(e.time))throw Error('Cantidad u hora inválida');
+ const parsedTs=parseTimeStringToTs(k,e.time);let ts=Number.isSafeInteger(e.ts)&&e.ts>0&&e.ts<=Date.now()?e.ts:(parsedTs??new Date(k+'T12:00:00').getTime())+i;while(used.has(ts))ts++;used.add(ts);return {ml:e.ml,time:e.time,ts};
+ });newGoals[k]=valid(d.goal_ml,500,6000)?d.goal_ml:p.daily_goal_ml;
+ }
+ const quick=Array.isArray(p.quick)&&p.quick.length===3&&p.quick.every(v=>valid(v,1,5000))?p.quick:[250,350,500];
+ const r=p.reminder,clock=v=>typeof v==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
+ const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end&&[30,60,90,120,180].includes(r.gap)?r:{start:'09:00',end:'20:00',gap:60};
+ const profile={name:typeof p.name==='string'?p.name.slice(0,100):'',goal:p.daily_goal_ml,bottleMl:p.bottle_ml,quick,reminder};
+ if(!confirm('Importar '+Object.keys(newLog).length+' días? Se reemplazará el historial actual.'))return;
+ const keys=[K_LOG,K_GOALS,K_PROFILE],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
+ lastUndo=null;document.getElementById('undo-bar').hidden=true;document.getElementById('settings-sheet').classList.remove('show');startApp();renderHistory();alert('Historial restaurado.');
+ }catch(err){alert('No se pudo importar la copia: '+err.message);}finally{event.target.value='';}
+ };reader.onerror=()=>{alert('No se pudo leer la copia.');event.target.value='';};reader.readAsText(file);
 }
 
 // Intenta convertir "14:32" (formato de hora local guardado en el export)
@@ -1214,16 +1147,21 @@ function openSettings(){
   document.getElementById('set-name-val').textContent=p.name||'—';
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
+  quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;document.getElementById('set-rem-gap').value=r.gap;
   document.getElementById('settings-sheet').classList.add('show');
 }
 function saveSettings(){
   const p=getProfile()||{};
   if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
+  const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
+  const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
+  p.quick=fields.map(f=>Number(f.value));p.reminder={start,end,gap:Number(document.getElementById('set-rem-gap').value)};
   freezeGoals();
   p.goal=Math.min(6000,Math.max(500,parseInt(document.getElementById('set-goal').value)||2700));
   p.bottleMl=Math.min(3000,Math.max(50,parseInt(document.getElementById('set-bottle').value)||900));
   const g=goals();g[todayKey()]=p.goal;localStorage.setItem(K_GOALS,JSON.stringify(g));
   saveProfile(p);
+  refreshPreferences();
   document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl} ml`;
   document.getElementById('settings-sheet').classList.remove('show');
   celebrationShown=false;
