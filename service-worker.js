@@ -15,16 +15,17 @@
 //    que es mucho más preciso (cada hora en punto) — esa es la vía más
 //    confiable mientras tengas la app abierta o minimizada recientemente.
 
-const CACHE_NAME = 'agua-v1';
+const CACHE_NAME = 'agua-v1.3';
+const CORE=['./','./index.html','./manifest.json','./icons/agua.svg'];
 const VENTANA_INICIO = 9;   // 9am
 const VENTANA_FIN = 20;     // 8pm
 
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('agua-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 
 // ── Periodic Background Sync ──────────────────────────────
@@ -60,16 +61,7 @@ async function checkAndNotify() {
     // Hay una pestaña/PWA con contexto — le pedimos que chequee y decida
     allClients[0].postMessage({ type: 'CHECK_REMINDER' });
   } else {
-    // No hay contexto vivo — mostramos un recordatorio genérico igual,
-    // mejor pecar de avisar de más que de no avisar.
-    await self.registration.showNotification('💧 Hora de hidratarte', {
-      body: 'No has registrado agua en un rato. ¡Tomate un momento!',
-      icon: ICON_DATA_URI,
-      badge: ICON_DATA_URI,
-      tag: 'water-reminder',
-      renotify: true,
-      vibrate: [200, 100, 200],
-    });
+    // Without verified current state, do not send a potentially false reminder.
   }
 }
 
@@ -101,3 +93,5 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 const ICON_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230a0f1e'/%3E%3Cg transform='translate(256,256)'%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='%233b9eff' opacity='.2'/%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='none' stroke='%233b9eff' stroke-width='18'/%3E%3Crect x='-38' y='-140' width='76' height='30' rx='8' fill='%233b9eff' opacity='.6'/%3E%3Crect x='-24' y='-170' width='48' height='36' rx='8' fill='%233b9eff' opacity='.4'/%3E%3Cpath d='M-105,60 Q-105,140 0,140 Q105,140 105,60' fill='%233b9eff' opacity='.45'/%3E%3Ccircle cx='-28' cy='40' r='10' fill='%23ffffff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E";
+
+self.addEventListener('fetch',event=>{const req=event.request;const url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin||!url.pathname.startsWith(new URL(self.registration.scope).pathname))return;if(req.mode==='navigate'){event.respondWith(fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE_NAME).then(c=>c.put('./index.html',copy)).catch(()=>{});}return res;}).catch(()=>caches.match('./index.html')));return;}if(CORE.some(p=>new URL(p,self.registration.scope).pathname===url.pathname))event.respondWith(caches.match(req).then(cached=>cached||fetch(req)));});

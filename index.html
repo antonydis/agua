@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Agua">
   <meta name="theme-color" content="#0a0f1e">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230a0f1e'/%3E%3Cg transform='translate(256,256)'%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='%233b9eff' opacity='.2'/%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='none' stroke='%233b9eff' stroke-width='18'/%3E%3Crect x='-38' y='-140' width='76' height='30' rx='8' fill='%233b9eff' opacity='.6'/%3E%3Crect x='-24' y='-170' width='48' height='36' rx='8' fill='%233b9eff' opacity='.4'/%3E%3Cpath d='M-105,60 Q-105,140 0,140 Q105,140 105,60' fill='%233b9eff' opacity='.45'/%3E%3Ccircle cx='-28' cy='40' r='10' fill='%23ffffff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%230a0f1e'/%3E%3Cg transform='translate(256,256)'%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='%233b9eff' opacity='.2'/%3E%3Cellipse cx='0' cy='60' rx='105' ry='80' fill='none' stroke='%233b9eff' stroke-width='18'/%3E%3Crect x='-38' y='-140' width='76' height='30' rx='8' fill='%233b9eff' opacity='.6'/%3E%3Crect x='-24' y='-170' width='48' height='36' rx='8' fill='%233b9eff' opacity='.4'/%3E%3Cpath d='M-105,60 Q-105,140 0,140 Q105,140 105,60' fill='%233b9eff' opacity='.45'/%3E%3Ccircle cx='-28' cy='40' r='10' fill='%23ffffff' opacity='.4'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="icons/agua.svg">
+  <link rel="apple-touch-icon" href="icons/agua.svg">
   <link rel="manifest" href="manifest.json">
   <title>Agua 💧</title>
   <style>
@@ -192,124 +192,32 @@
 
     /* ── SHARE CARD (off-screen canvas) ── */
     #share-canvas-wrap{position:fixed;left:-9999px;top:0;pointer-events:none}
-  </style>
+  [hidden]{display:none!important}
+#app{max-width:480px;margin:auto}.header{padding-top:1rem}.view{padding:1rem 1.25rem}.greeting-card{display:none}.ring-wrap{margin:.25rem 0 .8rem}.ring-wrap svg{width:170px;height:170px}.ring-pct{font-size:30px}.ring-sub{font-size:13px;color:#a6b8d0}.btn-main{color:#081524;margin-bottom:.5rem}.compact-remaining{text-align:center;color:#a6b8d0;font-size:14px;margin:.4rem 0 .8rem}.undo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#19332e;padding:8px 12px;border-radius:12px;margin-bottom:10px}.undo-bar button{min-height:44px;background:transparent;border:0;color:#8aebc8;font:inherit;cursor:pointer}.custom-details summary,details summary{cursor:pointer;min-height:44px;padding:10px 0;color:#a6b8d0}.custom-row input{min-width:0}.btn-settings{width:44px;height:44px}.nav-btn{min-height:44px}:root{--muted:#a6b8d0;--hint:#879ab4}button:focus-visible,summary:focus-visible{outline:2px solid #7bc8ff;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.goal-explanation{border:1px solid var(--border);border-radius:12px;padding:0 12px}.goal-explanation summary{color:#7bc8ff;font-size:14px}.goal-explanation p,.goal-note{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}.goal-explanation .goal-source{font-size:11px;overflow-wrap:anywhere}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-grid input{min-width:0}.ob-field input:focus-visible,.ob-field select:focus-visible{outline:2px solid #7bc8ff;outline-offset:2px}
+.day-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(94vw,460px);max-height:85vh;padding:20px;margin:auto;overflow:auto}.day-dialog::backdrop{background:#0009}.day-dialog input{color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px;max-width:100%}.day-dialog label{display:block;color:var(--muted);margin-bottom:6px}.edit-entry{display:grid;grid-template-columns:auto minmax(55px,1fr) auto auto;align-items:center;gap:5px;margin-bottom:8px}.edit-entry button{min-height:44px;background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:6px}.edit-entry span{font-size:11px;color:var(--muted)}.day-button{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit}.chart-day{background:none;border:0;color:var(--text);cursor:pointer;min-width:28px;padding:0}.bar-chart{overflow-x:auto}.day-dialog .btn-sheet-primary{width:100%}
+.setting-details{border-bottom:1px solid var(--border);padding:8px 0}.setting-details .ob-field{margin-bottom:10px}.setting-details .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.milestone-note{background:#19332e;border-radius:12px;padding:12px;margin:8px 0;color:#b1f3da;text-align:center;font-size:14px}.milestone-note strong{display:block;font-size:16px;margin-bottom:4px}body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}.header{padding-top:calc(1rem + env(safe-area-inset-top,0px))}#onboarding{padding-top:calc(2rem + env(safe-area-inset-top,0px))}.sheet-inner{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+</style>
 </head>
 <body>
 
 <!-- ══ ONBOARDING ══ -->
-<div id="onboarding">
-  <div class="ob-wrap">
-    <div class="ob-step active" id="ob-step-0">
-      <div class="ob-dots"><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
-      <div class="ob-eyebrow">Bienvenida</div>
-      <div class="ob-title">Tu tracker de hidratación personalizado</div>
-      <div class="ob-sub">En 3 pasos calculamos cuánta agua necesitás exactamente, según tu cuerpo.</div>
-      <div class="ob-fields">
-        <div class="ob-field">
-          <label>¿Cómo te llamás?</label>
-          <input type="text" id="ob-name" placeholder="Tu nombre" autocomplete="off" inputmode="text">
-        </div>
-      </div>
-      <button class="btn-ob" onclick="obNext(0)">Continuar →</button>
-      <button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">¿Ya usabas la app? Restaurar desde un backup</button>
-      <input type="file" id="import-file-input-ob" accept="application/json,.json" style="display:none" onchange="importData(event)">
-    </div>
-
-    <div class="ob-step" id="ob-step-1">
-      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
-      <div class="ob-eyebrow">Tu cuerpo</div>
-      <div class="ob-title">Datos para calcular tu meta</div>
-      <div class="ob-sub">Usamos una estimación basada en 35 ml/kg ajustada por sexo y actividad física.</div>
-      <div class="ob-fields">
-        <div class="ob-field">
-          <label>Sexo biológico</label>
-          <div class="ob-sex-row">
-            <button class="sex-btn" id="sex-f" onclick="selectSex('F')">Femenino</button>
-            <button class="sex-btn" id="sex-m" onclick="selectSex('M')">Masculino</button>
-          </div>
-        </div>
-        <div class="ob-field">
-          <label>Peso (kg)</label>
-          <input type="number" id="ob-weight" placeholder="ej. 65" min="30" max="250" inputmode="decimal">
-        </div>
-        <div class="ob-field">
-          <label>Altura (cm)</label>
-          <input type="number" id="ob-height" placeholder="ej. 165" min="100" max="220" inputmode="decimal">
-        </div>
-        <div class="ob-field">
-          <label>Nivel de actividad</label>
-          <select id="ob-activity">
-            <option value="1.0">Sedentario (oficina, poco movimiento)</option>
-            <option value="1.1">Ligero (caminar, actividad ocasional)</option>
-            <option value="1.2" selected>Moderado (ejercicio 3x semana)</option>
-            <option value="1.4">Activo (ejercicio diario o trabajo físico)</option>
-            <option value="1.6">Muy activo (atleta o trabajo muy físico)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn-ob" onclick="obNext(1)">Calcular mi meta →</button>
-      <button class="btn-ob-ghost" onclick="obBack(1)">← Volver</button>
-    </div>
-
-    <div class="ob-step" id="ob-step-2">
-      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div><div class="ob-dot"></div></div>
-      <div class="ob-eyebrow">Tu meta calculada</div>
-      <div class="ob-title">¡Perfecto, <span class="ob-name-display" id="ob-name-show"></span>!</div>
-      <div class="ob-result">
-        <div class="ob-result-val" id="ob-result-val">2 500</div>
-        <div class="ob-result-unit">ml por día</div>
-        <div class="ob-result-desc" id="ob-result-desc"></div>
-        <div class="ob-result-breakdown" id="ob-result-breakdown"></div>
-      </div>
-      <div class="ob-sub" style="margin-bottom:1rem">Podés ajustar esta meta en cualquier momento desde ajustes ⚙️</div>
-      <button class="btn-ob" onclick="obNext(2)">Usar esta meta →</button>
-      <button class="btn-ob-ghost" onclick="obBack(2)">← Recalcular</button>
-    </div>
-
-    <div class="ob-step" id="ob-step-3">
-      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div><div class="ob-dot"></div></div>
-      <div class="ob-eyebrow">Tu recipiente</div>
-      <div class="ob-title">¿Qué usás para tomar agua?</div>
-      <div class="ob-sub">El botón principal registrará esta cantidad.</div>
-      <div class="ob-bottle-row">
-        <div class="bottle-opt sel" id="bopt-900" onclick="selectBottle(900)">
-          <div class="bottle-opt-left"><span class="bottle-opt-emoji">🫙</span><div><div class="bottle-opt-name">Botella grande</div><div class="bottle-opt-ml">900 ml</div></div></div>
-          <div class="bottle-check">✓</div>
-        </div>
-        <div class="bottle-opt" id="bopt-750" onclick="selectBottle(750)">
-          <div class="bottle-opt-left"><span class="bottle-opt-emoji">🍶</span><div><div class="bottle-opt-name">Botella mediana</div><div class="bottle-opt-ml">750 ml</div></div></div>
-          <div class="bottle-check"></div>
-        </div>
-        <div class="bottle-opt" id="bopt-500" onclick="selectBottle(500)">
-          <div class="bottle-opt-left"><span class="bottle-opt-emoji">🥤</span><div><div class="bottle-opt-name">Botella chica</div><div class="bottle-opt-ml">500 ml</div></div></div>
-          <div class="bottle-check"></div>
-        </div>
-        <div class="bottle-opt" id="bopt-custom" onclick="selectBottle('custom')">
-          <div class="bottle-opt-left"><span class="bottle-opt-emoji">✏️</span><div><div class="bottle-opt-name">Otra cantidad</div><div class="bottle-opt-ml" id="bopt-custom-lbl">personalizada</div></div></div>
-          <div class="bottle-check"></div>
-        </div>
-      </div>
-      <div class="custom-bottle-row" id="custom-bottle-inp" style="display:none">
-        <input type="number" id="ob-custom-ml" placeholder="Cantidad en ml" min="50" max="3000" inputmode="decimal">
-      </div>
-      <button class="btn-ob" onclick="goToStep(4)">Continuar →</button>
-    </div>
-
-    <div class="ob-step" id="ob-step-4">
-      <div class="ob-dots"><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot"></div><div class="ob-dot active"></div></div>
-      <div class="ob-eyebrow">Recordatorios</div>
-      <div class="ob-title">¿Querés que te avise?</div>
-      <div class="ob-sub">Te mandamos un recordatorio si pasa más de una hora sin registrar agua y todavía no llegaste a tu meta — solo entre 9am y 8pm.</div>
-      <div class="ob-fields">
-        <div class="ob-field" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px">
-          <label style="margin-bottom:0;color:var(--muted);line-height:1.5">⚠️ Funciona mejor con la app instalada en tu pantalla de inicio y abierta de vez en cuando. Sin un servidor dedicado, el navegador no garantiza avisos puntuales con la app completamente cerrada.</label>
-        </div>
-      </div>
-      <button class="btn-ob" onclick="finishOnboarding(true)">Activar recordatorios 🔔</button>
-      <button class="btn-ob-ghost" onclick="finishOnboarding(false)">Ahora no, gracias</button>
-    </div>
-  </div>
-</div>
+<div id="onboarding"><div class="ob-wrap">
+<section id="setup-person"><p class="ob-eyebrow">Paso 1 de 2</p><h1 class="ob-title">Cuéntanos sobre ti</h1><p class="ob-sub">Una estimación para adultos sanos. Puedes omitir este paso.</p>
+<div class="ob-fields">
+<div class="setup-grid"><div class="ob-field"><label for="ob-age">Edad (años)</label><input id="ob-age" type="number" min="18" max="100" step="1" inputmode="numeric"></div><div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250" step="any" inputmode="decimal"></div></div>
+<div class="ob-field"><label for="ob-sex">Sexo (para la estimación)</label><select id="ob-sex"><option value="">Seleccionar</option><option value="0">Femenino</option><option value="1">Masculino</option></select></div>
+<div class="ob-field"><label for="ob-activity">Actividad habitual</label><select id="ob-activity"><option value="1.5">Baja · Mayormente sentado</option><option value="1.75" selected>Moderada · Vida activa</option><option value="2">Alta · Actividad frecuente</option></select></div>
+</div><button class="btn-ob" onclick="personalizeGoal()">Continuar</button><button class="btn-ob-ghost" onclick="skipPersonalization()">Omitir personalización</button>
+<button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Restaurar una copia de seguridad</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)">
+</section>
+<section id="setup-goal" hidden><p class="ob-eyebrow">Paso 2 de 2</p><h1 class="ob-title">Tu meta diaria</h1><p class="ob-sub">Un punto de partida que puedes ajustar.</p>
+<div class="ob-fields"><div class="ob-field"><label for="ob-goal">Meta diaria de agua (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="1" value="2000"><p id="goal-hint" class="goal-note" style="margin:8px 0 0" aria-live="polite"></p></div>
+<details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p id="goal-method"></p><p>Parte del agua proviene de la comida y de otras bebidas. Ajusta esta meta según lo que consumes, el clima y tus necesidades. No te fuerces a beber para alcanzarla.</p><p>Para adultos sanos. Si eres menor, estás en embarazo o lactancia, o tienes restricciones médicas de líquidos, sigue una orientación profesional.</p><p class="goal-source">Fuente del modelo: Yamada et al., Science (2022), doi: 10.1126/science.abm8668.</p></details>
+<div class="ob-field"><label for="ob-bottle">Capacidad de tu botella (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="1"></div></div>
+<button class="btn-ob" onclick="finishSimple()">Empezar a registrar</button><button class="btn-ob-ghost" onclick="showSetup(false)">Volver</button><p class="ob-sub">Sin cuenta. Tus datos se quedan en este dispositivo.</p></section></div></div>
 
 <!-- ══ CELEBRATION ══ -->
 <div id="celebration">
@@ -344,7 +252,7 @@
       <div class="greeting-sub" id="greeting-sub"></div>
     </div>
 
-    <div class="hero">
+    <div class="hero" hidden>
       <span class="hero-val" id="hero-val">0</span>
       <span class="hero-unit">ml tomados hoy</span>
       <p class="hero-sub" id="hero-remaining">—</p>
@@ -356,12 +264,11 @@
         <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
       </svg>
       <div class="ring-label">
-        <span class="ring-pct" id="ring-pct">0%</span>
-        <span class="ring-sub" id="ring-sub">0 botellas</span>
+        <span class="ring-pct" id="ring-pct">0%</span><span class="ring-sub" id="ring-sub">0 ml</span>
       </div>
     </div>
 
-    <div class="stats-row">
+    <div class="stats-row" hidden>
       <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">ml hoy</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-bottles">0</div><div class="stat-lbl">botellas</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">días seguidos</div></div>
@@ -372,18 +279,18 @@
       <span id="btn-main-label">Tomé una botella — 900 ml</span>
     </button>
 
-    <div class="quick-title">Cantidad rápida</div>
+    <p id="remaining-compact" class="compact-remaining" aria-live="polite"></p><div id="undo-bar" class="undo-bar" hidden><span id="undo-text" role="status"></span><button onclick="undoLast()">Deshacer</button></div>
     <div class="quick-row">
-      <button class="btn-quick" onclick="addWater(250)">☕ 250</button>
-      <button class="btn-quick" onclick="addWater(350)">🥛 350</button>
-      <button class="btn-quick" onclick="addWater(500)">🍶 500</button>
+      <button class="btn-quick" id="quick-0" onclick="addWater(quickAmounts()[0])">+ 250 ml</button>
+      <button class="btn-quick" id="quick-1" onclick="addWater(quickAmounts()[1])">+ 350 ml</button>
+      <button class="btn-quick" id="quick-2" onclick="addWater(quickAmounts()[2])">+ 500 ml</button>
     </div>
-    <div class="custom-row">
+    <details class="custom-details"><summary>Otra cantidad</summary><div class="custom-row">
       <input type="number" id="custom-inp" placeholder="Otra cantidad (ml)" min="1" max="5000" inputmode="decimal">
       <button class="btn-add-c" onclick="addCustom()">+ Agregar</button>
     </div>
 
-    <div class="share-row">
+    </details><p id="streak-compact" class="compact-remaining"></p><div id="milestone-note" class="milestone-note" role="status" hidden></div><div class="share-row">
       <button class="btn-share" onclick="shareDay()">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         Compartir mi día
@@ -398,13 +305,13 @@
 
   <!-- HISTORY -->
   <div id="view-history" class="view">
-    <p class="hist-title">Historial completo</p>
+    <p class="hist-title">Tu progreso</p><button class="btn-sheet-secondary" onclick="openDay(todayKey())">Consultar o corregir un día</button>
 
     <div class="hist-summary">
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-days">0</div><div class="hist-sum-lbl">días registrados</div></div>
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-streak">0</div><div class="hist-sum-lbl">mejor racha</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-days">0</div><div class="hist-sum-lbl">días del período</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-streak">0</div><div class="hist-sum-lbl">mejor racha del período</div></div>
       <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-pct">0%</div><div class="hist-sum-lbl">días con meta</div></div>
-      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-avg">0</div><div class="hist-sum-lbl">promedio diario</div></div>
+      <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-avg">0</div><div class="hist-sum-lbl">promedio por día registrado</div></div>
     </div>
 
     <div class="hist-chart-wrap">
@@ -418,7 +325,7 @@
     </div>
 
     <div class="hist-filter-row">
-      <button class="btn-filter active" onclick="setHistFilter(14,this)">14 días</button>
+      <button class="btn-filter active" onclick="setHistFilter(7,this)">7 días</button>
       <button class="btn-filter" onclick="setHistFilter(30,this)">30 días</button>
       <button class="btn-filter" onclick="setHistFilter(90,this)">3 meses</button>
       <button class="btn-filter" onclick="setHistFilter(0,this)">Todo</button>
@@ -432,19 +339,20 @@
 <div id="settings-sheet">
   <div class="sheet-inner">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">Ajustes</div>
+    <div class="sheet-title">Ajustes</div><div id="install-section" hidden><button id="install-app" class="btn-sheet-secondary" onclick="installAgua()">Instalar Agua</button><p id="install-help" class="goal-note" hidden></p></div>
     <div class="setting-row">
       <div><div class="setting-lbl">Nombre</div></div>
       <div class="setting-val" id="set-name-val">—</div>
     </div>
     <div class="setting-row">
       <div><div class="setting-lbl">Meta diaria</div><div class="setting-sub">ml de agua</div></div>
-      <input class="setting-input" type="number" id="set-goal" min="500" max="6000" step="100">
+      <input class="setting-input" type="number" id="set-goal" min="500" max="6000" step="1">
     </div>
     <div class="setting-row">
       <div><div class="setting-lbl">Botella principal</div><div class="setting-sub">ml del botón grande</div></div>
-      <input class="setting-input" type="number" id="set-bottle" min="50" max="3000" step="50">
+      <input class="setting-input" type="number" id="set-bottle" min="50" max="3000" step="1">
     </div>
+    <details class="setting-details"><summary>Cantidades rápidas</summary><div class="setup-grid"><div class="ob-field"><label for="set-quick-0">Botón 1 (ml)</label><input id="set-quick-0" type="number" min="1" max="5000" step="1"></div><div class="ob-field"><label for="set-quick-1">Botón 2 (ml)</label><input id="set-quick-1" type="number" min="1" max="5000" step="1"></div><div class="ob-field"><label for="set-quick-2">Botón 3 (ml)</label><input id="set-quick-2" type="number" min="1" max="5000" step="1"></div></div></details>
     <div class="setting-row">
       <div><div class="setting-lbl">Recordatorios</div><div class="setting-sub" id="notif-status-sub">9am–8pm si no registraste</div></div>
       <button class="btn-toggle" id="btn-notif-toggle" onclick="toggleNotifications()">Activar</button>
@@ -452,7 +360,7 @@
     <div class="notif-note" id="notif-note" style="display:none">
       Las notificaciones funcionan mejor con la app abierta o recién minimizada. Con la app totalmente cerrada, Chrome decide cuándo revisar — puede tardar varias horas en lugar de exactamente cada hora.
     </div>
-    <button class="btn-sheet-secondary" onclick="testNotification()" style="margin-top:8px">🔔 Probar notificación ahora</button>
+    <details class="setting-details"><summary>Horario de recordatorios</summary><div class="setup-grid"><div class="ob-field"><label for="set-rem-start">Desde (hora)</label><input id="set-rem-start" type="time"></div><div class="ob-field"><label for="set-rem-end">Hasta (hora)</label><input id="set-rem-end" type="time"></div></div><div class="ob-field"><label for="set-rem-gap">Tiempo sin registrar</label><select id="set-rem-gap"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option><option value="180">3 horas</option></select></div><button class="btn-sheet-secondary" onclick="testNotification()">Probar notificación</button></details>
     <div class="sheet-actions">
       <button class="btn-sheet-primary" onclick="saveSettings()">Guardar cambios</button>
       <button class="btn-sheet-secondary" onclick="exportData()">⬇ Exportar historial (JSON)</button>
@@ -463,6 +371,7 @@
   </div>
 </div>
 
+<dialog id="day-dialog" class="day-dialog"><div class="sheet-title">Registro del día</div><label for="edit-date">Fecha</label><input id="edit-date" type="date" onchange="if(validDay(this.value)){selectedDay=this.value;renderDay();}else{this.value=selectedDay;}"><p id="edit-total" class="compact-remaining"></p><div id="edit-list"></div><div class="custom-row"><input id="edit-amount" type="number" min="1" max="5000" placeholder="Cantidad (ml)" aria-label="Cantidad en ml"><button class="btn-add-c" onclick="addPast()">Agregar</button></div><button class="btn-sheet-primary" onclick="document.getElementById('day-dialog').close()">Listo</button></dialog>
 <!-- off-screen share canvas -->
 <div id="share-canvas-wrap"><canvas id="share-canvas" width="1080" height="1080"></canvas></div>
 
@@ -472,6 +381,11 @@
 // ═══════════════════════════════════════════════
 const K_LOG     = 'hydro_log_v3';
 const K_PROFILE = 'hydro_profile_v3';
+const K_MILESTONES="hydro_milestones_v1";
+const K_GOALS = 'hydro_goals_v1';
+function goals(){try{return JSON.parse(localStorage.getItem(K_GOALS))||{}}catch{return {}}}
+function goalFor(k){return goals()[k] || (getProfile()||{}).goal || 2700}
+function freezeGoals(){const g=goals(),p=getProfile();if(!p)return;for(const k of Object.keys(allData()))if(!g[k])g[k]=p.goal;localStorage.setItem(K_GOALS,JSON.stringify(g))}
 const CIRC      = 2 * Math.PI * 54;
 
 function allData(){ try{return JSON.parse(localStorage.getItem(K_LOG))||{}}catch{return{}} }
@@ -488,7 +402,7 @@ function dateKey(d){
   return `${y}-${m}-${day}`; // fecha LOCAL del dispositivo, no UTC
 }
 function todayEntries(){ return allData()[todayKey()]||[] }
-function saveToday(e){ const d=allData(); d[todayKey()]=e; saveAll(d) }
+function saveToday(e){ const d=allData(); d[todayKey()]=e; saveAll(d);freezeGoals() }
 
 // ═══════════════════════════════════════════════
 //  CONTEXTUAL GREETING
@@ -546,82 +460,42 @@ function updateGreeting(){
 // ═══════════════════════════════════════════════
 //  ONBOARDING
 // ═══════════════════════════════════════════════
-let obSex=null, obBottleMl=900;
-
-function selectSex(s){
-  obSex=s;
-  document.getElementById('sex-f').classList.toggle('sel',s==='F');
-  document.getElementById('sex-m').classList.toggle('sel',s==='M');
+function showSetup(next){document.getElementById('setup-person').hidden=next;document.getElementById('setup-goal').hidden=!next;document.getElementById('onboarding').scrollTop=0;}
+function skipPersonalization(){document.getElementById('ob-goal').value=2000;document.getElementById('goal-hint').textContent='2 litros como punto de partida práctico, no una necesidad individual.';document.getElementById('goal-method').textContent='Sin datos personales, usamos 2 litros como valor inicial editable, no como resultado de una fórmula.';showSetup(true);}
+function personalizeGoal(){
+ const age=document.getElementById('ob-age'),weight=document.getElementById('ob-weight'),sex=document.getElementById('ob-sex');
+ if(!age.value||!age.reportValidity()){age.focus();return;}if(!weight.value||!weight.reportValidity()){weight.focus();return;}if(sex.value===''){sex.focus();return;}
+ const a=Number(age.value),w=Number(weight.value),p=Number(document.getElementById('ob-activity').value);
+ const turnover=1076*p+14.34*w+374.9*Number(sex.value)+5.823*50-0.3529*a*a+24.78*a+1.865*400-19.66*20-713.1;
+ // Approximate beverages: 85% of turnover is food/liquid intake; assume 30% of that is food.
+ const proposed=Math.round(turnover*0.85*0.70/100)*100;
+ document.getElementById('ob-goal').value=Math.max(500,Math.min(6000,proposed));
+ document.getElementById('goal-hint').textContent='Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.';
+ document.getElementById('goal-method').textContent='Estimamos el recambio de agua de tu cuerpo según edad, peso, sexo y actividad (estudio de 2022). Suponemos 20 °C, 50 % de humedad, nivel del mar, país de desarrollo alto y persona no atleta. Aproximadamente el 85 % del recambio proviene de alimentos y bebidas; suponemos que el 30 % de esa ingesta viene de comida. El resultado es una aproximación de bebidas, no una necesidad exacta de agua pura.';
+ showSetup(true);
 }
-
-function selectBottle(val){
-  ['900','750','500','custom'].forEach(v=>{
-    document.getElementById('bopt-'+v).classList.remove('sel');
-    document.getElementById('bopt-'+v).querySelector('.bottle-check').textContent='';
-  });
-  document.getElementById('bopt-'+val).classList.add('sel');
-  document.getElementById('bopt-'+val).querySelector('.bottle-check').textContent='✓';
-  document.getElementById('custom-bottle-inp').style.display=val==='custom'?'flex':'none';
-  if(val!=='custom') obBottleMl=val;
-}
-
-function calcGoal(weight,height,sex,activity){
-  const base=weight*35;
-  const sexFactor=sex==='M'?1.08:1.0;
-  return Math.round((base*sexFactor*parseFloat(activity))/50)*50;
-}
-
-function obNext(step){
-  if(step===0){
-    const name=document.getElementById('ob-name').value.trim();
-    if(!name){document.getElementById('ob-name').focus();return;}
-    goToStep(1);
-  } else if(step===1){
-    if(!obSex){alert('Por favor seleccioná tu sexo biológico.');return;}
-    const w=parseFloat(document.getElementById('ob-weight').value);
-    const h=parseFloat(document.getElementById('ob-height').value);
-    const act=document.getElementById('ob-activity').value;
-    if(!w||w<30||w>250){document.getElementById('ob-weight').focus();return;}
-    if(!h||h<100||h>220){document.getElementById('ob-height').focus();return;}
-    const name=document.getElementById('ob-name').value.trim();
-    const goal=calcGoal(w,h,obSex,act);
-    const base=Math.round(w*35);
-    const actLabel=document.getElementById('ob-activity').selectedOptions[0].text.split('(')[0].trim().toLowerCase();
-    document.getElementById('ob-name-show').textContent=name;
-    document.getElementById('ob-result-val').textContent=goal.toLocaleString('es');
-    document.getElementById('ob-result-desc').textContent=`Para ${Math.round(w)} kg con actividad ${actLabel}.`;
-    document.getElementById('ob-result-breakdown').textContent=`Base: ${base} ml × ${obSex==='M'?'1,08 (masc.)':'1,00 (fem.)'} × ${act} (actividad)`;
-    goToStep(2);
-  } else if(step===2){
-    goToStep(3);
-  }
-}
-function obBack(step){goToStep(step-1)}
-function goToStep(n){document.querySelectorAll('.ob-step').forEach((s,i)=>s.classList.toggle('active',i===n))}
-
-function finishOnboarding(wantNotif){
-  if(obBottleMl==='custom'){
-    const cm=parseInt(document.getElementById('ob-custom-ml').value);
-    if(!cm||cm<50){document.getElementById('ob-custom-ml').focus();return;}
-    obBottleMl=cm;
-  }
-  const name=document.getElementById('ob-name').value.trim();
-  const w=parseFloat(document.getElementById('ob-weight').value)||70;
-  const h=parseFloat(document.getElementById('ob-height').value)||170;
-  const act=document.getElementById('ob-activity').value||'1.2';
-  const goal=calcGoal(w,h,obSex||'F',act);
-  saveProfile({name,weight:w,height:h,sex:obSex,activity:act,goal,bottleMl:obBottleMl});
-  startApp();
-  if(wantNotif){
-    // Pedimos el permiso recién después de mostrar la app, para no
-    // bloquear el primer render con el diálogo nativo del navegador
-    setTimeout(()=>toggleNotifications(),400);
-  }
+function finishSimple(){
+ const g=document.getElementById('ob-goal'), b=document.getElementById('ob-bottle');
+ if(!g.reportValidity()||!b.reportValidity()||!g.value||!b.value)return;
+ saveProfile({name:'',goal:Number(g.value),bottleMl:Number(b.value)});
+ startApp();
 }
 
 // ═══════════════════════════════════════════════
 //  APP INIT
 // ═══════════════════════════════════════════════
+function quickAmounts(){return (getProfile()||{}).quick||[250,350,500];}
+function reminderPrefs(){return (getProfile()||{}).reminder||{start:'09:00',end:'20:00',gap:60};}
+function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · cada '+r.gap+' min';}
+let installPrompt=null;
+function installedAgua(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();if(section.hidden)return;document.getElementById('install-help').hidden=true;}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
+window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();});
+async function installAgua(){if(installPrompt){const p=installPrompt;installPrompt=null;await p.prompt();await p.userChoice;refreshInstall();return;}const help=document.getElementById('install-help');help.hidden=false;help.textContent=/iPad|iPhone|iPod/.test(navigator.userAgent)?'En Safari, toca Compartir y luego Añadir a pantalla de inicio.':'Abre el menú de tu navegador y selecciona Instalar aplicación o Añadir a pantalla de inicio, si está disponible.';}
+const MILESTONES=[7,30,100];
+function awardedMilestones(){try{const v=JSON.parse(localStorage.getItem(K_MILESTONES));return Array.isArray(v)?v.filter(n=>MILESTONES.includes(n)):[];}catch{return [];}}
+function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+' días de constancia';note.append(title,document.createTextNode('Un pequeño hábito que ya forma parte de tu día.'));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -629,11 +503,15 @@ function startApp(){
   document.getElementById('header-date').textContent=
     new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
   document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl||900} ml`;
+  freezeGoals();
+  refreshPreferences();
+  refreshInstall();
   render();
   updateGreeting();
   initReminders();
 }
 
+let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,30000);
 window.addEventListener('load',()=>{
   const p=getProfile();
   if(p) startApp();
@@ -669,11 +547,7 @@ async function initReminders(){
   // Limpieza de una vez: una versión anterior calculaba la clave de hora en
   // UTC en lugar de hora local, lo que pudo guardar un K_LAST_NOTIF que ya
   // no corresponde a la hora real y bloquea avisos silenciosamente.
-  const storedHourKey = localStorage.getItem(K_LAST_NOTIF);
-  if(storedHourKey && storedHourKey !== currentHourKey()){
-    localStorage.removeItem(K_LAST_NOTIF);
-  }
-
+  if(!Number.isFinite(Number(localStorage.getItem(K_LAST_NOTIF))))localStorage.removeItem(K_LAST_NOTIF);
   try{
     swRegistration = await navigator.serviceWorker.register('./service-worker.js');
   }catch(e){ console.warn('Service worker no se pudo registrar:', e); }
@@ -688,14 +562,14 @@ async function initReminders(){
 
   updateNotifToggleUI();
 
-  if(notifEnabled() && Notification.permission === 'granted'){
+  if(notifEnabled() && 'Notification' in window && Notification.permission === 'granted'){
     startHourlyCheck();
     registerPeriodicSync();
   }
 
   // Chequeo inmediato al abrir/reabrir la app — cubre el caso de que
   // estuvo cerrada y se reabre dentro de la ventana horaria
-  if(notifEnabled() && Notification.permission === 'granted'){
+  if(notifEnabled() && 'Notification' in window && Notification.permission === 'granted'){
     checkReminderNow(false);
   }
 }
@@ -729,27 +603,20 @@ function currentHourKey(){
 }
 
 function checkReminderNow(fromSW){
-  const hour = new Date().getHours();
-  if(hour < REM_START_HOUR || hour >= REM_END_HOUR) return;
-
-  const hourKey = currentHourKey();
-  if(localStorage.getItem(K_LAST_NOTIF) === hourKey) return; // ya avisamos esta hora
-
-  const p = getProfile();
-  if(!p) return;
-  const total = todayEntries().reduce((s,e)=>s+e.ml,0);
-  if(total >= p.goal) return; // ya cumplió, no molestar
-
-  localStorage.setItem(K_LAST_NOTIF, hourKey);
-  fireNotification(p, total);
+ if(!notifEnabled()||!('Notification' in window)||Notification.permission!=='granted')return;
+ const p=getProfile();if(!p)return;const r=reminderPrefs(),now=new Date(),minute=now.getHours()*60+now.getMinutes(),clock=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+ if(minute<clock(r.start)||minute>=clock(r.end))return;
+ const latest=Math.max(0,...todayEntries().map(e=>Number(e.ts)||0)),last=Number(localStorage.getItem(K_LAST_NOTIF))||0;
+ if(now.getTime()-Math.max(latest,last)<r.gap*60000)return;
+ const total=todayEntries().reduce((s,e)=>s+e.ml,0);if(total>=p.goal)return;
+ localStorage.setItem(K_LAST_NOTIF,String(now.getTime()));fireNotification(p,total);
 }
-
 function fireNotification(p, total){
   const remaining = Math.max(0, p.goal - total);
   const title = '💧 Hora de hidratarte';
   const body = total === 0
-    ? `${p.name}, todavía no registraste agua hoy.`
-    : `${p.name}, llevás ${total.toLocaleString('es')} ml. Faltan ${remaining.toLocaleString('es')} ml para tu meta.`;
+    ? 'Todavía no registraste agua hoy.'
+    : `Llevas ${total.toLocaleString('es')} ml. Faltan ${remaining.toLocaleString('es')} ml para tu meta.`;
 
   if(swRegistration){
     swRegistration.showNotification(title, {
@@ -801,7 +668,7 @@ async function toggleNotifications(){
   // Notificación de confirmación
   if(swRegistration){
     swRegistration.showNotification('💧 Recordatorios activados', {
-      body: `Te avisaremos entre ${REM_START_HOUR}am y ${REM_END_HOUR-12}pm si no registrás agua.`,
+      body: 'Usaremos el horario y el intervalo que elijas en Ajustes.',
       icon: PWA_ICON,
       tag: 'water-reminder-setup',
     });
@@ -847,7 +714,7 @@ function testNotification(){
 
 function addBottle(){
   const p=getProfile();
-  addWater(p?p.bottleMl:900);
+  if(!addWater(p?p.bottleMl:900))return;
   const btn=document.getElementById('btn-main');
   btn.classList.add('success');
   btn.querySelector('#btn-main-label').textContent='✓ ¡Registrado!';
@@ -859,8 +726,12 @@ function addBottle(){
 }
 
 let celebrationShown=false;
+let lastAdd=0,lastUndo=null,undoTimer;
+function undoLast(){if(!lastUndo)return;const x=lastUndo;lastUndo=null;document.getElementById('undo-bar').hidden=true;const d=allData();d[x.day]=(d[x.day]||[]).filter(e=>e.ts!==x.ts);saveAll(d);render();updateGreeting();}
 
 function addWater(ml){
+  if(!Number.isFinite(ml)||ml<1||ml>5000||Date.now()-lastAdd<650)return false;
+  lastAdd=Date.now();
   const p=getProfile();
   const goal=p?p.goal:2700;
   const before=todayEntries().reduce((s,e)=>s+e.ml,0);
@@ -868,20 +739,22 @@ function addWater(ml){
   const entries=todayEntries();
   entries.push({ml,time:now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}),ts:now.getTime()});
   saveToday(entries);
+  lastUndo={day:todayKey(),ts:now.getTime()};clearTimeout(undoTimer);document.getElementById('undo-text').textContent=ml+' ml registrados';document.getElementById('undo-bar').hidden=false;undoTimer=setTimeout(()=>{document.getElementById('undo-bar').hidden=true;lastUndo=null},12000);
   const after=entries.reduce((s,e)=>s+e.ml,0);
   render();
   updateGreeting();
   if(before<goal&&after>=goal&&!celebrationShown){
     celebrationShown=true;
-    setTimeout(()=>showCelebration(p?p.name:null),600);
+    document.getElementById('undo-text').textContent=ml+' ml · Meta alcanzada';
+    celebrateMilestone();
   }
+  return true;
 }
 
 function addCustom(){
   const ml=parseInt(document.getElementById('custom-inp').value);
   if(!ml||ml<1||ml>5000) return;
-  addWater(ml);
-  document.getElementById('custom-inp').value='';
+  if(addWater(ml))document.getElementById('custom-inp').value='';
 }
 
 function removeEntry(ts){
@@ -934,7 +807,7 @@ function calcStreak(){
     const d=new Date(); d.setDate(d.getDate()-i);
     const k=dateKey(d);
     const total=(data[k]||[]).reduce((s,e)=>s+e.ml,0);
-    if(total>=goal) streak++;
+    if(total>=goalFor(k)) streak++;
     else if(i>0) break;
   }
   return streak;
@@ -947,7 +820,7 @@ function calcBestStreak(){
   let best=0, cur=0, prevKey=null;
   for(const k of keys){
     const total=(data[k]||[]).reduce((s,e)=>s+e.ml,0);
-    if(total>=goal){
+    if(total>=goalFor(k)){
       if(prevKey){
         const prev=new Date(prevKey+'T12:00:00');
         const cur2=new Date(k+'T12:00:00');
@@ -980,8 +853,10 @@ function render(){
   const offset=CIRC-(CIRC*pct/100);
   document.getElementById('ring-fill').style.strokeDashoffset=offset;
   document.getElementById('ring-fill').style.stroke=pct>=100?'var(--green)':'var(--blue)';
-  document.getElementById('ring-pct').textContent=pct+'%';
-  document.getElementById('ring-sub').textContent=bottles===1?'1 botella':bottles+' botellas';
+  document.getElementById('ring-pct').textContent=total.toLocaleString('es');
+  document.getElementById('ring-sub').textContent='de '+goal.toLocaleString('es')+' ml';
+  document.getElementById('remaining-compact').textContent=remaining?'Te faltan '+remaining.toLocaleString('es')+' ml':'Meta alcanzada';
+  document.getElementById('streak-compact').textContent=calcStreak()+' días de constancia';
 
   document.getElementById('stat-total').textContent=total>=1000
     ?(total/1000).toFixed(1).replace('.',',')+' L':total;
@@ -1008,7 +883,7 @@ function render(){
 // ═══════════════════════════════════════════════
 //  HISTORY — filtro variable, historial completo
 // ═══════════════════════════════════════════════
-let histDays=14;
+let histDays=7;
 
 function setHistFilter(days,btn){
   histDays=days;
@@ -1017,75 +892,44 @@ function setHistFilter(days,btn){
   renderHistory();
 }
 
-function renderHistory(){
-  const p=getProfile(); const goal=p?p.goal:2700;
-  const data=allData();
-  const allKeys=Object.keys(data).sort().reverse();
-
-  // Summary stats
-  const totalDays=allKeys.length;
-  const goalDays=allKeys.filter(k=>(data[k]||[]).reduce((s,e)=>s+e.ml,0)>=goal).length;
-  const avgTotal=totalDays>0
-    ?Math.round(allKeys.reduce((s,k)=>(data[k]||[]).reduce((ss,e)=>ss+e.ml,0)+s,0)/totalDays):0;
-  document.getElementById('hist-sum-days').textContent=totalDays;
-  document.getElementById('hist-sum-streak').textContent=calcBestStreak();
-  document.getElementById('hist-sum-pct').textContent=totalDays>0?Math.round(goalDays/totalDays*100)+'%':'0%';
-  document.getElementById('hist-sum-avg').textContent=avgTotal>=1000?(avgTotal/1000).toFixed(1).replace('.',',')+' L':avgTotal+' ml';
-
-  // Bar chart — last N days (or all)
-  const chartDays = histDays===0 ? Math.min(allKeys.length, 60) : histDays;
-  const days=[];
-  for(let i=chartDays-1;i>=0;i--){
-    const d=new Date(); d.setDate(d.getDate()-i);
-    const k=dateKey(d);
-    const entries=data[k]||[];
-    const total=entries.reduce((s,e)=>s+e.ml,0);
-    days.push({k,total,date:d});
-  }
-  document.getElementById('hist-chart-label').textContent=
-    histDays===0?`Todo el historial (${chartDays} días mostrados)`:`Últimos ${chartDays} días`;
-
-  const maxVal=Math.max(...days.map(d=>d.total),goal,1);
-  document.getElementById('bar-chart').innerHTML=days.map(d=>{
-    const hp=d.total>0?Math.round((d.total/maxVal)*100):0;
-    const done=d.total>=goal;
-    const isToday=d.k===todayKey();
-    const lbl=d.date.toLocaleDateString('es-CA',{weekday:'short'}).replace('.','');
-    return `<div class="bar-col">
-      <div class="bar-outer"><div class="bar-inner ${done?'done':''}" style="height:${hp}%"></div></div>
-      <div class="bar-day" style="${isToday?'color:var(--blue);font-weight:700':''}">${lbl}</div>
-    </div>`;
-  }).join('');
-
-  // Day list
-  const listKeys = histDays===0 ? allKeys : allKeys.slice(0, histDays);
-  const list=document.getElementById('hist-list');
-  if(listKeys.length===0){
-    list.innerHTML='<div class="hist-empty">Sin historial aún. ¡Empezá a registrar!</div>';
-    return;
-  }
-  list.innerHTML=listKeys.map(k=>{
-    const entries=data[k]||[];
-    const total=entries.reduce((s,e)=>s+e.ml,0);
-    const pct=Math.min(100,Math.round((total/goal)*100));
-    const done=total>=goal;
-    const isToday=k===todayKey();
-    const date=new Date(k+'T12:00:00');
-    const label=date.toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
-    return `<div class="hist-day">
-      <div class="hist-day-header">
-        <span class="hist-day-date">${isToday?'Hoy — ':''}${label}</span>
-        <span class="hist-day-total ${done?'done':''}">${total.toLocaleString('es')} ml</span>
-      </div>
-      <div class="hist-bar-bg"><div class="hist-bar-fill ${done?'done':''}" style="width:${pct}%"></div></div>
-      <div class="hist-meta">
-        <span>${pct}% de ${goal.toLocaleString('es')} ml</span>
-        <span>${done?'✅ Meta lograda':'⏳ En progreso'}</span>
-      </div>
-    </div>`;
-  }).join('');
+function periodKeys(data){
+ const end=todayKey(), keys=Object.keys(data).filter(k=>k<=end).sort();
+ if(histDays===0&&!keys.length)return [];
+ const start=new Date();start.setDate(start.getDate()-(histDays||1)+1);
+ if(histDays===0){const first=new Date(keys[0]+'T12:00:00');start.setTime(first.getTime());}
+ const result=[];for(let d=new Date(start);dateKey(d)<=end;d.setDate(d.getDate()+1))result.push(dateKey(d));return result;
 }
-
+function totalFor(data,k){return (data[k]||[]).reduce((s,e)=>s+e.ml,0)}
+function renderHistory(){
+ const data=allData(), keys=periodKeys(data), recorded=keys.filter(k=>(data[k]||[]).length);
+ const achieved=keys.filter(k=>totalFor(data,k)>=goalFor(k)).length;
+ let best=0,streak=0;for(const k of keys){streak=totalFor(data,k)>=goalFor(k)?streak+1:0;best=Math.max(best,streak);}
+ const avg=recorded.length?Math.round(recorded.reduce((s,k)=>s+totalFor(data,k),0)/recorded.length):0;
+ document.getElementById('hist-sum-days').textContent=keys.length;
+ document.getElementById('hist-sum-streak').textContent=best;
+ document.getElementById('hist-sum-pct').textContent=achieved+'/'+keys.length;
+ document.getElementById('hist-sum-avg').textContent=avg>=1000?(avg/1000).toFixed(1).replace('.',',')+' L':avg+' ml';
+ const chartKeys=keys.slice(-60);
+ document.getElementById('hist-chart-label').textContent=histDays===0?'Últimos '+chartKeys.length+' días del historial':'Últimos '+histDays+' días';
+ const max=Math.max(1,...chartKeys.map(k=>Math.max(totalFor(data,k),goalFor(k))));
+ document.getElementById('bar-chart').innerHTML=chartKeys.map(k=>{
+ const t=totalFor(data,k),done=t>=goalFor(k),date=new Date(k+'T12:00:00'),lbl=chartKeys.length<=7?date.toLocaleDateString('es',{weekday:'short'}):date.getDate()+'/'+(date.getMonth()+1);
+ return '<button type="button" class="bar-col chart-day" onclick="openDay(\''+k+'\')" aria-label="'+k+': '+t+' ml"><div class="bar-outer"><div class="bar-inner '+(done?'done':'')+'" style="height:'+Math.round(t/max*100)+'%"></div></div><div class="bar-day">'+lbl+'</div></button>';
+ }).join('');
+ const list=document.getElementById('hist-list');list.innerHTML=keys.slice().reverse().map(k=>{
+ const t=totalFor(data,k),g=goalFor(k),pct=Math.min(100,Math.round(t/g*100)),done=t>=g;
+ const label=new Date(k+'T12:00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
+ return '<button type="button" class="hist-day day-button" onclick="openDay(\''+k+'\')"><div class="hist-day-header"><span class="hist-day-date">'+(k===todayKey()?'Hoy · ':'')+label+'</span><span class="hist-day-total '+(done?'done':'')+'">'+t+' ml ›</span></div><div class="hist-bar-bg"><div class="hist-bar-fill '+(done?'done':'')+'" style="width:'+pct+'%"></div></div><div class="hist-meta"><span>'+pct+'% de '+g+' ml</span><span>'+(done?'Meta lograda':t?'Registrado':'Sin registro')+'</span></div></button>';
+ }).join('')||'<p class="hist-empty">Todavía no hay registros.</p>';
+}
+let selectedDay=null;
+function validDay(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='1900-01-01'&&k<=todayKey()&&dateKey(new Date(k+'T12:00:00'))===k;}
+function openDay(k){if(!validDay(k))return;selectedDay=k;document.getElementById('edit-date').max=todayKey();document.getElementById('edit-date').value=k;document.getElementById('day-dialog').showModal();renderDay();}
+function renderDay(){const entries=allData()[selectedDay]||[], list=document.getElementById('edit-list');list.replaceChildren();document.getElementById('edit-total').textContent=totalFor(allData(),selectedDay)+' ml registrados';for(const [i,e] of entries.entries()){
+ const row=document.createElement('div');row.className='edit-entry';const amount=document.createElement('input');amount.type='number';amount.min=1;amount.max=5000;amount.value=e.ml;amount.setAttribute('aria-label','Cantidad en ml del registro '+(i+1));const time=document.createElement('span');time.textContent=e.time||'';const save=document.createElement('button');save.textContent='Guardar';save.onclick=()=>{if(!amount.reportValidity()||!amount.value)return;changeDay(i,Number(amount.value));};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar este registro?'))changeDay(i,null);};row.append(time,amount,save,del);list.append(row);}
+}
+function changeDay(i,ml){const d=allData(),arr=d[selectedDay]||[];if(!arr[i])return;if(ml===null)arr.splice(i,1);else arr[i].ml=ml;d[selectedDay]=arr;saveAll(d);render();renderHistory();renderDay();}
+function addPast(){const field=document.getElementById('edit-amount');if(!field.value||!field.reportValidity())return;const d=allData(),g=goals();if(!g[selectedDay])g[selectedDay]=goalFor(selectedDay);localStorage.setItem(K_GOALS,JSON.stringify(g));const now=new Date();const ts=selectedDay===todayKey()?now.getTime():new Date(selectedDay+'T12:00:00').getTime();const arr=d[selectedDay]||[];let unique=ts;while(arr.some(e=>e.ts===unique))unique++;arr.push({ml:Number(field.value),time:selectedDay===todayKey()?now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}):'12:00',ts:unique});d[selectedDay]=arr;saveAll(d);field.value='';render();renderHistory();renderDay();}
 // ═══════════════════════════════════════════════
 //  EXPORT JSON
 // ═══════════════════════════════════════════════
@@ -1093,14 +937,15 @@ function exportData(){
   const p=getProfile()||{};
   const export_obj={
     exported_at: new Date().toISOString(),
-    app: 'Hydration Tracker',
+    app: 'Hydration Tracker', schema_version:3, milestones:awardedMilestones(),
     profile:{
       name: p.name,
       daily_goal_ml: p.goal,
       bottle_ml: p.bottleMl,
       sex: p.sex,
       weight_kg: p.weight,
-      height_cm: p.height
+      height_cm: p.height,
+      activity: p.activity,quick:quickAmounts(),reminder:reminderPrefs()
     },
     daily_log: {}
   };
@@ -1109,9 +954,9 @@ function exportData(){
     const entries=data[k]||[];
     export_obj.daily_log[k]={
       total_ml: entries.reduce((s,e)=>s+e.ml,0),
-      goal_ml: p.goal,
-      goal_reached: entries.reduce((s,e)=>s+e.ml,0)>=(p.goal||2700),
-      entries: entries.map(e=>({time:e.time,ml:e.ml}))
+      goal_ml: goalFor(k),
+      goal_reached: entries.reduce((s,e)=>s+e.ml,0)>=goalFor(k),
+      entries: entries.map(e=>({time:e.time,ml:e.ml,ts:e.ts}))
     };
   });
   const blob=new Blob([JSON.stringify(export_obj,null,2)],{type:'application/json'});
@@ -1129,89 +974,29 @@ function exportData(){
 //  IMPORT JSON
 // ═══════════════════════════════════════════════
 function importData(event){
-  const file = event.target.files[0];
-  if(!file) return;
-
-  const reader = new FileReader();
-  reader.onload = function(e){
-    let parsed;
-    try{
-      parsed = JSON.parse(e.target.result);
-    }catch(err){
-      alert('El archivo no es un JSON válido. Asegurate de elegir el archivo exportado desde esta misma app.');
-      event.target.value='';
-      return;
-    }
-
-    if(!parsed.profile || !parsed.daily_log){
-      alert('Este archivo no tiene el formato esperado (falta "profile" o "daily_log"). ¿Es un export de esta app?');
-      event.target.value='';
-      return;
-    }
-
-    const existingProfile = getProfile();
-    const existingDays = Object.keys(allData()).length;
-    const incomingDays = Object.keys(parsed.daily_log).length;
-
-    let warningMsg = `Vas a importar ${incomingDays} día(s) de historial`;
-    if(parsed.profile.name) warningMsg += ` del perfil "${parsed.profile.name}"`;
-    warningMsg += '.\n\n';
-
-    if(existingProfile || existingDays > 0){
-      warningMsg += `Esto VA A REEMPLAZAR tu perfil actual${existingProfile?` ("${existingProfile.name}")`:''} y los ${existingDays} día(s) que ya tenés guardados en este navegador.\n\n¿Confirmás que querés sobrescribir todo con el archivo importado?`;
-    } else {
-      warningMsg += '¿Confirmás la importación?';
-    }
-
-    if(!confirm(warningMsg)){
-      event.target.value='';
-      return;
-    }
-
-    // Reconstruir perfil
-    const prof = parsed.profile;
-    const newProfile = {
-      name: prof.name || 'Sin nombre',
-      goal: prof.daily_goal_ml || 2700,
-      bottleMl: prof.bottle_ml || 900,
-      sex: prof.sex || null,
-      weight: prof.weight_kg || null,
-      height: prof.height_cm || null,
-      activity: prof.activity || '1.2'
-    };
-    saveProfile(newProfile);
-
-    // Reconstruir historial — el export no guarda 'ts' (timestamp único),
-    // así que lo regeneramos a partir de la fecha del día + hora de texto,
-    // o con un valor sintético creciente si no se puede parsear la hora.
-    const newLog = {};
-    Object.keys(parsed.daily_log).forEach(dayKey=>{
-      const dayData = parsed.daily_log[dayKey];
-      const entries = (dayData.entries || []).map((e, idx)=>{
-        let ts;
-        const parsedTime = parseTimeStringToTs(dayKey, e.time);
-        ts = parsedTime !== null ? parsedTime : (new Date(dayKey+'T12:00:00').getTime() + idx);
-        return { ml: e.ml, time: e.time || '--:--', ts };
-      });
-      newLog[dayKey] = entries;
-    });
-    saveAll(newLog);
-
-    celebrationShown = false;
-    document.getElementById('settings-sheet').classList.remove('show');
-    event.target.value='';
-
-    alert(`¡Listo! Se importaron ${incomingDays} día(s) de historial para "${newProfile.name}".`);
-
-    // Si el onboarding estaba visible (caso "empezar de cero"), saltamos
-    // directo a la app ya con los datos restaurados.
-    startApp();
-  };
-  reader.onerror = function(){
-    alert('No se pudo leer el archivo. Intentá de nuevo.');
-    event.target.value='';
-  };
-  reader.readAsText(file);
+ const file=event.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ const parsed=JSON.parse(reader.result),p=parsed.profile,logs=parsed.daily_log,valid=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+ if(!p||!logs||typeof logs!=='object'||Array.isArray(logs)||!valid(p.daily_goal_ml,500,6000)||!valid(p.bottle_ml,50,3000))throw Error('Perfil o historial inválido');
+ const newLog={},newGoals={};
+ for(const [k,d] of Object.entries(logs)){
+ if(!validDay(k)||!d||!Array.isArray(d.entries))throw Error('Fecha o registros inválidos');
+ const used=new Set();newLog[k]=d.entries.map((e,i)=>{
+ if(!e||!valid(e.ml,1,5000)||typeof e.time!=='string'||e.time.length>32||/[<>]/.test(e.time))throw Error('Cantidad u hora inválida');
+ const parsedTs=parseTimeStringToTs(k,e.time);let ts=Number.isSafeInteger(e.ts)&&e.ts>0&&e.ts<=Date.now()?e.ts:(parsedTs??new Date(k+'T12:00:00').getTime())+i;while(used.has(ts))ts++;used.add(ts);return {ml:e.ml,time:e.time,ts};
+ });newGoals[k]=valid(d.goal_ml,500,6000)?d.goal_ml:p.daily_goal_ml;
+ }
+ const quick=Array.isArray(p.quick)&&p.quick.length===3&&p.quick.every(v=>valid(v,1,5000))?p.quick:[250,350,500];
+ const r=p.reminder,clock=v=>typeof v==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
+ const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end&&[30,60,90,120,180].includes(r.gap)?r:{start:'09:00',end:'20:00',gap:60};
+ const profile={name:typeof p.name==='string'?p.name.slice(0,100):'',goal:p.daily_goal_ml,bottleMl:p.bottle_ml,quick,reminder};
+ if(!confirm('Importar '+Object.keys(newLog).length+' días? Se reemplazará el historial actual.'))return;
+ const keys=[K_LOG,K_GOALS,K_PROFILE,K_MILESTONES],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));localStorage.setItem(K_MILESTONES,JSON.stringify(Array.isArray(parsed.milestones)?parsed.milestones.filter(n=>MILESTONES.includes(n)):[]));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
+ lastUndo=null;document.getElementById('undo-bar').hidden=true;document.getElementById('settings-sheet').classList.remove('show');startApp();renderHistory();alert('Historial restaurado.');
+ }catch(err){alert('No se pudo importar la copia: '+err.message);}finally{event.target.value='';}
+ };reader.onerror=()=>{alert('No se pudo leer la copia.');event.target.value='';};reader.readAsText(file);
 }
 
 // Intenta convertir "14:32" (formato de hora local guardado en el export)
@@ -1375,13 +1160,22 @@ function openSettings(){
   document.getElementById('set-name-val').textContent=p.name||'—';
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
+  quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;document.getElementById('set-rem-gap').value=r.gap;
+  refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
 }
 function saveSettings(){
   const p=getProfile()||{};
-  p.goal=Math.max(500,parseInt(document.getElementById('set-goal').value)||2700);
-  p.bottleMl=Math.max(50,parseInt(document.getElementById('set-bottle').value)||900);
+  if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
+  const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
+  const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
+  p.quick=fields.map(f=>Number(f.value));p.reminder={start,end,gap:Number(document.getElementById('set-rem-gap').value)};
+  freezeGoals();
+  p.goal=Math.min(6000,Math.max(500,parseInt(document.getElementById('set-goal').value)||2700));
+  p.bottleMl=Math.min(3000,Math.max(50,parseInt(document.getElementById('set-bottle').value)||900));
+  const g=goals();g[todayKey()]=p.goal;localStorage.setItem(K_GOALS,JSON.stringify(g));
   saveProfile(p);
+  refreshPreferences();
   document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl} ml`;
   document.getElementById('settings-sheet').classList.remove('show');
   celebrationShown=false;
@@ -1390,7 +1184,7 @@ function saveSettings(){
 }
 function resetAll(){
   if(!confirm('¿Segura? Esto borra todo tu historial y perfil.')) return;
-  localStorage.clear(); location.reload();
+  for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF,K_MILESTONES])localStorage.removeItem(k); location.reload();
 }
 document.getElementById('settings-sheet').addEventListener('click',function(e){
   if(e.target===this) this.classList.remove('show');
