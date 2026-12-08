@@ -194,20 +194,22 @@
     #share-canvas-wrap{position:fixed;left:-9999px;top:0;pointer-events:none}
   [hidden]{display:none!important}
 #app{max-width:480px;margin:auto}.header{padding-top:1rem}.view{padding:1rem 1.25rem}.greeting-card{display:none}.ring-wrap{margin:.25rem 0 .8rem}.ring-wrap svg{width:170px;height:170px}.ring-pct{font-size:30px}.ring-sub{font-size:13px;color:#a6b8d0}.btn-main{color:#081524;margin-bottom:.5rem}.compact-remaining{text-align:center;color:#a6b8d0;font-size:14px;margin:.4rem 0 .8rem}.undo-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#19332e;padding:8px 12px;border-radius:12px;margin-bottom:10px}.undo-bar button{min-height:44px;background:transparent;border:0;color:#8aebc8;font:inherit;cursor:pointer}.custom-details summary,details summary{cursor:pointer;min-height:44px;padding:10px 0;color:#a6b8d0}.custom-row input{min-width:0}.btn-settings{width:44px;height:44px}.nav-btn{min-height:44px}:root{--muted:#a6b8d0;--hint:#879ab4}button:focus-visible,summary:focus-visible{outline:2px solid #7bc8ff;outline-offset:3px}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.goal-explanation{border:1px solid var(--border);border-radius:12px;padding:0 12px}.goal-explanation summary{color:#7bc8ff;font-size:14px}.goal-explanation p,.goal-note{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 12px}.goal-explanation .goal-source{font-size:11px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 
 <!-- ══ ONBOARDING ══ -->
 <div id="onboarding"><div class="ob-wrap">
-<h1 class="ob-title">Bebe agua. Así de simple.</h1><p class="ob-sub">Configura tu meta y tu botella. Puedes cambiarlas después.</p>
+<h1 class="ob-title">Bebe agua. Así de simple.</h1><p class="ob-sub">Configura tu meta de agua y tu botella. La cantidad inicial es editable; puedes cambiarla después.</p>
 <div class="ob-fields">
 <div class="ob-field"><label for="ob-goal">Meta diaria (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="50" value="2000"></div>
-<details><summary>Calcular una meta orientativa (opcional)</summary><div class="ob-fields" style="margin:12px 0">
-<div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250"></div>
-<div class="ob-field"><label for="ob-sex">Factor de estimación</label><select id="ob-sex"><option value="F">Base</option><option value="M">Masculino (+8%)</option></select></div>
-<div class="ob-field"><label for="ob-activity">Actividad</label><select id="ob-activity"><option value="1">Baja</option><option value="1.2">Moderada</option><option value="1.4">Alta</option></select></div>
-<button type="button" class="btn-ob-ghost" onclick="suggestGoal()">Estimar meta</button><p class="ob-sub" style="margin:0">Estimación no clínica, no una necesidad exacta. Ajusta según tus necesidades y recomendaciones médicas.</p></div></details>
+<details><summary>Estimar una meta (opcional)</summary><div class="ob-fields" style="margin:12px 0">
+<p class="goal-note">Referencia de bebidas totales para adultos sanos, no una prescripción de agua pura.</p>
+<div class="ob-field"><label for="ob-reference">Referencia nutricional</label><select id="ob-reference"><option value="">Seleccionar</option><option value="2200">Mujeres adultas — 2.200 ml</option><option value="3000">Hombres adultos — 3.000 ml</option></select></div>
+<button type="button" class="btn-ob-ghost" onclick="suggestGoal()">Usar referencia</button>
+<details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p>Parte del agua que necesitas viene de los alimentos. El resto proviene del agua y otras bebidas que consumes.</p><p>Las referencias para adultos sanos son aproximadamente 2,2 L de bebidas para mujeres y 3 L para hombres. No es necesario beber toda esa cantidad como agua pura.</p><p>El calor, el ejercicio y tu salud pueden cambiar tus necesidades. Si consumes otras bebidas, ajusta tu meta de agua. No tienes que forzarte a alcanzarla.</p><p class="goal-source">Fuente: National Academies (2005), Dietary Reference Intakes for Water, doi: 10.17226/10925.</p></details>
+<p class="goal-note">No se aplica a menores, embarazo, lactancia o personas con restricciones médicas de líquidos. Sigue las indicaciones de tu profesional de salud.</p></div></details>
 <div class="ob-field"><label for="ob-bottle">Capacidad de tu botella (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="50"></div>
 </div><button class="btn-ob" onclick="finishSimple()">Empezar a registrar</button>
 <button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Restaurar una copia de seguridad</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)">
@@ -452,11 +454,10 @@ function updateGreeting(){
 //  ONBOARDING
 // ═══════════════════════════════════════════════
 function suggestGoal(){
- const w=Number(document.getElementById('ob-weight').value);
- if(!Number.isFinite(w)||w<30||w>250){alert('Introduce un peso entre 30 y 250 kg.');return;}
- const factor=document.getElementById('ob-sex').value==='M'?1.08:1;
- const act=Number(document.getElementById('ob-activity').value);
- document.getElementById('ob-goal').value=Math.min(6000,Math.round(w*35*factor*act/50)*50);
+ const reference=document.getElementById('ob-reference');
+ const value=Number(reference.value);
+ if(value!==2200&&value!==3000){reference.focus();return;}
+ document.getElementById('ob-goal').value=value;
 }
 function finishSimple(){
  const g=document.getElementById('ob-goal'), b=document.getElementById('ob-bottle');
