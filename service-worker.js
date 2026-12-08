@@ -15,8 +15,8 @@
 //    que es mucho más preciso (cada hora en punto) — esa es la vía más
 //    confiable mientras tengas la app abierta o minimizada recientemente.
 
-const CACHE_NAME = 'agua-v1.1';
-const CORE=['./','./index.html','./manifest.json'];
+const CACHE_NAME = 'agua-v1.3';
+const CORE=['./','./index.html','./manifest.json','./icons/agua.svg'];
 const VENTANA_INICIO = 9;   // 9am
 const VENTANA_FIN = 20;     // 8pm
 
