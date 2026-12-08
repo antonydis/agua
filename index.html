@@ -203,13 +203,9 @@
 <div id="onboarding"><div class="ob-wrap">
 <h1 class="ob-title">Bebe agua. Así de simple.</h1><p class="ob-sub">Configura tu meta de agua y tu botella. La cantidad inicial es editable; puedes cambiarla después.</p>
 <div class="ob-fields">
-<div class="ob-field"><label for="ob-goal">Meta diaria (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="50" value="2000"></div>
-<details><summary>Estimar una meta (opcional)</summary><div class="ob-fields" style="margin:12px 0">
-<p class="goal-note">Referencia de bebidas totales para adultos sanos, no una prescripción de agua pura.</p>
-<div class="ob-field"><label for="ob-reference">Referencia nutricional</label><select id="ob-reference"><option value="">Seleccionar</option><option value="2200">Mujeres adultas — 2.200 ml</option><option value="3000">Hombres adultos — 3.000 ml</option></select></div>
-<button type="button" class="btn-ob-ghost" onclick="suggestGoal()">Usar referencia</button>
-<details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p>Parte del agua que necesitas viene de los alimentos. El resto proviene del agua y otras bebidas que consumes.</p><p>Las referencias para adultos sanos son aproximadamente 2,2 L de bebidas para mujeres y 3 L para hombres. No es necesario beber toda esa cantidad como agua pura.</p><p>El calor, el ejercicio y tu salud pueden cambiar tus necesidades. Si consumes otras bebidas, ajusta tu meta de agua. No tienes que forzarte a alcanzarla.</p><p class="goal-source">Fuente: National Academies (2005), Dietary Reference Intakes for Water, doi: 10.17226/10925.</p></details>
-<p class="goal-note">No se aplica a menores, embarazo, lactancia o personas con restricciones médicas de líquidos. Sigue las indicaciones de tu profesional de salud.</p></div></details>
+<div class="ob-field"><label for="ob-reference">Referencia de hidratación para adultos</label><select id="ob-reference" onchange="suggestGoal()"><option value="2000" selected>Prefiero no especificar</option><option value="2200">Mujeres adultas</option><option value="3000">Hombres adultos</option></select></div>
+<div class="ob-field"><label for="ob-goal">Tu meta diaria de agua (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="1" value="2000"><p id="goal-hint" class="goal-note" style="margin:8px 0 0" aria-live="polite">Te proponemos empezar con 2 litros como meta práctica. Puedes ajustarla libremente.</p></div>
+<details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p>Parte del agua que necesitas viene de los alimentos. El resto proviene del agua y otras bebidas.</p><p>Las National Academies estiman una ingesta adecuada de bebidas de unos 2,2 L para mujeres adultas y 3 L para hombres adultos. Estas cantidades incluyen otras bebidas, no solo agua pura.</p><p>Si no eliges una referencia, proponemos 2 L como punto de partida práctico, no como una recomendación individual. Ajusta tu meta según las otras bebidas que consumes, el calor y la actividad física.</p><p>Si eres menor de edad, estás en embarazo o lactancia, o tienes restricciones médicas de líquidos, esta estimación general no se aplica; sigue las indicaciones de un profesional de salud.</p><p class="goal-source">Fuente: National Academies (2005), Dietary Reference Intakes for Water, doi: 10.17226/10925.</p></details>
 <div class="ob-field"><label for="ob-bottle">Capacidad de tu botella (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="50"></div>
 </div><button class="btn-ob" onclick="finishSimple()">Empezar a registrar</button>
 <button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Restaurar una copia de seguridad</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)">
@@ -454,10 +450,10 @@ function updateGreeting(){
 //  ONBOARDING
 // ═══════════════════════════════════════════════
 function suggestGoal(){
- const reference=document.getElementById('ob-reference');
- const value=Number(reference.value);
- if(value!==2200&&value!==3000){reference.focus();return;}
+ const value=Number(document.getElementById('ob-reference').value);
+ if(![2000,2200,3000].includes(value))return;
  document.getElementById('ob-goal').value=value;
+ document.getElementById('goal-hint').textContent=value===2000?'Te proponemos empezar con 2 litros como meta práctica. Puedes ajustarla libremente.':'Referencia de bebidas totales: '+(value/1000).toLocaleString('es')+' L al día. Ajusta tu meta de agua si consumes otras bebidas.';
 }
 function finishSimple(){
  const g=document.getElementById('ob-goal'), b=document.getElementById('ob-bottle');
