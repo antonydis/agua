@@ -500,7 +500,7 @@ function completeSetup(){localStorage.removeItem('hydro_setup_pending');startApp
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();if(localStorage.getItem('hydro_setup_pending'))completeSetup();});
 async function installAgua(setup=false){
- if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'&&setup)completeSetup();}catch{}refreshInstall();return;}
+ if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'&&setup&&localStorage.getItem('hydro_setup_pending'))completeSetup();}catch{}refreshInstall();return;}
  const help=document.getElementById(setup?'setup-install-help':'install-help');help.hidden=false;help.replaceChildren();
  const ua=navigator.userAgent,kind=deviceKind(),embedded=/Instagram|FBAN|FBAV|WhatsApp|Line\//i.test(ua);
  const steps=embedded?['Abre el menú de esta ventana.','Elige abrir en Safari, Chrome o tu navegador habitual.','Vuelve a elegir Añadir a pantalla de inicio.']:kind==='ios'?['Abre Agua en Safari.','Toca Compartir (el cuadrado con una flecha hacia arriba).','Selecciona Añadir a pantalla de inicio y confirma.']:kind==='android'?['Abre Agua en Chrome.','Toca el menú de tres puntos.','Elige Añadir a pantalla de inicio o Instalar aplicación y confirma.']:['Busca la opción de instalar o añadir la aplicación en el menú del navegador.','Si no aparece, guarda Agua como marcador.'];
@@ -529,7 +529,7 @@ function startApp(){
   if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua())document.getElementById('reminder-invite').hidden=false;
 }
 
-let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
+let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
 window.addEventListener('load',()=>{
  if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
   const p=getProfile();
@@ -642,7 +642,7 @@ function formatClock(m){m=Math.round(m);return String(Math.floor(m/60)).padStart
 function renderSmart(){
  const p=getProfile();if(!p)return;const total=todayEntries().reduce((a,e)=>a+e.ml,0),plan=hydrationPlan(p.goal);
  const status=document.getElementById('smart-status'),next=document.getElementById('smart-next'),marks=document.getElementById('ring-marks');
- marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
+ marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI-Math.PI/2;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
  const idx=plan.targets.findIndex((v,i)=>i>=plan.index&&v>total);
  status.textContent=total>=p.goal?'Meta diaria alcanzada':plan.minute>=plan.end?'Termina el día sin forzarte':total>=plan.expected?'Vas a buen ritmo':'Una pequeña pausa para hidratarte';
  status.classList.toggle('on-track',total>=plan.expected);
@@ -713,7 +713,7 @@ async function toggleNotifications(){
   // Notificación de confirmación
   if(swRegistration){
     swRegistration.showNotification('💧 Recordatorios activados', {
-      body: 'Usaremos el horario y el intervalo que elijas en Ajustes.',
+      body: 'Te avisaremos según tu progreso y tu horario habitual.',
       icon: PWA_ICON,
       tag: 'water-reminder-setup',
     });
@@ -896,7 +896,7 @@ function render(){
     ?`Faltan ${remaining.toLocaleString('es')} ml para tu meta`
     :'¡Meta alcanzada hoy! 🎉';
 
-  const offset=CIRC-(CIRC*pct/100);
+  const offset=CIRC*(1-Math.min(1,total/goal));
   document.getElementById('ring-fill').style.strokeDashoffset=offset;
   document.getElementById('ring-fill').style.stroke=pct>=100?'var(--green)':'var(--blue)';
   document.getElementById('ring-pct').textContent=total.toLocaleString('es');
@@ -980,7 +980,7 @@ function addPast(){const field=document.getElementById('edit-amount');if(!field.
 // ═══════════════════════════════════════════════
 //  EXPORT JSON
 // ═══════════════════════════════════════════════
-function exportData(){
+async function exportData(){
   const p=getProfile()||{};
   const export_obj={
     exported_at: new Date().toISOString(),
@@ -1007,6 +1007,8 @@ function exportData(){
     };
   });
   const blob=new Blob([JSON.stringify(export_obj,null,2)],{type:'application/json'});
+  const filename='agua-historial-'+todayKey()+'.json';
+  if(typeof File!=='undefined'&&navigator.canShare&&navigator.share){const file=new File([blob],filename,{type:'application/json'});try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mi progreso en Agua'});return;}}catch(e){if(e.name==='AbortError')return;}}
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
