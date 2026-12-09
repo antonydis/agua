@@ -199,6 +199,7 @@
 .day-dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:18px;width:min(94vw,460px);max-height:85vh;padding:20px;margin:auto;overflow:auto}.day-dialog::backdrop{background:#0009}.day-dialog input{color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px;min-height:44px;max-width:100%}.day-dialog label{display:block;color:var(--muted);margin-bottom:6px}.edit-entry{display:grid;grid-template-columns:auto minmax(55px,1fr) auto auto;align-items:center;gap:5px;margin-bottom:8px}.edit-entry button{min-height:44px;background:var(--surface2);color:var(--text);border:0;border-radius:8px;padding:6px}.edit-entry span{font-size:11px;color:var(--muted)}.day-button{width:100%;text-align:left;color:var(--text);cursor:pointer;font:inherit}.chart-day{background:none;border:0;color:var(--text);cursor:pointer;min-width:28px;padding:0}.bar-chart{overflow-x:auto}.day-dialog .btn-sheet-primary{width:100%}
 .setting-details{border-bottom:1px solid var(--border);padding:8px 0}.setting-details .ob-field{margin-bottom:10px}.setting-details .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .milestone-note{background:#19332e;border-radius:12px;padding:12px;margin:8px 0;color:#b1f3da;text-align:center;font-size:14px}.milestone-note strong{display:block;font-size:16px;margin-bottom:4px}body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}.header{padding-top:calc(1rem + env(safe-area-inset-top,0px))}#onboarding{padding-top:calc(2rem + env(safe-area-inset-top,0px))}.sheet-inner{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.smart-progress{text-align:center;margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5}.smart-progress #smart-status{font-weight:600;color:#efbd70}.smart-progress #smart-status.on-track{color:#22c98a}.smart-progress #smart-next{font-size:13px;margin-top:4px}.smart-invite{padding:14px;border:1px solid var(--border);border-radius:14px;margin:14px 0}.smart-invite p{font-size:13px;color:var(--muted);margin:8px 0}.smart-invite button{width:100%}
 </style>
 </head>
 <body>
@@ -261,14 +262,14 @@
     <div class="ring-wrap">
       <svg width="130" height="130" viewBox="0 0 130 130">
         <circle class="ring-bg" cx="65" cy="65" r="54"/>
-        <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+        <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/><g id="ring-marks"></g>
       </svg>
       <div class="ring-label">
         <span class="ring-pct" id="ring-pct">0%</span><span class="ring-sub" id="ring-sub">0 ml</span>
       </div>
     </div>
 
-    <div class="stats-row" hidden>
+    <div id="smart-progress" class="smart-progress" aria-live="polite"><p id="smart-status"></p><p id="smart-next"></p></div><div class="stats-row" hidden>
       <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">ml hoy</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-bottles">0</div><div class="stat-lbl">botellas</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">días seguidos</div></div>
@@ -279,7 +280,7 @@
       <span id="btn-main-label">Tomé una botella — 900 ml</span>
     </button>
 
-    <p id="remaining-compact" class="compact-remaining" aria-live="polite"></p><div id="undo-bar" class="undo-bar" hidden><span id="undo-text" role="status"></span><button onclick="undoLast()">Deshacer</button></div>
+    <p id="remaining-compact" hidden></p><div id="undo-bar" class="undo-bar" hidden><span id="undo-text" role="status"></span><button onclick="undoLast()">Deshacer</button></div>
     <div class="quick-row">
       <button class="btn-quick" id="quick-0" onclick="addWater(quickAmounts()[0])">+ 250 ml</button>
       <button class="btn-quick" id="quick-1" onclick="addWater(quickAmounts()[1])">+ 350 ml</button>
@@ -297,7 +298,7 @@
       </button>
     </div>
 
-    <div class="log-section">
+    <div id="reminder-invite" class="smart-invite" hidden><strong>¿Te ayudamos a recordar?</strong><p>Te avisamos cuando necesites una pausa para hidratarte. Los avisos con Agua cerrada aún no están garantizados.</p><button class="btn-sheet-primary" onclick="acceptReminderInvite()">Activar recordatorios</button><button class="btn-ob-ghost" onclick="dismissReminderInvite()">Ahora no</button></div><div class="log-section">
       <div class="log-header">Registro de hoy</div>
       <div id="log-list"></div>
     </div>
@@ -358,9 +359,9 @@
       <button class="btn-toggle" id="btn-notif-toggle" onclick="toggleNotifications()">Activar</button>
     </div>
     <div class="notif-note" id="notif-note" style="display:none">
-      Las notificaciones funcionan mejor con la app abierta o recién minimizada. Con la app totalmente cerrada, Chrome decide cuándo revisar — puede tardar varias horas en lugar de exactamente cada hora.
+      Los avisos se adaptan a tu progreso y al tiempo sin registrar. Con Agua cerrada, el navegador no garantiza que lleguen.
     </div>
-    <details class="setting-details"><summary>Horario de recordatorios</summary><div class="setup-grid"><div class="ob-field"><label for="set-rem-start">Desde (hora)</label><input id="set-rem-start" type="time"></div><div class="ob-field"><label for="set-rem-end">Hasta (hora)</label><input id="set-rem-end" type="time"></div></div><div class="ob-field"><label for="set-rem-gap">Tiempo sin registrar</label><select id="set-rem-gap"><option value="30">30 minutos</option><option value="60">1 hora</option><option value="90">1 h 30</option><option value="120">2 horas</option><option value="180">3 horas</option></select></div><button class="btn-sheet-secondary" onclick="testNotification()">Probar notificación</button></details>
+    <details class="setting-details"><summary>Horario de recordatorios</summary><div class="setup-grid"><div class="ob-field"><label for="set-rem-start">Desde (hora)</label><input id="set-rem-start" type="time"></div><div class="ob-field"><label for="set-rem-end">Hasta (hora)</label><input id="set-rem-end" type="time"></div></div><button class="btn-sheet-secondary" onclick="testNotification()">Probar notificación</button></details>
     <div class="sheet-actions">
       <button class="btn-sheet-primary" onclick="saveSettings()">Guardar cambios</button>
       <button class="btn-sheet-secondary" onclick="exportData()">⬇ Exportar historial (JSON)</button>
@@ -485,8 +486,8 @@ function finishSimple(){
 //  APP INIT
 // ═══════════════════════════════════════════════
 function quickAmounts(){return (getProfile()||{}).quick||[250,350,500];}
-function reminderPrefs(){return (getProfile()||{}).reminder||{start:'09:00',end:'20:00',gap:60};}
-function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · cada '+r.gap+' min';}
+function reminderPrefs(){const r=(getProfile()||{}).reminder;return {start:r?.start||'07:00',end:r?.end||'21:00',gap:120};}
+function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · según tu progreso';}
 let installPrompt=null;
 function installedAgua(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
 function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();if(section.hidden)return;document.getElementById('install-help').hidden=true;}
@@ -496,6 +497,8 @@ async function installAgua(){if(installPrompt){const p=installPrompt;installProm
 const MILESTONES=[7,30,100];
 function awardedMilestones(){try{const v=JSON.parse(localStorage.getItem(K_MILESTONES));return Array.isArray(v)?v.filter(n=>MILESTONES.includes(n)):[];}catch{return [];}}
 function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+' días de constancia';note.append(title,document.createTextNode('Un pequeño hábito que ya forma parte de tu día.'));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
+function dismissReminderInvite(){localStorage.setItem('hydro_reminder_invite','1');document.getElementById('reminder-invite').hidden=true;}
+async function acceptReminderInvite(){dismissReminderInvite();if(!notifEnabled())await toggleNotifications();}
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -511,7 +514,7 @@ function startApp(){
   initReminders();
 }
 
-let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(refreshDay,30000);
+let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
 window.addEventListener('load',()=>{
   const p=getProfile();
   if(p) startApp();
@@ -602,22 +605,48 @@ function currentHourKey(){
   return `${todayKey()}-${d.getHours()}`;
 }
 
+const SMART_MESSAGES={
+ morning:['Un vaso de agua para empezar bien el día.','¿Ya hiciste tu primera pausa para hidratarte?','Tu botella te espera. Empieza poco a poco.','Un buen momento para tu primer vaso.','Empieza el día a tu ritmo, con un poco de agua.'],
+ behind:['Una pequeña pausa para hidratarte puede venir bien.','¿Qué tal un vaso de agua cuando tengas un momento?','Tu próximo objetivo está en camino. Ve poco a poco.','Haz una pausa y escucha a tu cuerpo.','Unos sorbos ahora pueden ayudarte a mantener el hábito.','No hace falta recuperar todo de golpe.','¿Tienes tu botella cerca?','Un momento para cuidarte entre actividades.'],
+ idle:['Hace un rato que no registras agua. ¿Has bebido algo?','Si ya bebiste, puedes registrarlo ahora.','Una pausa breve puede ayudarte a recordar tu hidratación.','¿Cómo va tu botella hoy?','Recuerda registrar lo que ya bebiste.'],
+ evening:['Termina el día a tu ritmo, sin forzarte.','Si tienes sed, toma unos sorbos. No hace falta compensar de golpe.','Tu meta es orientativa. Escucha a tu cuerpo.','Cada pequeño hábito cuenta, incluso al final del día.','No necesitas beber todo lo pendiente antes de dormir.'],
+ ahead:['Vas a buen ritmo.','Tu constancia cuenta.','Sigue a tu ritmo.','Tu progreso va bien.','Un hábito a la vez.'],
+ milestone:['Objetivo intermedio alcanzado.','Un paso más en tu hábito diario.','Buen avance durante el día.','Ya completaste esta etapa.','Continúa a tu ritmo.'],
+ done:['Meta diaria alcanzada.','Completaste tu objetivo de hoy.','Buen trabajo con tu hábito de hoy.','Tu meta está cumplida; sigue escuchando a tu cuerpo.','Hoy alcanzaste tu objetivo.']
+};
+const clockMinute=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
+function hydrationPlan(goal,now=new Date(),prefs=reminderPrefs()){
+ const start=clockMinute(prefs.start),end=clockMinute(prefs.end),span=end-start;
+ const bounds=[start,start+span*5/14,start+span*10/14,end],fractions=[0,1/3,11/15,1];
+ const minute=now.getHours()*60+now.getMinutes();let i=minute<bounds[1]?1:minute<bounds[2]?2:3;
+ const ratio=minute<=start?0:minute>=end?1:fractions[i-1]+(fractions[i]-fractions[i-1])*(minute-bounds[i-1])/(bounds[i]-bounds[i-1]);
+ return {start,end,minute,expected:goal*ratio,targets:fractions.slice(1).map((v,j)=>j===2?goal:Math.round(goal*v/50)*50),bounds:bounds.slice(1),index:i-1};
+}
+function formatClock(m){m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function renderSmart(){
+ const p=getProfile();if(!p)return;const total=todayEntries().reduce((a,e)=>a+e.ml,0),plan=hydrationPlan(p.goal);
+ const status=document.getElementById('smart-status'),next=document.getElementById('smart-next'),marks=document.getElementById('ring-marks');
+ marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
+ const idx=plan.targets.findIndex((v,i)=>i>=plan.index&&v>total);
+ status.textContent=total>=p.goal?'Meta diaria alcanzada':plan.minute>=plan.end?'Termina el día sin forzarte':total>=plan.expected?'Vas a buen ritmo':'Una pequeña pausa para hidratarte';
+ status.classList.toggle('on-track',total>=plan.expected);
+ next.textContent=total>=p.goal||plan.minute>=plan.end?'':idx<0?'Objetivo intermedio alcanzado': 'Próximo objetivo: '+plan.targets[idx].toLocaleString('es')+' ml · '+formatClock(plan.bounds[idx]);
+}
+function chooseMessage(kind){const list=SMART_MESSAGES[kind];let recent=[];try{recent=JSON.parse(localStorage.getItem('hydro_recent_messages')||'[]');if(!Array.isArray(recent))recent=[];}catch{}const candidates=list.filter(m=>!recent.includes(m));const pool=candidates.length?candidates:list;const msg=pool[Math.floor(Math.random()*pool.length)];localStorage.setItem('hydro_recent_messages',JSON.stringify([...recent,msg].slice(-4)));return msg;}
 function checkReminderNow(fromSW){
  if(!notifEnabled()||!('Notification' in window)||Notification.permission!=='granted')return;
  const p=getProfile();if(!p)return;const r=reminderPrefs(),now=new Date(),minute=now.getHours()*60+now.getMinutes(),clock=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
  if(minute<clock(r.start)||minute>=clock(r.end))return;
  const latest=Math.max(0,...todayEntries().map(e=>Number(e.ts)||0)),last=Number(localStorage.getItem(K_LAST_NOTIF))||0;
- if(now.getTime()-Math.max(latest,last)<r.gap*60000)return;
+ if(now.getTime()-Math.max(latest,last)<120*60000)return;
+ if(!latest&&minute-clock(r.start)<90)return;
  const total=todayEntries().reduce((s,e)=>s+e.ml,0);if(total>=p.goal)return;
- localStorage.setItem(K_LAST_NOTIF,String(now.getTime()));fireNotification(p,total);
+ const plan=hydrationPlan(p.goal,now,r);if(total>=plan.expected-Math.min(150,p.goal*.05))return;
+ const kind=minute>=plan.bounds[1]?'evening':total===0&&minute<plan.bounds[0]?'morning':latest&&now.getTime()-latest>=180*60000?'idle':'behind';
+ localStorage.setItem(K_LAST_NOTIF,String(now.getTime()));fireNotification(p,total,chooseMessage(kind));
 }
-function fireNotification(p, total){
-  const remaining = Math.max(0, p.goal - total);
-  const title = '💧 Hora de hidratarte';
-  const body = total === 0
-    ? 'Todavía no registraste agua hoy.'
-    : `Llevas ${total.toLocaleString('es')} ml. Faltan ${remaining.toLocaleString('es')} ml para tu meta.`;
-
+function fireNotification(p,total,body){
+ const title='Agua · Una pausa para ti';
   if(swRegistration){
     swRegistration.showNotification(title, {
       body,
@@ -748,6 +777,7 @@ function addWater(ml){
     document.getElementById('undo-text').textContent=ml+' ml · Meta alcanzada';
     celebrateMilestone();
   }
+  if(!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua())document.getElementById('reminder-invite').hidden=false;
   return true;
 }
 
@@ -857,6 +887,7 @@ function render(){
   document.getElementById('ring-sub').textContent='de '+goal.toLocaleString('es')+' ml';
   document.getElementById('remaining-compact').textContent=remaining?'Te faltan '+remaining.toLocaleString('es')+' ml':'Meta alcanzada';
   document.getElementById('streak-compact').textContent=calcStreak()+' días de constancia';
+  renderSmart();
 
   document.getElementById('stat-total').textContent=total>=1000
     ?(total/1000).toFixed(1).replace('.',',')+' L':total;
@@ -1160,7 +1191,7 @@ function openSettings(){
   document.getElementById('set-name-val').textContent=p.name||'—';
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
-  quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;document.getElementById('set-rem-gap').value=r.gap;
+  quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;
   refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
 }
@@ -1169,7 +1200,7 @@ function saveSettings(){
   if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
   const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
   const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
-  p.quick=fields.map(f=>Number(f.value));p.reminder={start,end,gap:Number(document.getElementById('set-rem-gap').value)};
+  p.quick=fields.map(f=>Number(f.value));p.reminder={start,end,gap:120};
   freezeGoals();
   p.goal=Math.min(6000,Math.max(500,parseInt(document.getElementById('set-goal').value)||2700));
   p.bottleMl=Math.min(3000,Math.max(50,parseInt(document.getElementById('set-bottle').value)||900));
