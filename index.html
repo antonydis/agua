@@ -642,7 +642,7 @@ function formatClock(m){m=Math.round(m);return String(Math.floor(m/60)).padStart
 function renderSmart(){
  const p=getProfile();if(!p)return;const total=todayEntries().reduce((a,e)=>a+e.ml,0),plan=hydrationPlan(p.goal);
  const status=document.getElementById('smart-status'),next=document.getElementById('smart-next'),marks=document.getElementById('ring-marks');
- marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI-Math.PI/2;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
+ marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
  const idx=plan.targets.findIndex((v,i)=>i>=plan.index&&v>total);
  status.textContent=total>=p.goal?'Meta diaria alcanzada':plan.minute>=plan.end?'Termina el día sin forzarte':total>=plan.expected?'Vas a buen ritmo':'Una pequeña pausa para hidratarte';
  status.classList.toggle('on-track',total>=plan.expected);
