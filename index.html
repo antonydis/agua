@@ -219,7 +219,7 @@
 <div class="ob-fields"><div class="ob-field"><label for="ob-goal">Meta diaria de agua (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="1" value="2000"><p id="goal-hint" class="goal-note" style="margin:8px 0 0" aria-live="polite"></p></div>
 <details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p id="goal-method"></p><p>Parte del agua proviene de la comida y de otras bebidas. Ajusta esta meta según lo que consumes, el clima y tus necesidades. No te fuerces a beber para alcanzarla.</p><p>Para adultos sanos. Si eres menor, estás en embarazo o lactancia, o tienes restricciones médicas de líquidos, sigue una orientación profesional.</p><p class="goal-source">Fuente del modelo: Yamada et al., Science (2022), doi: 10.1126/science.abm8668.</p></details>
 <div class="ob-field"><label for="ob-bottle">Capacidad de tu botella (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="1"></div></div>
-<button class="btn-ob" onclick="finishSimple()">Continuar</button><button class="btn-ob-ghost" onclick="showSetup(false)">Volver</button><p class="ob-sub">Sin cuenta. Tus datos se quedan en este dispositivo.</p></section><section id="setup-install" hidden><p class="ob-eyebrow">Último paso</p><h1 class="ob-title" id="install-title">Lleva Agua contigo</h1><p class="ob-sub" id="install-description">Añade Agua a tu pantalla de inicio para encontrarla fácilmente.</p><div class="install-illustration" aria-hidden="true"><svg viewBox="0 0 100 100" width="92" height="92"><rect x="10" y="10" width="80" height="80" rx="20" fill="#172238"/><path d="M50 21C39 38 28 48 28 62a22 22 0 0 0 44 0C72 48 61 38 50 21Z" fill="#3b9eff"/></svg></div><button class="btn-ob" id="setup-install-button" onclick="installAgua(true)">Añadir a pantalla de inicio</button><div id="setup-install-help" class="install-guide" hidden></div><button class="btn-ob-ghost" onclick="completeSetup()">Continuar sin añadir</button></section></div></div>
+<button class="btn-ob" onclick="finishSimple()">Continuar</button><button class="btn-ob-ghost" onclick="showSetup(false)">Volver</button><p class="ob-sub">Sin cuenta. Tus datos se quedan en este dispositivo.</p></section><section id="setup-install" hidden><p class="ob-eyebrow">Último paso</p><h1 class="ob-title" id="install-title">Lleva Agua contigo</h1><p class="ob-sub" id="install-description">Añade Agua a tu pantalla de inicio para encontrarla fácilmente.</p><div class="install-illustration" aria-hidden="true"><svg viewBox="0 0 100 100" width="92" height="92"><rect x="10" y="10" width="80" height="80" rx="20" fill="#172238"/><path d="M50 21C39 38 28 48 28 62a22 22 0 0 0 44 0C72 48 61 38 50 21Z" fill="#3b9eff"/></svg></div><button class="btn-ob" id="setup-install-button" onclick="installAgua(true)">Agregar a pantalla de inicio</button><div id="setup-install-help" class="install-guide" hidden></div><button class="btn-ob-ghost" onclick="completeSetup()">Continuar sin añadir</button></section></div></div>
 
 <!-- ══ CELEBRATION ══ -->
 <div id="celebration">
@@ -368,7 +368,7 @@
       <button class="btn-sheet-secondary" onclick="exportData()">Guardar una copia de mi progreso</button>
       <button class="btn-sheet-secondary" onclick="document.getElementById('import-file-input').click()">Recuperar mi progreso</button>
       <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" onchange="importData(event)">
-      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.4</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
+      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.5</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
     </div>
   </div>
 </div>
@@ -391,7 +391,7 @@ function freezeGoals(){const g=goals(),p=getProfile();if(!p)return;for(const k o
 const CIRC      = 2 * Math.PI * 54;
 
 function allData(){ try{return JSON.parse(localStorage.getItem(K_LOG))||{}}catch{return{}} }
-function saveAll(d){ try{localStorage.setItem(K_LOG,JSON.stringify(d))}catch{alert('Almacenamiento lleno. Exportá y limpiá datos viejos.')} }
+function saveAll(d){try{localStorage.setItem(K_LOG,JSON.stringify(d));return true;}catch{alert('No se pudo guardar. Guarda una copia de tu progreso y libera espacio.');return false;}}
 function getProfile(){ try{return JSON.parse(localStorage.getItem(K_PROFILE))||null}catch{return null} }
 function saveProfile(p){ localStorage.setItem(K_PROFILE,JSON.stringify(p)) }
 function todayKey(){
@@ -404,7 +404,7 @@ function dateKey(d){
   return `${y}-${m}-${day}`; // fecha LOCAL del dispositivo, no UTC
 }
 function todayEntries(){ return allData()[todayKey()]||[] }
-function saveToday(e){ const d=allData(); d[todayKey()]=e; saveAll(d);freezeGoals() }
+function saveToday(e){const d=allData();d[todayKey()]=e;if(!saveAll(d))return false;freezeGoals();return true;}
 
 // ═══════════════════════════════════════════════
 //  CONTEXTUAL GREETING
@@ -493,7 +493,7 @@ function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementB
 let installPrompt=null;
 function installedAgua(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
 function deviceKind(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(navigator.userAgent)?'android':'desktop';}
-function installLabel(){return deviceKind()==='desktop'?'Añadir a mi computadora':'Añadir a pantalla de inicio';}
+function installLabel(){return deviceKind()==='desktop'?'Añadir a mi computadora':'Agregar a pantalla de inicio';}
 function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();document.getElementById('install-app').textContent=installLabel();document.getElementById('setup-install-button').textContent=installLabel();}
 function showInstallSetup(){document.getElementById('setup-person').hidden=true;document.getElementById('setup-goal').hidden=true;document.getElementById('setup-install').hidden=false;document.getElementById('onboarding').scrollTop=0;document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
 function completeSetup(){localStorage.removeItem('hydro_setup_pending');startApp();}
@@ -503,7 +503,7 @@ async function installAgua(setup=false){
  if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'&&setup&&localStorage.getItem('hydro_setup_pending'))completeSetup();}catch{}refreshInstall();return;}
  const help=document.getElementById(setup?'setup-install-help':'install-help');help.hidden=false;help.replaceChildren();
  const ua=navigator.userAgent,kind=deviceKind(),embedded=/Instagram|FBAN|FBAV|WhatsApp|Line\//i.test(ua);
- const steps=embedded?['Abre el menú de esta ventana.','Elige abrir en Safari, Chrome o tu navegador habitual.','Vuelve a elegir Añadir a pantalla de inicio.']:kind==='ios'?['Abre Agua en Safari.','Toca Compartir (el cuadrado con una flecha hacia arriba).','Selecciona Añadir a pantalla de inicio y confirma.']:kind==='android'?['Abre Agua en Chrome.','Toca el menú de tres puntos.','Elige Añadir a pantalla de inicio o Instalar aplicación y confirma.']:['Busca la opción de instalar o añadir la aplicación en el menú del navegador.','Si no aparece, guarda Agua como marcador.'];
+ const steps=embedded?['Abre el menú de esta ventana.','Elige abrir en Safari, Chrome o tu navegador habitual.','Vuelve a elegir Agregar a pantalla de inicio.']:kind==='ios'?['Abre Agua en Safari.','Toca Compartir (el cuadrado con una flecha hacia arriba).','Selecciona Agregar a pantalla de inicio y confirma.']:kind==='android'?['Abre Agua en Chrome.','Toca el menú de tres puntos.','Elige Agregar a pantalla de inicio o Instalar aplicación y confirma.']:['Busca la opción de instalar o añadir la aplicación en el menú del navegador.','Si no aparece, guarda Agua como marcador.'];
  const list=document.createElement('ol');steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;list.append(li);});help.append(list);
  if(setup){const done=document.createElement('button');done.className='btn-ob';done.textContent='Continuar';done.onclick=completeSetup;help.append(done);}
 }
@@ -513,6 +513,8 @@ function awardedMilestones(){try{const v=JSON.parse(localStorage.getItem(K_MILES
 function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+' días de constancia';note.append(title,document.createTextNode('Un pequeño hábito que ya forma parte de tu día.'));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
 function dismissReminderInvite(){localStorage.setItem('hydro_reminder_invite','1');document.getElementById('reminder-invite').hidden=true;}
 async function acceptReminderInvite(){dismissReminderInvite();if(!notifEnabled())await toggleNotifications();}
+async function protectLocalStorage(){try{if(navigator.storage?.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist();}catch{}}
+let appStarted=false;
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -525,7 +527,7 @@ function startApp(){
   refreshInstall();
   render();
   updateGreeting();
-  initReminders();
+  if(!appStarted){appStarted=true;initReminders();protectLocalStorage();}
   if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua())document.getElementById('reminder-invite').hidden=false;
 }
 
@@ -783,7 +785,7 @@ function addWater(ml){
   const now=new Date();
   const entries=todayEntries();
   entries.push({ml,time:now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}),ts:now.getTime()});
-  saveToday(entries);
+  if(!saveToday(entries))return false;
   lastUndo={day:todayKey(),ts:now.getTime()};clearTimeout(undoTimer);document.getElementById('undo-text').textContent=ml+' ml registrados';document.getElementById('undo-bar').hidden=false;undoTimer=setTimeout(()=>{document.getElementById('undo-bar').hidden=true;lastUndo=null},12000);
   const after=entries.reduce((s,e)=>s+e.ml,0);
   render();
