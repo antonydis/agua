@@ -479,7 +479,7 @@ function personalizeGoal(){
 function finishSimple(){
  const g=document.getElementById('ob-goal'), b=document.getElementById('ob-bottle');
  if(!g.reportValidity()||!b.reportValidity()||!g.value||!b.value)return;
- const n=document.getElementById('ob-name');if(!n.value.trim()){showStep('person');n.focus();return;}saveProfile({name:n.value.trim().slice(0,60),goal:Number(g.value),bottleMl:Number(b.value)});
+ const n=document.getElementById('ob-name');if(!n.value.trim()){showStep('person');n.focus();return;}saveProfile({...getProfile(),name:n.value.trim().slice(0,60),goal:Number(g.value),bottleMl:Number(b.value)});
  if(installedAgua()){completeSetup();return;}
  localStorage.setItem('hydro_setup_pending','1');showInstallSetup();
 }
@@ -495,7 +495,7 @@ function installedAgua(){return window.matchMedia('(display-mode: standalone)').
 function deviceKind(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(navigator.userAgent)?'android':'desktop';}
 function installLabel(){return deviceKind()==='desktop'?'Añadir a mi computadora':'Agregar a pantalla de inicio';}
 function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();document.getElementById('install-app').textContent=installLabel();document.getElementById('setup-install-button').textContent=installLabel();}
-function showInstallSetup(){showStep('install');document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
+function showInstallSetup(){const p=getProfile();if(p){document.getElementById('ob-name').value=p.name||'';document.getElementById('ob-goal').value=p.goal;document.getElementById('ob-bottle').value=p.bottleMl;}showStep('install');document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
 function completeSetup(){localStorage.removeItem('hydro_setup_pending');startApp();}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();if(localStorage.getItem('hydro_setup_pending'))completeSetup();});
@@ -522,7 +522,7 @@ function captureNfc(){const u=new URL(location.href);if(!u.searchParams.has('add
 function clearNfc(){pendingNfc=null;try{sessionStorage.removeItem(NFC_PENDING);}catch{}}
 function showNfc(){if(!pendingNfc){try{pendingNfc=JSON.parse(sessionStorage.getItem(NFC_PENDING));}catch{}}if(!pendingNfc)return;if(!parseNfcAmount(String(pendingNfc.ml))||Date.now()-pendingNfc.at>30*60*1000){clearNfc();return;}const d=document.getElementById('nfc-dialog');if(d.open)return;const ml=pendingNfc.ml;document.getElementById('nfc-amount').textContent=ml.toLocaleString('es')+' ml';document.getElementById('nfc-confirm').textContent='Agregar '+ml.toLocaleString('es')+' ml';document.getElementById('nfc-status').textContent='';document.getElementById('nfc-confirm').disabled=false;d.showModal();}
 function cancelNfc(){clearNfc();document.getElementById('nfc-dialog').close();}
-function confirmNfc(){if(nfcBusy||!pendingNfc)return;const ml=pendingNfc.ml;nfcBusy=true;const btn=document.getElementById('nfc-confirm');btn.disabled=true;try{let last;try{last=JSON.parse(localStorage.getItem(NFC_LAST));}catch{}if(last&&last.ml===ml&&Date.now()-last.at<10000){document.getElementById('nfc-status').textContent='Esta cantidad ya se registró hace unos segundos.';return;}if(!addWater(ml)){document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';return;}try{localStorage.setItem(NFC_LAST,JSON.stringify({ml,at:Date.now()}));}catch{}cancelNfc();}finally{nfcBusy=false;btn.disabled=false;}}
+async function confirmNfc(){if(nfcBusy||!pendingNfc)return;const ml=pendingNfc.ml;nfcBusy=true;const btn=document.getElementById('nfc-confirm');btn.disabled=true;const commit=()=>{if(!pendingNfc)return;let last;try{last=JSON.parse(localStorage.getItem(NFC_LAST));}catch{}if(last&&last.ml===ml&&Date.now()-last.at<10000){document.getElementById('nfc-status').textContent='Esta cantidad ya se registró hace unos segundos.';return;}if(!addWater(ml)){document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';return;}try{localStorage.setItem(NFC_LAST,JSON.stringify({ml,at:Date.now()}));}catch{}cancelNfc();};try{if(navigator.locks?.request)await navigator.locks.request('agua-nfc-register',commit);else commit();}catch{document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';}finally{nfcBusy=false;btn.disabled=false;}}
 document.getElementById('nfc-dialog').addEventListener('cancel',clearNfc);
 function refreshNfcLink(){const ml=parseNfcAmount(document.getElementById('nfc-capacity').value),out=document.getElementById('nfc-link');const u=new URL('./',location.href);if(ml){u.searchParams.set('add',String(ml));u.searchParams.set('source','nfc');}out.value=ml?u.href:'';document.getElementById('nfc-copy').disabled=!ml;document.getElementById('nfc-copy-status').textContent='';}
 async function copyNfcLink(){const input=document.getElementById('nfc-link'),status=document.getElementById('nfc-copy-status');if(!input.value)return;try{await navigator.clipboard.writeText(input.value);status.textContent='Enlace copiado.';}catch{input.focus();input.select();status.textContent='Selecciona y copia el enlace.';}}
@@ -541,7 +541,7 @@ function startApp(){
   updateGreeting();
   if(!appStarted){appStarted=true;initReminders();protectLocalStorage();}
   showNfc();
-  if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua())document.getElementById('reminder-invite').hidden=false;
+  if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua()&&'Notification' in window&&Notification.permission!=='denied')document.getElementById('reminder-invite').hidden=false;
 }
 
 let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
@@ -808,7 +808,7 @@ function addWater(ml){
     document.getElementById('undo-text').textContent=ml+' ml · Meta alcanzada';
     celebrateMilestone();
   }
-  if(!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&(installedAgua()||deviceKind()!=='ios'))document.getElementById('reminder-invite').hidden=false;
+  if(!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&(installedAgua()||deviceKind()!=='ios')&&'Notification' in window&&Notification.permission!=='denied')document.getElementById('reminder-invite').hidden=false;
   return true;
 }
 
@@ -1055,7 +1055,7 @@ function importData(event){
  }
  const quick=Array.isArray(p.quick)&&p.quick.length===3&&p.quick.every(v=>valid(v,1,5000))?p.quick:[250,350,500];
  const r=p.reminder,clock=v=>typeof v==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
- const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end&&[30,60,90,120,180].includes(r.gap)?r:{start:'09:00',end:'20:00',gap:60};
+ const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end?{start:r.start,end:r.end,gap:120}:{start:'07:00',end:'21:00',gap:120};
  const profile={name:typeof p.name==='string'?p.name.slice(0,100):'',goal:p.daily_goal_ml,bottleMl:p.bottle_ml,quick,reminder};
  if(!confirm('Importar '+Object.keys(newLog).length+' días? Se reemplazará el historial actual.'))return;
  const keys=[K_LOG,K_GOALS,K_PROFILE,K_MILESTONES],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));localStorage.setItem(K_MILESTONES,JSON.stringify(Array.isArray(parsed.milestones)?parsed.milestones.filter(n=>MILESTONES.includes(n)):[]));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
@@ -1230,9 +1230,9 @@ function openSettings(){
   refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
 }
-function closeSettings(){document.getElementById('settings-sheet').classList.remove('show');}
+function closeSettings(){document.getElementById('settings-sheet').classList.remove('show');document.querySelector('.btn-settings').focus();} document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('settings-sheet').classList.contains('show')&&!document.querySelector('dialog[open]'))closeSettings();});
 function saveSettings(){
-  const p=getProfile()||{};p.name=document.getElementById('set-name-val').value.trim().slice(0,60);
+  const p=getProfile()||{};const nameField=document.getElementById('set-name-val');nameField.value=nameField.value.trim();p.name=nameField.value.slice(0,60);
   if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
   const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
   const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
