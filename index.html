@@ -202,6 +202,7 @@
 .smart-progress{text-align:center;margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5}.smart-progress #smart-status{font-weight:600;color:#efbd70}.smart-progress #smart-status.on-track{color:#22c98a}.smart-progress #smart-next{font-size:13px;margin-top:4px}.smart-invite{padding:14px;border:1px solid var(--border);border-radius:14px;margin:14px 0}.smart-invite p{font-size:13px;color:var(--muted);margin:8px 0}.smart-invite button{width:100%}
 .install-illustration{text-align:center;margin:0 0 20px}.install-guide{margin:12px 0;font-size:14px;line-height:1.6;color:var(--muted)}.install-guide ol,#install-help ol{padding-left:22px}.install-guide li,#install-help li{margin:8px 0}
 .welcome{text-align:center}.welcome img{margin:0 auto 18px;display:block;border-radius:24px}.welcome .ob-title{font-size:38px}.step-top,.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.step-top{color:var(--muted);font-size:13px}.back-btn{border:1px solid var(--border);background:var(--surface2);color:inherit;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}.settings-heading .sheet-title{margin:0}.step-track{height:4px;border-radius:4px;background:var(--surface2);margin-bottom:24px}.step-track i{display:block;background:var(--blue);height:100%;border-radius:4px}.name-input{width:50%;min-width:0}.header-name{color:var(--muted);font-size:13px}
+.ring-wrap svg{width:210px;height:210px}.ring-bg,.ring-fill{stroke-width:7}.ring-label{gap:1px}.ring-kicker,.ring-percent{font-size:11px;letter-spacing:.08em;color:var(--muted)}.ring-pct{font-size:37px;line-height:1.15}.ring-percent{color:#79c9ff;margin-top:5px}.smart-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}.smart-stage{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px;border-bottom:2px solid var(--surface2);padding:5px 0 9px}.smart-stage strong{font-size:14px;color:inherit}.smart-stage.reached{color:#22c98a;border-color:#22c98a}.smart-stage.upcoming{color:#79c9ff;border-color:#399cf5}.smart-progress #smart-next:not([hidden]){border-radius:10px;background:var(--surface2);padding:9px;color:var(--muted)}.nfc-dialog{text-align:center;max-width:360px}.nfc-art{margin:0 auto 8px}.nfc-dialog h2{font-size:21px}.nfc-amount{color:#79c9ff;font-size:32px;font-weight:700;margin:8px 0}.nfc-dialog .btn-sheet-primary{margin-top:16px;width:100%}.nfc-dialog .btn-ob-ghost{width:100%}.nfc-link{width:100%;padding:10px;border-radius:10px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:13px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -259,15 +260,15 @@
 
     <div class="ring-wrap">
       <svg width="130" height="130" viewBox="0 0 130 130">
-        <circle class="ring-bg" cx="65" cy="65" r="54"/>
+        <defs><linearGradient id="water-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#79d3ff"/><stop offset="100%" stop-color="#2589ed"/></linearGradient></defs><circle class="ring-bg" cx="65" cy="65" r="54"/>
         <circle class="ring-fill" id="ring-fill" cx="65" cy="65" r="54" stroke-dasharray="339.3" stroke-dashoffset="339.3"/><g id="ring-marks"></g>
       </svg>
       <div class="ring-label">
-        <span class="ring-pct" id="ring-pct">0%</span><span class="ring-sub" id="ring-sub">0 ml</span>
+        <span class="ring-kicker">HOY</span><span class="ring-pct" id="ring-pct">0%</span><span class="ring-sub" id="ring-sub">0 ml</span><span class="ring-percent" id="ring-percent"></span>
       </div>
     </div>
 
-    <div id="smart-progress" class="smart-progress" aria-live="polite"><p id="smart-status"></p><p id="smart-next"></p></div><div class="stats-row" hidden>
+    <div id="smart-progress" class="smart-progress" aria-live="polite"><p id="smart-status"></p><div id="smart-stages" class="smart-stages"></div><p id="smart-next"></p></div><div class="stats-row" hidden>
       <div class="stat-card"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">ml hoy</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-bottles">0</div><div class="stat-lbl">botellas</div></div>
       <div class="stat-card"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">días seguidos</div></div>
@@ -360,7 +361,7 @@
       Los avisos se adaptan a tu progreso y al tiempo sin registrar. Con Agua cerrada, el navegador no garantiza que lleguen.
     </div>
     <details class="setting-details"><summary>Horario de recordatorios</summary><div class="setup-grid"><div class="ob-field"><label for="set-rem-start">Desde (hora)</label><input id="set-rem-start" type="time"></div><div class="ob-field"><label for="set-rem-end">Hasta (hora)</label><input id="set-rem-end" type="time"></div></div><button class="btn-sheet-secondary" onclick="testNotification()">Probar notificación</button></details>
-    <div class="sheet-actions">
+    <details class="setting-details"><summary>Conectar mi botella (NFC)</summary><p class="goal-note">Copia este enlace y escríbelo en tu etiqueta NFC. Cada lectura pedirá confirmación.</p><div class="ob-field"><label for="nfc-capacity">Capacidad (ml)</label><input id="nfc-capacity" type="number" min="1" max="5000" step="1" inputmode="numeric" oninput="refreshNfcLink()"></div><input id="nfc-link" class="nfc-link" readonly aria-label="Enlace NFC"><button id="nfc-copy" class="btn-sheet-secondary" onclick="copyNfcLink()">Copiar enlace NFC</button><p id="nfc-copy-status" class="goal-note" role="status"></p></details><div class="sheet-actions">
       <button class="btn-sheet-primary" onclick="saveSettings()">Guardar cambios</button>
       <button class="btn-sheet-secondary" onclick="exportData()">Guardar una copia de mi progreso</button>
       <button class="btn-sheet-secondary" onclick="document.getElementById('import-file-input').click()">Recuperar mi progreso</button>
@@ -370,7 +371,7 @@
   </div>
 </div>
 
-<dialog id="day-dialog" class="day-dialog"><div class="sheet-title">Registro del día</div><label for="edit-date">Fecha</label><input id="edit-date" type="date" onchange="if(validDay(this.value)){selectedDay=this.value;renderDay();}else{this.value=selectedDay;}"><p id="edit-total" class="compact-remaining"></p><div id="edit-list"></div><div class="custom-row"><input id="edit-amount" type="number" min="1" max="5000" placeholder="Cantidad (ml)" aria-label="Cantidad en ml"><button class="btn-add-c" onclick="addPast()">Agregar</button></div><button class="btn-sheet-primary" onclick="document.getElementById('day-dialog').close()">Listo</button></dialog>
+<dialog id="nfc-dialog" class="day-dialog nfc-dialog" aria-labelledby="nfc-title"><div class="nfc-art" aria-hidden="true"><svg viewBox="0 0 130 130" width="110" height="110"><circle cx="65" cy="65" r="60" fill="#399cf5" opacity=".08"/><rect x="52" y="12" width="26" height="13" rx="4" fill="#7ebefa"/><path d="M54 25H76V36Q93 44 93 60V108Q93 117 84 117H46Q37 117 37 108V60Q37 44 54 36Z" fill="#203c58" stroke="#75bbf9" stroke-width="2"/><path d="M40 68Q52 59 66 68T90 68V108Q90 114 83 114H47Q40 114 40 108Z" fill="#399cf5"/><path d="M99 37Q114 48 99 59M105 29Q130 48 105 67" stroke="#75bbf9" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg></div><h2 id="nfc-title">¿Terminaste tu botella?</h2><p id="nfc-amount" class="nfc-amount"></p><p class="goal-note">Agrega esta cantidad a tu progreso de hoy.</p><p id="nfc-status" role="status" class="goal-note"></p><button id="nfc-confirm" class="btn-sheet-primary" onclick="confirmNfc()">Agregar</button><button class="btn-ob-ghost" onclick="cancelNfc()">Cancelar</button></dialog><dialog id="day-dialog" class="day-dialog"><div class="sheet-title">Registro del día</div><label for="edit-date">Fecha</label><input id="edit-date" type="date" onchange="if(validDay(this.value)){selectedDay=this.value;renderDay();}else{this.value=selectedDay;}"><p id="edit-total" class="compact-remaining"></p><div id="edit-list"></div><div class="custom-row"><input id="edit-amount" type="number" min="1" max="5000" placeholder="Cantidad (ml)" aria-label="Cantidad en ml"><button class="btn-add-c" onclick="addPast()">Agregar</button></div><button class="btn-sheet-primary" onclick="document.getElementById('day-dialog').close()">Listo</button></dialog>
 <!-- off-screen share canvas -->
 <div id="share-canvas-wrap"><canvas id="share-canvas" width="1080" height="1080"></canvas></div>
 
@@ -514,6 +515,18 @@ function dismissReminderInvite(){localStorage.setItem('hydro_reminder_invite','1
 async function acceptReminderInvite(){dismissReminderInvite();if(!notifEnabled())await toggleNotifications();}
 async function protectLocalStorage(){try{if(navigator.storage?.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist();}catch{}}
 let appStarted=false;
+const NFC_PENDING='agua_nfc_pending_v1',NFC_LAST='agua_nfc_last_v1';
+let pendingNfc=null,nfcBusy=false;
+function parseNfcAmount(value){return typeof value==='string'&&/^\d{1,4}$/.test(value)&&Number(value)>=1&&Number(value)<=5000?Number(value):null;}
+function captureNfc(){const u=new URL(location.href);if(!u.searchParams.has('add'))return;const values=u.searchParams.getAll('add');const ml=values.length===1?parseNfcAmount(values[0]):null;u.searchParams.delete('add');u.searchParams.delete('source');history.replaceState(history.state,'',u.pathname+u.search+u.hash);if(ml===null)return;pendingNfc={ml,at:Date.now()};try{sessionStorage.setItem(NFC_PENDING,JSON.stringify(pendingNfc));}catch{}}
+function clearNfc(){pendingNfc=null;try{sessionStorage.removeItem(NFC_PENDING);}catch{}}
+function showNfc(){if(!pendingNfc){try{pendingNfc=JSON.parse(sessionStorage.getItem(NFC_PENDING));}catch{}}if(!pendingNfc)return;if(!parseNfcAmount(String(pendingNfc.ml))||Date.now()-pendingNfc.at>30*60*1000){clearNfc();return;}const d=document.getElementById('nfc-dialog');if(d.open)return;const ml=pendingNfc.ml;document.getElementById('nfc-amount').textContent=ml.toLocaleString('es')+' ml';document.getElementById('nfc-confirm').textContent='Agregar '+ml.toLocaleString('es')+' ml';document.getElementById('nfc-status').textContent='';document.getElementById('nfc-confirm').disabled=false;d.showModal();}
+function cancelNfc(){clearNfc();document.getElementById('nfc-dialog').close();}
+function confirmNfc(){if(nfcBusy||!pendingNfc)return;const ml=pendingNfc.ml;nfcBusy=true;const btn=document.getElementById('nfc-confirm');btn.disabled=true;try{let last;try{last=JSON.parse(localStorage.getItem(NFC_LAST));}catch{}if(last&&last.ml===ml&&Date.now()-last.at<10000){document.getElementById('nfc-status').textContent='Esta cantidad ya se registró hace unos segundos.';return;}if(!addWater(ml)){document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';return;}try{localStorage.setItem(NFC_LAST,JSON.stringify({ml,at:Date.now()}));}catch{}cancelNfc();}finally{nfcBusy=false;btn.disabled=false;}}
+document.getElementById('nfc-dialog').addEventListener('cancel',clearNfc);
+function refreshNfcLink(){const ml=parseNfcAmount(document.getElementById('nfc-capacity').value),out=document.getElementById('nfc-link');const u=new URL('./',location.href);if(ml){u.searchParams.set('add',String(ml));u.searchParams.set('source','nfc');}out.value=ml?u.href:'';document.getElementById('nfc-copy').disabled=!ml;document.getElementById('nfc-copy-status').textContent='';}
+async function copyNfcLink(){const input=document.getElementById('nfc-link'),status=document.getElementById('nfc-copy-status');if(!input.value)return;try{await navigator.clipboard.writeText(input.value);status.textContent='Enlace copiado.';}catch{input.focus();input.select();status.textContent='Selecciona y copia el enlace.';}}
+captureNfc();
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
@@ -527,6 +540,7 @@ function startApp(){
   render();
   updateGreeting();
   if(!appStarted){appStarted=true;initReminders();protectLocalStorage();}
+  showNfc();
   if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua())document.getElementById('reminder-invite').hidden=false;
 }
 
@@ -643,11 +657,11 @@ function formatClock(m){m=Math.round(m);return String(Math.floor(m/60)).padStart
 function renderSmart(){
  const p=getProfile();if(!p)return;const total=todayEntries().reduce((a,e)=>a+e.ml,0),plan=hydrationPlan(p.goal);
  const status=document.getElementById('smart-status'),next=document.getElementById('smart-next'),marks=document.getElementById('ring-marks');
- marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const l=document.createElementNS('http://www.w3.org/2000/svg','line');for(const [k,n] of Object.entries({x1:65+49*Math.cos(a),y1:65+49*Math.sin(a),x2:65+59*Math.cos(a),y2:65+59*Math.sin(a)}))l.setAttribute(k,n);l.setAttribute('stroke',total>=v?'#22c98a':'#eef4ff');l.setAttribute('stroke-width','2');l.setAttribute('stroke-linecap','round');marks.append(l);}
+ marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const [k,n] of Object.entries({cx:65+54*Math.cos(a),cy:65+54*Math.sin(a),r:3.5}))dot.setAttribute(k,n);dot.setAttribute('fill',total>=v?'#22c98a':'#0b1220');dot.setAttribute('stroke',total>=v?'#93ead0':'#a6b8d0');dot.setAttribute('stroke-width','1.5');marks.append(dot);}
  const idx=plan.targets.findIndex((v,i)=>i>=plan.index&&v>total);
  status.textContent=total>=p.goal?'Meta diaria alcanzada':plan.minute>=plan.end?'Termina el día sin forzarte':total>=plan.expected?'Vas a buen ritmo':'Una pequeña pausa para hidratarte';
  status.classList.toggle('on-track',total>=plan.expected);
- next.textContent=total>=p.goal||plan.minute>=plan.end?'':idx<0?'Objetivo intermedio alcanzado': 'Próximo objetivo: '+plan.targets[idx].toLocaleString('es')+' ml · '+formatClock(plan.bounds[idx]);
+ const stages=document.getElementById('smart-stages');stages.replaceChildren();for(const [i,v] of plan.targets.entries()){const item=document.createElement('div');item.className='smart-stage'+(total>=v?' reached':i===idx?' upcoming':'');const name=document.createElement('span');name.textContent=(total>=v?'✓ ':'')+['Mañana','Tarde','Noche'][i];const amount=document.createElement('strong');amount.textContent=v.toLocaleString('es')+' ml';const time=document.createElement('small');time.textContent=formatClock(plan.bounds[i]);item.append(name,amount,time);stages.append(item);}next.textContent=total>=p.goal||plan.minute>=plan.end?'':idx<0?'Objetivo intermedio alcanzado':(plan.targets[idx]-total).toLocaleString('es')+' ml para tu próximo objetivo';next.hidden=!next.textContent;
 }
 function chooseMessage(kind){const list=SMART_MESSAGES[kind];let recent=[];try{recent=JSON.parse(localStorage.getItem('hydro_recent_messages')||'[]');if(!Array.isArray(recent))recent=[];}catch{}const candidates=list.filter(m=>!recent.includes(m));const pool=candidates.length?candidates:list;const msg=pool[Math.floor(Math.random()*pool.length)];localStorage.setItem('hydro_recent_messages',JSON.stringify([...recent,msg].slice(-4)));return msg;}
 function checkReminderNow(fromSW){
@@ -900,7 +914,7 @@ function render(){
 
   const offset=CIRC*(1-Math.min(1,total/goal));
   document.getElementById('ring-fill').style.strokeDashoffset=offset;
-  document.getElementById('ring-fill').style.stroke=pct>=100?'var(--green)':'var(--blue)';
+  document.getElementById('ring-fill').style.stroke=pct>=100?'var(--green)':'url(#water-gradient)';document.getElementById('ring-percent').textContent=pct+' %';
   document.getElementById('ring-pct').textContent=total.toLocaleString('es');
   document.getElementById('ring-sub').textContent='de '+goal.toLocaleString('es')+' ml';
   document.getElementById('remaining-compact').textContent=remaining?'Te faltan '+remaining.toLocaleString('es')+' ml':'Meta alcanzada';
@@ -1211,6 +1225,7 @@ function openSettings(){
   document.getElementById('set-name-val').value=p.name||'';
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
+  document.getElementById('nfc-capacity').value=p.bottleMl||900;refreshNfcLink();
   quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;
   refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
@@ -1236,7 +1251,7 @@ function saveSettings(){
 }
 function resetAll(){
   if(!confirm('¿Segura? Esto borra todo tu historial y perfil.')) return;
-  for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF,K_MILESTONES,"hydro_setup_pending","hydro_reminder_invite","hydro_recent_messages"])localStorage.removeItem(k); location.reload();
+  for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF,K_MILESTONES,"hydro_setup_pending","hydro_reminder_invite","hydro_recent_messages",NFC_LAST])localStorage.removeItem(k);clearNfc(); location.reload();
 }
 document.getElementById('settings-sheet').addEventListener('click',function(e){
   if(e.target===this) this.classList.remove('show');
