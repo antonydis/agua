@@ -201,25 +201,22 @@
 .milestone-note{background:#19332e;border-radius:12px;padding:12px;margin:8px 0;color:#b1f3da;text-align:center;font-size:14px}.milestone-note strong{display:block;font-size:16px;margin-bottom:4px}body{padding-bottom:calc(3rem + env(safe-area-inset-bottom,0px))}.header{padding-top:calc(1rem + env(safe-area-inset-top,0px))}#onboarding{padding-top:calc(2rem + env(safe-area-inset-top,0px))}.sheet-inner{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .smart-progress{text-align:center;margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5}.smart-progress #smart-status{font-weight:600;color:#efbd70}.smart-progress #smart-status.on-track{color:#22c98a}.smart-progress #smart-next{font-size:13px;margin-top:4px}.smart-invite{padding:14px;border:1px solid var(--border);border-radius:14px;margin:14px 0}.smart-invite p{font-size:13px;color:var(--muted);margin:8px 0}.smart-invite button{width:100%}
 .install-illustration{text-align:center;margin:0 0 20px}.install-guide{margin:12px 0;font-size:14px;line-height:1.6;color:var(--muted)}.install-guide ol,#install-help ol{padding-left:22px}.install-guide li,#install-help li{margin:8px 0}
+.welcome{text-align:center}.welcome img{margin:0 auto 18px;display:block;border-radius:24px}.welcome .ob-title{font-size:38px}.step-top,.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.step-top{color:var(--muted);font-size:13px}.back-btn{border:1px solid var(--border);background:var(--surface2);color:inherit;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}.settings-heading .sheet-title{margin:0}.step-track{height:4px;border-radius:4px;background:var(--surface2);margin-bottom:24px}.step-track i{display:block;background:var(--blue);height:100%;border-radius:4px}.name-input{width:50%;min-width:0}.header-name{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 
 <!-- ══ ONBOARDING ══ -->
 <div id="onboarding"><div class="ob-wrap">
-<section id="setup-person"><p class="ob-eyebrow">Paso 1 de 2</p><h1 class="ob-title">Cuéntanos sobre ti</h1><p class="ob-sub">Una estimación para adultos sanos. Puedes omitir este paso.</p>
-<div class="ob-fields">
-<div class="setup-grid"><div class="ob-field"><label for="ob-age">Edad (años)</label><input id="ob-age" type="number" min="18" max="100" step="1" inputmode="numeric"></div><div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250" step="any" inputmode="decimal"></div></div>
-<div class="ob-field"><label for="ob-sex">Sexo (para la estimación)</label><select id="ob-sex"><option value="">Seleccionar</option><option value="0">Femenino</option><option value="1">Masculino</option></select></div>
-<div class="ob-field"><label for="ob-activity">Actividad habitual</label><select id="ob-activity"><option value="1.5">Baja · Mayormente sentado</option><option value="1.75" selected>Moderada · Vida activa</option><option value="2">Alta · Actividad frecuente</option></select></div>
-</div><button class="btn-ob" onclick="personalizeGoal()">Continuar</button><button class="btn-ob-ghost" onclick="skipPersonalization()">Omitir personalización</button>
-<button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">¿Ya utilizabas Agua? Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)">
-</section>
-<section id="setup-goal" hidden><p class="ob-eyebrow">Paso 2 de 2</p><h1 class="ob-title">Tu meta diaria</h1><p class="ob-sub">Un punto de partida que puedes ajustar.</p>
+<section id="setup-welcome" class="welcome"><img src="./icons/agua.svg" alt="" width="100" height="100"><h1 class="ob-title">Agua</h1><p class="ob-sub">Hidrátate mejor, sin complicarte.</p><button class="btn-ob" onclick="showStep('person')">Comenzar</button><button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)"></section>
+<section id="setup-person" hidden><div class="step-top"><button class="back-btn" onclick="showStep('welcome')" aria-label="Volver">←</button><span>Paso 1 de 4</span></div><div class="step-track"><i style="width:25%"></i></div><h1 class="ob-title">Cuéntanos sobre ti</h1><div class="ob-fields"><div class="ob-field"><label for="ob-name">¿Cómo te llamas?</label><input id="ob-name" type="text" maxlength="60" required autocomplete="nickname" placeholder="Tu nombre o apodo"></div>
+<div class="ob-field"><label for="ob-sex">Sexo (para la estimación)</label><select id="ob-sex" required><option value="">Seleccionar</option><option value="0">Femenino</option><option value="1">Masculino</option><option value="0.5">Prefiero no decirlo</option></select></div><div class="ob-field"><label for="ob-activity">Actividad habitual</label><select id="ob-activity"><option value="1.5">Baja · Mayormente sentado</option><option value="1.75" selected>Moderada · Vida activa</option><option value="2">Alta · Actividad frecuente</option></select></div></div><button class="btn-ob" onclick="continuePerson()">Continuar</button></section>
+<section id="setup-body" hidden><div class="step-top"><button class="back-btn" onclick="showStep('person')" aria-label="Volver">←</button><span>Paso 2 de 4</span></div><div class="step-track"><i style="width:50%"></i></div><h1 class="ob-title">Conozcamos tus necesidades</h1><p class="ob-sub">Estos datos ayudan a estimar tu meta. Se quedan en tu dispositivo.</p><div class="ob-fields"><div class="ob-field"><label for="ob-age">Edad (años)</label><input id="ob-age" type="number" min="18" max="100" step="1" inputmode="numeric" required></div><div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250" step="any" inputmode="decimal" required></div></div><button class="btn-ob" onclick="personalizeGoal()">Continuar</button><button class="btn-ob-ghost" onclick="skipPersonalization()">Usar una meta sin estimación</button></section>
+<section id="setup-goal" hidden><div class="step-top"><button class="back-btn" onclick="showStep('body')" aria-label="Volver">←</button><span>Paso 3 de 4</span></div><div class="step-track"><i style="width:75%"></i></div><h1 class="ob-title">Tu meta diaria</h1><p class="ob-sub">Un punto de partida que puedes ajustar.</p>
 <div class="ob-fields"><div class="ob-field"><label for="ob-goal">Meta diaria de agua (ml)</label><input id="ob-goal" type="number" min="500" max="6000" step="1" value="2000"><p id="goal-hint" class="goal-note" style="margin:8px 0 0" aria-live="polite"></p></div>
 <details class="goal-explanation"><summary>¿Cómo calculamos tu meta?</summary><p id="goal-method"></p><p>Parte del agua proviene de la comida y de otras bebidas. Ajusta esta meta según lo que consumes, el clima y tus necesidades. No te fuerces a beber para alcanzarla.</p><p>Para adultos sanos. Si eres menor, estás en embarazo o lactancia, o tienes restricciones médicas de líquidos, sigue una orientación profesional.</p><p class="goal-source">Fuente del modelo: Yamada et al., Science (2022), doi: 10.1126/science.abm8668.</p></details>
-<div class="ob-field"><label for="ob-bottle">Capacidad de tu botella (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="1"></div></div>
-<button class="btn-ob" onclick="finishSimple()">Continuar</button><button class="btn-ob-ghost" onclick="showSetup(false)">Volver</button><p class="ob-sub">Sin cuenta. Tus datos se quedan en este dispositivo.</p></section><section id="setup-install" hidden><p class="ob-eyebrow">Último paso</p><h1 class="ob-title" id="install-title">Lleva Agua contigo</h1><p class="ob-sub" id="install-description">Añade Agua a tu pantalla de inicio para encontrarla fácilmente.</p><div class="install-illustration" aria-hidden="true"><svg viewBox="0 0 100 100" width="92" height="92"><rect x="10" y="10" width="80" height="80" rx="20" fill="#172238"/><path d="M50 21C39 38 28 48 28 62a22 22 0 0 0 44 0C72 48 61 38 50 21Z" fill="#3b9eff"/></svg></div><button class="btn-ob" id="setup-install-button" onclick="installAgua(true)">Agregar a pantalla de inicio</button><div id="setup-install-help" class="install-guide" hidden></div><button class="btn-ob-ghost" onclick="completeSetup()">Continuar sin añadir</button></section></div></div>
+<div class="ob-field"><label for="ob-bottle">¿De qué tamaño es tu botella? (ml)</label><input id="ob-bottle" type="number" min="50" max="3000" value="900" step="1"></div></div>
+<button class="btn-ob" onclick="finishSimple()">Aceptar y continuar</button><p class="ob-sub">Sin cuenta. Tus datos se quedan en este dispositivo.</p></section><section id="setup-install" hidden><div class="step-top"><button class="back-btn" onclick="showStep('goal')" aria-label="Volver">←</button><span>Paso 4 de 4</span></div><div class="step-track"><i style="width:100%"></i></div><h1 class="ob-title" id="install-title">Lleva Agua contigo</h1><p class="ob-sub" id="install-description">Añade Agua a tu pantalla de inicio para encontrarla fácilmente.</p><div class="install-illustration" aria-hidden="true"><svg viewBox="0 0 100 100" width="92" height="92"><rect x="10" y="10" width="80" height="80" rx="20" fill="#172238"/><path d="M50 21C39 38 28 48 28 62a22 22 0 0 0 44 0C72 48 61 38 50 21Z" fill="#3b9eff"/></svg></div><button class="btn-ob" id="setup-install-button" onclick="installAgua(true)">Agregar a pantalla de inicio</button><div id="setup-install-help" class="install-guide" hidden></div><button class="btn-ob-ghost" onclick="completeSetup()">Continuar sin añadir</button></section></div></div>
 
 <!-- ══ CELEBRATION ══ -->
 <div id="celebration">
@@ -235,7 +232,7 @@
   <div class="header">
     <div class="header-left">
       <h1>💧 Agua</h1>
-      <p id="header-date">cargando...</p>
+      <p id="header-date">cargando...</p><p id="header-name" class="header-name" hidden></p>
     </div>
     <button class="btn-settings" onclick="openSettings()" aria-label="Ajustes">⚙️</button>
   </div>
@@ -341,10 +338,10 @@
 <div id="settings-sheet">
   <div class="sheet-inner">
     <div class="sheet-handle"></div>
-    <div class="sheet-title">Ajustes</div><div id="install-section" hidden><button id="install-app" class="btn-sheet-secondary" onclick="installAgua()">Instalar Agua</button><p id="install-help" class="goal-note" hidden></p></div>
+    <div class="settings-heading"><div class="sheet-title">Ajustes</div><button class="back-btn" onclick="closeSettings()" aria-label="Cerrar ajustes">✕</button></div><div id="install-section" hidden><button id="install-app" class="btn-sheet-secondary" onclick="installAgua()">Instalar Agua</button><p id="install-help" class="goal-note" hidden></p></div>
     <div class="setting-row">
       <div><div class="setting-lbl">Nombre</div></div>
-      <div class="setting-val" id="set-name-val">—</div>
+      <input class="setting-input name-input" id="set-name-val" type="text" maxlength="60" autocomplete="nickname" aria-label="Nombre">
     </div>
     <div class="setting-row">
       <div><div class="setting-lbl">Meta diaria</div><div class="setting-sub">ml de agua</div></div>
@@ -368,7 +365,7 @@
       <button class="btn-sheet-secondary" onclick="exportData()">Guardar una copia de mi progreso</button>
       <button class="btn-sheet-secondary" onclick="document.getElementById('import-file-input').click()">Recuperar mi progreso</button>
       <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" onchange="importData(event)">
-      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.5</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
+      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.6</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
     </div>
   </div>
 </div>
@@ -462,7 +459,9 @@ function updateGreeting(){
 // ═══════════════════════════════════════════════
 //  ONBOARDING
 // ═══════════════════════════════════════════════
-function showSetup(next){document.getElementById('setup-person').hidden=next;document.getElementById('setup-goal').hidden=!next;document.getElementById('onboarding').scrollTop=0;}
+function showStep(step){for(const id of ['welcome','person','body','goal','install'])document.getElementById('setup-'+id).hidden=id!==step;document.getElementById('onboarding').scrollTop=0;}
+function continuePerson(){const n=document.getElementById('ob-name'),sex=document.getElementById('ob-sex');n.value=n.value.trim();if(!n.reportValidity()||!sex.reportValidity())return;showStep('body');}
+function showSetup(next){showStep(next?'goal':'body');}
 function skipPersonalization(){document.getElementById('ob-goal').value=2000;document.getElementById('goal-hint').textContent='2 litros como punto de partida práctico, no una necesidad individual.';document.getElementById('goal-method').textContent='Sin datos personales, usamos 2 litros como valor inicial editable, no como resultado de una fórmula.';showSetup(true);}
 function personalizeGoal(){
  const age=document.getElementById('ob-age'),weight=document.getElementById('ob-weight'),sex=document.getElementById('ob-sex');
@@ -472,14 +471,14 @@ function personalizeGoal(){
  // Approximate beverages: 85% of turnover is food/liquid intake; assume 30% of that is food.
  const proposed=Math.round(turnover*0.85*0.70/100)*100;
  document.getElementById('ob-goal').value=Math.max(500,Math.min(6000,proposed));
- document.getElementById('goal-hint').textContent='Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.';
+ document.getElementById('goal-hint').textContent=(sex.value==='0.5'?'Usamos el promedio de ambos resultados del modelo. ':'')+'Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.';
  document.getElementById('goal-method').textContent='Estimamos el recambio de agua de tu cuerpo según edad, peso, sexo y actividad (estudio de 2022). Suponemos 20 °C, 50 % de humedad, nivel del mar, país de desarrollo alto y persona no atleta. Aproximadamente el 85 % del recambio proviene de alimentos y bebidas; suponemos que el 30 % de esa ingesta viene de comida. El resultado es una aproximación de bebidas, no una necesidad exacta de agua pura.';
  showSetup(true);
 }
 function finishSimple(){
  const g=document.getElementById('ob-goal'), b=document.getElementById('ob-bottle');
  if(!g.reportValidity()||!b.reportValidity()||!g.value||!b.value)return;
- saveProfile({name:'',goal:Number(g.value),bottleMl:Number(b.value)});
+ const n=document.getElementById('ob-name');if(!n.value.trim()){showStep('person');n.focus();return;}saveProfile({name:n.value.trim().slice(0,60),goal:Number(g.value),bottleMl:Number(b.value)});
  if(installedAgua()){completeSetup();return;}
  localStorage.setItem('hydro_setup_pending','1');showInstallSetup();
 }
@@ -495,7 +494,7 @@ function installedAgua(){return window.matchMedia('(display-mode: standalone)').
 function deviceKind(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(navigator.userAgent)?'android':'desktop';}
 function installLabel(){return deviceKind()==='desktop'?'Añadir a mi computadora':'Agregar a pantalla de inicio';}
 function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();document.getElementById('install-app').textContent=installLabel();document.getElementById('setup-install-button').textContent=installLabel();}
-function showInstallSetup(){document.getElementById('setup-person').hidden=true;document.getElementById('setup-goal').hidden=true;document.getElementById('setup-install').hidden=false;document.getElementById('onboarding').scrollTop=0;document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
+function showInstallSetup(){showStep('install');document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
 function completeSetup(){localStorage.removeItem('hydro_setup_pending');startApp();}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();if(localStorage.getItem('hydro_setup_pending'))completeSetup();});
@@ -886,6 +885,7 @@ function calcBestStreak(){
 //  RENDER TODAY
 // ═══════════════════════════════════════════════
 function render(){
+  const name=(getProfile()||{}).name||'';const label=document.getElementById('header-name');label.hidden=!name;label.textContent=name?'Hola, '+name:'';
   const p=getProfile(); const goal=p?p.goal:2700;
   const entries=todayEntries();
   const total=entries.reduce((s,e)=>s+e.ml,0);
@@ -1208,15 +1208,16 @@ function switchView(view,btn){
 // ═══════════════════════════════════════════════
 function openSettings(){
   const p=getProfile()||{};
-  document.getElementById('set-name-val').textContent=p.name||'—';
+  document.getElementById('set-name-val').value=p.name||'';
   document.getElementById('set-goal').value=p.goal||2700;
   document.getElementById('set-bottle').value=p.bottleMl||900;
   quickAmounts().forEach((v,i)=>document.getElementById('set-quick-'+i).value=v);const r=reminderPrefs();document.getElementById('set-rem-start').value=r.start;document.getElementById('set-rem-end').value=r.end;
   refreshInstall();
   document.getElementById('settings-sheet').classList.add('show');
 }
+function closeSettings(){document.getElementById('settings-sheet').classList.remove('show');}
 function saveSettings(){
-  const p=getProfile()||{};
+  const p=getProfile()||{};p.name=document.getElementById('set-name-val').value.trim().slice(0,60);
   if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
   const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
   const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
