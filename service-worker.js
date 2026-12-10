@@ -15,10 +15,8 @@
 //    que es mucho más preciso (cada hora en punto) — esa es la vía más
 //    confiable mientras tengas la app abierta o minimizada recientemente.
 
-const CACHE_NAME = 'agua-v1.3';
+const CACHE_NAME = 'agua-v1.5';
 const CORE=['./','./index.html','./manifest.json','./icons/agua.svg'];
-const VENTANA_INICIO = 9;   // 9am
-const VENTANA_FIN = 20;     // 8pm
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -45,11 +43,6 @@ self.addEventListener('sync', (event) => {
 });
 
 async function checkAndNotify() {
-  const now = new Date();
-  const hour = now.getHours();
-
-  // Silencio fuera de la ventana horaria
-  if (hour < VENTANA_INICIO || hour >= VENTANA_FIN) return;
 
   // Leer datos guardados — el SW no tiene acceso directo a localStorage
   // de la página, así que usamos IndexedDB-like via clients matchAll
