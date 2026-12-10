@@ -15,7 +15,7 @@
 //    que es mucho más preciso (cada hora en punto) — esa es la vía más
 //    confiable mientras tengas la app abierta o minimizada recientemente.
 
-const CACHE_NAME = 'agua-v1.5';
+const CACHE_NAME = 'agua-v1.6';
 const CORE=['./','./index.html','./manifest.json','./icons/agua.svg'];
 
 self.addEventListener('install', (event) => {
