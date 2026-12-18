@@ -203,13 +203,14 @@
 .install-illustration{text-align:center;margin:0 0 20px}.install-guide{margin:12px 0;font-size:14px;line-height:1.6;color:var(--muted)}.install-guide ol,#install-help ol{padding-left:22px}.install-guide li,#install-help li{margin:8px 0}
 .welcome{text-align:center}.welcome img{margin:0 auto 18px;display:block;border-radius:24px}.welcome .ob-title{font-size:38px}.step-top,.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.step-top{color:var(--muted);font-size:13px}.back-btn{border:1px solid var(--border);background:var(--surface2);color:inherit;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}.settings-heading .sheet-title{margin:0}.step-track{height:4px;border-radius:4px;background:var(--surface2);margin-bottom:24px}.step-track i{display:block;background:var(--blue);height:100%;border-radius:4px}.name-input{width:50%;min-width:0}.header-name{color:var(--muted);font-size:13px}
 .ring-wrap svg{width:210px;height:210px}.ring-bg,.ring-fill{stroke-width:7}.ring-label{gap:1px}.ring-kicker,.ring-percent{font-size:11px;letter-spacing:.08em;color:var(--muted)}.ring-pct{font-size:37px;line-height:1.15}.ring-percent{color:#79c9ff;margin-top:5px}.smart-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}.smart-stage{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px;border-bottom:2px solid var(--surface2);padding:5px 0 9px}.smart-stage strong{font-size:14px;color:inherit}.smart-stage.reached{color:#22c98a;border-color:#22c98a}.smart-stage.upcoming{color:#79c9ff;border-color:#399cf5}.smart-progress #smart-next:not([hidden]){border-radius:10px;background:var(--surface2);padding:9px;color:var(--muted)}.nfc-dialog{text-align:center;max-width:360px}.nfc-art{margin:0 auto 8px}.nfc-dialog h2{font-size:21px}.nfc-amount{color:#79c9ff;font-size:32px;font-weight:700;margin:8px 0}.nfc-dialog .btn-sheet-primary{margin-top:16px;width:100%}.nfc-dialog .btn-ob-ghost{width:100%}.nfc-link{width:100%;padding:10px;border-radius:10px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:13px;margin-bottom:8px}
+.language-field{max-width:240px;margin:0 auto 20px;text-align:left}#set-language{width:auto;min-width:120px} html[lang="fr"] .btn-main{font-size:clamp(14px,4vw,18px)}
 </style>
 </head>
 <body>
 
 <!-- ══ ONBOARDING ══ -->
 <div id="onboarding"><div class="ob-wrap">
-<section id="setup-welcome" class="welcome"><img src="./icons/agua.svg" alt="" width="100" height="100"><h1 class="ob-title">Agua</h1><p class="ob-sub">Hidrátate mejor, sin complicarte.</p><button class="btn-ob" onclick="showStep('person')">Comenzar</button><button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)"></section>
+<section id="setup-welcome" class="welcome"><img src="./icons/agua.svg" alt="" width="100" height="100"><h1 class="ob-title">Agua</h1><p class="ob-sub">Hidrátate mejor, sin complicarte.</p><div class="ob-field language-field"><label for="welcome-language">Idioma / Langue</label><select id="welcome-language" onchange="chooseLanguage(this.value)"><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></div><button class="btn-ob" onclick="showStep('person')">Comenzar</button><button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)"></section>
 <section id="setup-person" hidden><div class="step-top"><button class="back-btn" onclick="showStep('welcome')" aria-label="Volver">←</button><span>Paso 1 de 4</span></div><div class="step-track"><i style="width:25%"></i></div><h1 class="ob-title">Cuéntanos sobre ti</h1><div class="ob-fields"><div class="ob-field"><label for="ob-name">¿Cómo te llamas?</label><input id="ob-name" type="text" maxlength="60" required autocomplete="nickname" placeholder="Tu nombre o apodo"></div>
 <div class="ob-field"><label for="ob-sex">Sexo (para la estimación)</label><select id="ob-sex" required><option value="">Seleccionar</option><option value="0">Femenino</option><option value="1">Masculino</option><option value="0.5">Prefiero no decirlo</option></select></div><div class="ob-field"><label for="ob-activity">Actividad habitual</label><select id="ob-activity"><option value="1.5">Baja · Mayormente sentado</option><option value="1.75" selected>Moderada · Vida activa</option><option value="2">Alta · Actividad frecuente</option></select></div></div><button class="btn-ob" onclick="continuePerson()">Continuar</button></section>
 <section id="setup-body" hidden><div class="step-top"><button class="back-btn" onclick="showStep('person')" aria-label="Volver">←</button><span>Paso 2 de 4</span></div><div class="step-track"><i style="width:50%"></i></div><h1 class="ob-title">Conozcamos tus necesidades</h1><p class="ob-sub">Estos datos ayudan a estimar tu meta. Se quedan en tu dispositivo.</p><div class="ob-fields"><div class="ob-field"><label for="ob-age">Edad (años)</label><input id="ob-age" type="number" min="18" max="100" step="1" inputmode="numeric" required></div><div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250" step="any" inputmode="decimal" required></div></div><button class="btn-ob" onclick="personalizeGoal()">Continuar</button><button class="btn-ob-ghost" onclick="skipPersonalization()">Usar una meta sin estimación</button></section>
@@ -340,6 +341,7 @@
   <div class="sheet-inner">
     <div class="sheet-handle"></div>
     <div class="settings-heading"><div class="sheet-title">Ajustes</div><button class="back-btn" onclick="closeSettings()" aria-label="Cerrar ajustes">✕</button></div><div id="install-section" hidden><button id="install-app" class="btn-sheet-secondary" onclick="installAgua()">Instalar Agua</button><p id="install-help" class="goal-note" hidden></p></div>
+    <div class="setting-row"><label class="setting-lbl" for="set-language">Idioma</label><select class="setting-input" id="set-language" onchange="chooseLanguage(this.value)"><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></div>
     <div class="setting-row">
       <div><div class="setting-lbl">Nombre</div></div>
       <input class="setting-input name-input" id="set-name-val" type="text" maxlength="60" autocomplete="nickname" aria-label="Nombre">
@@ -366,7 +368,7 @@
       <button class="btn-sheet-secondary" onclick="exportData()">Guardar una copia de mi progreso</button>
       <button class="btn-sheet-secondary" onclick="document.getElementById('import-file-input').click()">Recuperar mi progreso</button>
       <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" onchange="importData(event)">
-      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.6</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
+      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.7</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
     </div>
   </div>
 </div>
@@ -376,6 +378,301 @@
 <div id="share-canvas-wrap"><canvas id="share-canvas" width="1080" height="1080"></canvas></div>
 
 <script>
+
+const K_LANGUAGE='agua_language_v1';
+const language=localStorage.getItem(K_LANGUAGE)==='fr'?'fr':'es';
+const locale=language==='fr'?'fr-CA':'es-CA';
+const numberLocale=language==='fr'?'fr-CA':'es';
+const FR = {
+  "Hidrátate mejor, sin complicarte.": "Hydrate-toi mieux, en toute simplicité.",
+  "Comenzar": "Commencer",
+  "Recuperar mi progreso": "Restaurer ma progression",
+  "Volver": "Retour",
+  "Paso 1 de 4": "Étape 1 sur 4",
+  "Paso 2 de 4": "Étape 2 sur 4",
+  "Paso 3 de 4": "Étape 3 sur 4",
+  "Paso 4 de 4": "Étape 4 sur 4",
+  "Cuéntanos sobre ti": "Parle-nous de toi",
+  "¿Cómo te llamas?": "Comment t’appelles-tu ?",
+  "Tu nombre o apodo": "Ton prénom ou surnom",
+  "Sexo (para la estimación)": "Sexe (pour l’estimation)",
+  "Seleccionar": "Sélectionner",
+  "Femenino": "Féminin",
+  "Masculino": "Masculin",
+  "Prefiero no decirlo": "Je préfère ne pas répondre",
+  "Actividad habitual": "Activité habituelle",
+  "Baja · Mayormente sentado": "Faible · Surtout assis",
+  "Moderada · Vida activa": "Modérée · Vie active",
+  "Alta · Actividad frecuente": "Élevée · Activité fréquente",
+  "Continuar": "Continuer",
+  "Conozcamos tus necesidades": "Estimons tes besoins",
+  "Estos datos ayudan a estimar tu meta. Se quedan en tu dispositivo.": "Ces données aident à estimer ton objectif. Elles restent sur ton appareil.",
+  "Edad (años)": "Âge (ans)",
+  "Peso (kg)": "Poids (kg)",
+  "Usar una meta sin estimación": "Choisir un objectif sans estimation",
+  "Tu meta diaria": "Ton objectif quotidien",
+  "Un punto de partida que puedes ajustar.": "Un point de départ que tu peux ajuster.",
+  "Meta diaria de agua (ml)": "Objectif quotidien d’eau (ml)",
+  "¿Cómo calculamos tu meta?": "Comment calculons-nous ton objectif ?",
+  "Parte del agua proviene de la comida y de otras bebidas. Ajusta esta meta según lo que consumes, el clima y tus necesidades. No te fuerces a beber para alcanzarla.": "Une partie de l’eau provient des aliments et des autres boissons. Adapte cet objectif selon ce que tu consommes, le climat et tes besoins. Ne te force pas à boire pour l’atteindre.",
+  "Para adultos sanos. Si eres menor, estás en embarazo o lactancia, o tienes restricciones médicas de líquidos, sigue una orientación profesional.": "Pour les adultes en bonne santé. Si tu es mineur, enceinte, si tu allaites ou si tu dois limiter les liquides pour des raisons médicales, suis les conseils d’un professionnel.",
+  "Fuente del modelo: Yamada et al., Science (2022), doi: 10.1126/science.abm8668.": "Source du modèle : Yamada et al., Science (2022), doi : 10.1126/science.abm8668.",
+  "¿De qué tamaño es tu botella? (ml)": "Quelle est la capacité de ta bouteille ? (ml)",
+  "Aceptar y continuar": "Accepter et continuer",
+  "Sin cuenta. Tus datos se quedan en este dispositivo.": "Sans compte. Tes données restent sur cet appareil.",
+  "Lleva Agua contigo": "Emporte Agua avec toi",
+  "Añade Agua a tu pantalla de inicio para encontrarla fácilmente.": "Ajoute Agua à ton écran d’accueil pour y accéder facilement.",
+  "Agregar a pantalla de inicio": "Ajouter à l’écran d’accueil",
+  "Continuar sin añadir": "Continuer sans ajouter",
+  "¡Meta cumplida!": "Objectif atteint !",
+  "Hidratación perfecta hoy.": "Objectif d’hydratation atteint aujourd’hui.",
+  "¡Gracias! 💧": "Merci ! 💧",
+  "cargando...": "chargement…",
+  "Ajustes": "Paramètres",
+  "Hoy": "Aujourd’hui",
+  "Historial": "Historique",
+  "Buenos días": "Bonjour",
+  "¡Hola!": "Salut !",
+  "ml tomados hoy": "ml bus aujourd’hui",
+  "HOY": "AUJOURD’HUI",
+  "ml hoy": "ml aujourd’hui",
+  "botellas": "bouteilles",
+  "días seguidos": "jours consécutifs",
+  "Tomé una botella — 900 ml": "J’ai bu une bouteille — 900 ml",
+  "Deshacer": "Annuler",
+  "Otra cantidad": "Autre quantité",
+  "Otra cantidad (ml)": "Autre quantité (ml)",
+  "+ Agregar": "+ Ajouter",
+  "Compartir mi día": "Partager ma journée",
+  "¿Te ayudamos a recordar?": "Besoin d’un rappel ?",
+  "Te avisamos cuando necesites una pausa para hidratarte. Los avisos con Agua cerrada aún no están garantizados.": "Nous te rappelons de prendre une pause pour t’hydrater. Les rappels ne sont pas garantis lorsque Agua est fermée.",
+  "Activar recordatorios": "Activer les rappels",
+  "Ahora no": "Pas maintenant",
+  "Registro de hoy": "Journal du jour",
+  "Tu progreso": "Ta progression",
+  "Consultar o corregir un día": "Consulter ou modifier une journée",
+  "días del período": "jours de la période",
+  "mejor racha del período": "meilleure série de la période",
+  "días con meta": "jours avec objectif atteint",
+  "promedio por día registrado": "moyenne par jour enregistré",
+  "Últimos 14 días": "14 derniers jours",
+  "Meta lograda": "Objectif atteint",
+  "En progreso": "En cours",
+  "Sin registro": "Aucune entrée",
+  "7 días": "7 jours",
+  "30 días": "30 jours",
+  "3 meses": "3 mois",
+  "Todo": "Tout",
+  "Cerrar ajustes": "Fermer les paramètres",
+  "Instalar Agua": "Installer Agua",
+  "Nombre": "Prénom",
+  "Meta diaria": "Objectif quotidien",
+  "ml de agua": "ml d’eau",
+  "Botella principal": "Bouteille principale",
+  "ml del botón grande": "ml du grand bouton",
+  "Cantidades rápidas": "Quantités rapides",
+  "Botón 1 (ml)": "Bouton 1 (ml)",
+  "Botón 2 (ml)": "Bouton 2 (ml)",
+  "Botón 3 (ml)": "Bouton 3 (ml)",
+  "Recordatorios": "Rappels",
+  "9am–8pm si no registraste": "9 h–20 h sans enregistrement",
+  "Activar": "Activer",
+  "Los avisos se adaptan a tu progreso y al tiempo sin registrar. Con Agua cerrada, el navegador no garantiza que lleguen.": "Les rappels s’adaptent à ta progression et au temps écoulé sans enregistrement. Ils ne sont pas garantis lorsque Agua est fermée.",
+  "Horario de recordatorios": "Horaire des rappels",
+  "Desde (hora)": "De (heure)",
+  "Hasta (hora)": "À (heure)",
+  "Probar notificación": "Tester une notification",
+  "Conectar mi botella (NFC)": "Connecter ma bouteille (NFC)",
+  "Copia este enlace y escríbelo en tu etiqueta NFC. Cada lectura pedirá confirmación.": "Copie ce lien et écris-le sur ton étiquette NFC. Chaque lecture demandera une confirmation.",
+  "Capacidad (ml)": "Capacité (ml)",
+  "Enlace NFC": "Lien NFC",
+  "Copiar enlace NFC": "Copier le lien NFC",
+  "Guardar cambios": "Enregistrer les modifications",
+  "Guardar una copia de mi progreso": "Sauvegarder ma progression",
+  "Borrar mis datos": "Effacer mes données",
+  "Agua · Versión 1.7": "Agua · Version 1.7",
+  "Buscar actualizaciones": "Rechercher des mises à jour",
+  "¿Terminaste tu botella?": "Tu as terminé ta bouteille ?",
+  "Agrega esta cantidad a tu progreso de hoy.": "Ajoute cette quantité à ta progression du jour.",
+  "Agregar": "Ajouter",
+  "Cancelar": "Annuler",
+  "Registro del día": "Journal de la journée",
+  "Fecha": "Date",
+  "Cantidad (ml)": "Quantité (ml)",
+  "Cantidad en ml": "Quantité en ml",
+  "Listo": "Terminé",
+  "Idioma": "Langue",
+  "No se pudo guardar. Guarda una copia de tu progreso y libera espacio.": "Impossible d’enregistrer. Sauvegarde ta progression et libère de l’espace.",
+  "Buenas tardes": "Bon après-midi",
+  "Buenas noches": "Bonsoir",
+  "Empezá el día con un vaso de agua. Tu cuerpo lo agradece antes del café.": "Commence ta journée avec un verre d’eau, si tu en as envie.",
+  "Aún no registraste nada hoy. Una botella ahora te pone en camino.": "Tu n’as encore rien enregistré aujourd’hui. Pense à noter ce que tu as bu.",
+  "La tarde avanza y todavía está en cero. Un buen momento para ponerse al día.": "La journée avance et tu n’as rien enregistré. Pense à noter ce que tu as bu.",
+  "Hidratación perfecta hoy. ¡Seguí así mañana!": "Objectif atteint aujourd’hui. Continue à ton rythme demain !",
+  "Vas muy bien para la hora.": "Tu avances bien.",
+  "Una botella más y lo lográs.": "Continue à ton rythme, sans te forcer.",
+  "Vas a la mitad. Mantené el ritmo esta tarde.": "Tu es à mi-chemin. Continue à ton rythme.",
+  "A la mitad del camino — es momento de acelerar un poco.": "Tu es à mi-chemin. Écoute ta soif.",
+  "Arrancaste. Ahora mantené el ritmo, vaso a vaso.": "C’est parti. Continue à ton rythme, verre après verre.",
+  "Todavía hay tiempo de llegar a la meta hoy.": "Continue à ton rythme aujourd’hui.",
+  "2 litros como punto de partida práctico, no una necesidad individual.": "2 litres comme point de départ pratique, et non comme besoin individuel.",
+  "Sin datos personales, usamos 2 litros como valor inicial editable, no como resultado de una fórmula.": "Sans données personnelles, nous utilisons 2 litres comme valeur initiale modifiable, et non comme résultat d’un calcul.",
+  "Usamos el promedio de ambos resultados del modelo. ": "Nous utilisons la moyenne des deux résultats du modèle. ",
+  "Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.": "Estimation indicative des boissons, et pas seulement de l’eau pure. Tu peux l’ajuster.",
+  "Estimamos el recambio de agua de tu cuerpo según edad, peso, sexo y actividad (estudio de 2022). Suponemos 20 °C, 50 % de humedad, nivel del mar, país de desarrollo alto y persona no atleta. Aproximadamente el 85 % del recambio proviene de alimentos y bebidas; suponemos que el 30 % de esa ingesta viene de comida. El resultado es una aproximación de bebidas, no una necesidad exacta de agua pura.": "Nous estimons le renouvellement de l’eau dans ton corps selon ton âge, ton poids, ton sexe et ton activité (étude de 2022). Le modèle suppose une température de 20 °C, 50 % d’humidité, le niveau de la mer, un pays à développement humain élevé et une personne non athlète. Environ 85 % du renouvellement provient des aliments et des boissons ; nous supposons que 30 % de cet apport provient des aliments. Le résultat est une estimation des boissons, et non un besoin exact en eau pure.",
+  " · según tu progreso": " · selon ta progression",
+  "Añadir a mi computadora": "Ajouter à mon ordinateur",
+  "Ten Agua a mano": "Garde Agua à portée de main",
+  "Accede a Agua desde tu computadora como una aplicación.": "Accède à Agua sur ton ordinateur comme à une application.",
+  "Abre el menú de esta ventana.": "Ouvre le menu de cette fenêtre.",
+  "Elige abrir en Safari, Chrome o tu navegador habitual.": "Choisis d’ouvrir dans Safari, Chrome ou ton navigateur habituel.",
+  "Vuelve a elegir Agregar a pantalla de inicio.": "Choisis de nouveau Ajouter à l’écran d’accueil.",
+  "Abre Agua en Safari.": "Ouvre Agua dans Safari.",
+  "Toca Compartir (el cuadrado con una flecha hacia arriba).": "Touche Partager (le carré avec une flèche vers le haut).",
+  "Selecciona Agregar a pantalla de inicio y confirma.": "Sélectionne Sur l’écran d’accueil, puis confirme.",
+  "Abre Agua en Chrome.": "Ouvre Agua dans Chrome.",
+  "Toca el menú de tres puntos.": "Touche le menu à trois points.",
+  "Elige Agregar a pantalla de inicio o Instalar aplicación y confirma.": "Choisis Ajouter à l’écran d’accueil ou Installer l’application, puis confirme.",
+  "Busca la opción de instalar o añadir la aplicación en el menú del navegador.": "Cherche l’option d’installation ou d’ajout de l’application dans le menu du navigateur.",
+  "Si no aparece, guarda Agua como marcador.": "Si elle n’apparaît pas, ajoute Agua à tes favoris.",
+  "Buscando actualizaciones…": "Recherche de mises à jour…",
+  "Recargando Agua. Tu progreso se conserva.": "Rechargement d’Agua. Ta progression est conservée.",
+  "No se pudo comprobar la actualización. Inténtalo con conexión.": "Impossible de vérifier les mises à jour. Réessaie avec une connexion.",
+  " días de constancia": " jours de régularité",
+  "Un pequeño hábito que ya forma parte de tu día.": "Une petite habitude qui fait désormais partie de ta journée.",
+  "Agregar ": "Ajouter ",
+  "Esta cantidad ya se registró hace unos segundos.": "Cette quantité a déjà été enregistrée il y a quelques secondes.",
+  "No se pudo registrar. Inténtalo de nuevo.": "Impossible d’enregistrer. Réessaie.",
+  "Enlace copiado.": "Lien copié.",
+  "Selecciona y copia el enlace.": "Sélectionne et copie le lien.",
+  "Meta diaria alcanzada": "Objectif quotidien atteint",
+  "Termina el día sin forzarte": "Termine ta journée sans te forcer",
+  "Vas a buen ritmo": "Tu avances bien",
+  "Una pequeña pausa para hidratarte": "Une petite pause pour t’hydrater",
+  "Mañana": "Matin",
+  "Tarde": "Après-midi",
+  "Noche": "Soir",
+  "Objetivo intermedio alcanzado": "Objectif intermédiaire atteint",
+  " ml para tu próximo objetivo": " ml avant ton prochain objectif",
+  "Agua · Una pausa para ti": "Agua · Une pause pour toi",
+  "Tu navegador no soporta notificaciones.": "Ton navigateur ne prend pas en charge les notifications.",
+  "Sin permiso de notificaciones no podemos avisarte. Podés habilitarlo desde los ajustes del navegador.": "Sans autorisation, nous ne pouvons pas t’envoyer de notifications. Tu peux l’activer dans les paramètres du navigateur.",
+  "💧 Recordatorios activados": "💧 Rappels activés",
+  "Te avisaremos según tu progreso y tu horario habitual.": "Nous t’enverrons des rappels selon ta progression et ton horaire habituel.",
+  "Activado ✓": "Activé ✓",
+  "💧 Notificación de prueba": "💧 Notification de test",
+  "Error al mostrar notificación vía service worker: ": "Erreur d’affichage de la notification via le service worker : ",
+  "Error al mostrar notificación: ": "Erreur d’affichage de la notification : ",
+  "✓ ¡Registrado!": "✓ Enregistré !",
+  " ml registrados": " ml enregistrés",
+  " ml · Meta alcanzada": " ml · Objectif atteint",
+  "¡Increíble!": "Incroyable !",
+  "¡Campeona!": "Bravo !",
+  "¡Lo lograste!": "Tu y es arrivé !",
+  "¡Meta lograda!": "Objectif atteint !",
+  "Tu cuerpo te lo agradece. Hidratación perfecta hoy.": "Ton objectif d’hydratation est atteint aujourd’hui.",
+  "Completaste tu meta de hidratación. ¡Seguí así!": "Tu as atteint ton objectif d’hydratation. Continue à ton rythme !",
+  "Tu disciplina con el agua es un hábito poderoso.": "Ta régularité fait toute la différence.",
+  "Cada célula de tu cuerpo está feliz ahora mismo.": "Une petite victoire dans ton quotidien.",
+  "El agua es vida — y vos la tomás en serio.": "Une bonne habitude, un jour à la fois.",
+  "Hola, ": "Bonjour, ",
+  "¡Meta alcanzada hoy! 🎉": "Objectif atteint aujourd’hui ! 🎉",
+  "Te faltan ": "Il te reste ",
+  "Meta alcanzada": "Objectif atteint",
+  "<div class=\"log-empty\">Sin registros — acercá el chip o tocá el botón</div>": "<div class=\"log-empty\">Aucune entrée — approche ton étiquette NFC ou touche le bouton</div>",
+  "Eliminar": "Supprimer",
+  "Últimos ": "Les ",
+  " días del historial": " derniers jours de l’historique",
+  " días": " derniers jours",
+  "Hoy · ": "Aujourd’hui · ",
+  "Registrado": "Enregistré",
+  "<p class=\"hist-empty\">Todavía no hay registros.</p>": "<p class=\"hist-empty\">Aucune entrée pour le moment.</p>",
+  "Cantidad en ml del registro ": "Quantité en ml de l’entrée ",
+  "Guardar": "Enregistrer",
+  "¿Eliminar este registro?": "Supprimer cette entrée ?",
+  "Mi progreso en Agua": "Ma progression dans Agua",
+  "Perfil o historial inválido": "Profil ou historique invalide",
+  "Fecha o registros inválidos": "Date ou entrées invalides",
+  "Cantidad u hora inválida": "Quantité ou heure invalide",
+  "Importar ": "Importer ",
+  " días? Se reemplazará el historial actual.": " jours ? L’historique actuel sera remplacé.",
+  "Historial restaurado.": "Historique restauré.",
+  "No se pudo importar la copia: ": "Impossible d’importer la sauvegarde : ",
+  "No se pudo leer la copia.": "Impossible de lire la sauvegarde.",
+  "HIDRATACIÓN DEL DÍA": "HYDRATATION DU JOUR",
+  "de meta": "de l’objectif",
+  "tomados": "bus",
+  "meta": "objectif",
+  " día": " jour",
+  "racha": "série",
+  "El horario debe comenzar antes de terminar, dentro del mismo día.": "L’heure de début doit précéder l’heure de fin, au cours de la même journée.",
+  "¿Segura? Esto borra todo tu historial y perfil.": "Confirmer ? Cela effacera tout ton historique et ton profil.",
+  "Un vaso de agua para empezar bien el día.": "Un verre d’eau pour bien commencer la journée.",
+  "¿Ya hiciste tu primera pausa para hidratarte?": "As-tu pris ta première pause pour t’hydrater ?",
+  "Tu botella te espera. Empieza poco a poco.": "Ta bouteille t’attend. Vas-y doucement.",
+  "Un buen momento para tu primer vaso.": "Un bon moment pour ton premier verre.",
+  "Empieza el día a tu ritmo, con un poco de agua.": "Commence la journée à ton rythme, avec un peu d’eau.",
+  "Una pequeña pausa para hidratarte puede venir bien.": "Une petite pause pour t’hydrater peut faire du bien.",
+  "¿Qué tal un vaso de agua cuando tengas un momento?": "Pourquoi pas un verre d’eau quand tu auras un moment ?",
+  "Tu próximo objetivo está en camino. Ve poco a poco.": "Ton prochain objectif approche. Vas-y doucement.",
+  "Haz una pausa y escucha a tu cuerpo.": "Fais une pause et écoute ton corps.",
+  "Unos sorbos ahora pueden ayudarte a mantener el hábito.": "Quelques gorgées peuvent t’aider à garder l’habitude.",
+  "No hace falta recuperar todo de golpe.": "Pas besoin de tout rattraper d’un coup.",
+  "¿Tienes tu botella cerca?": "As-tu ta bouteille à portée de main ?",
+  "Un momento para cuidarte entre actividades.": "Un moment pour prendre soin de toi entre deux activités.",
+  "Hace un rato que no registras agua. ¿Has bebido algo?": "Ça fait un moment que tu n’as rien enregistré. As-tu bu quelque chose ?",
+  "Si ya bebiste, puedes registrarlo ahora.": "Si tu as déjà bu, tu peux l’enregistrer maintenant.",
+  "Una pausa breve puede ayudarte a recordar tu hidratación.": "Une courte pause peut t’aider à penser à ton hydratation.",
+  "¿Cómo va tu botella hoy?": "Comment ça va avec ta bouteille aujourd’hui ?",
+  "Recuerda registrar lo que ya bebiste.": "Pense à enregistrer ce que tu as déjà bu.",
+  "Termina el día a tu ritmo, sin forzarte.": "Termine ta journée à ton rythme, sans te forcer.",
+  "Si tienes sed, toma unos sorbos. No hace falta compensar de golpe.": "Si tu as soif, bois quelques gorgées. Pas besoin de tout compenser d’un coup.",
+  "Tu meta es orientativa. Escucha a tu cuerpo.": "Ton objectif est indicatif. Écoute ton corps.",
+  "Cada pequeño hábito cuenta, incluso al final del día.": "Chaque petite habitude compte, même en fin de journée.",
+  "No necesitas beber todo lo pendiente antes de dormir.": "Pas besoin de boire tout ce qui reste avant de dormir.",
+  "Vas a buen ritmo.": "Tu avances bien.",
+  "Tu constancia cuenta.": "Ta régularité compte.",
+  "Sigue a tu ritmo.": "Continue à ton rythme.",
+  "Tu progreso va bien.": "Ta progression est bonne.",
+  "Un hábito a la vez.": "Une habitude à la fois.",
+  "Objetivo intermedio alcanzado.": "Objectif intermédiaire atteint.",
+  "Un paso más en tu hábito diario.": "Un pas de plus dans ton habitude quotidienne.",
+  "Buen avance durante el día.": "De beaux progrès aujourd’hui.",
+  "Ya completaste esta etapa.": "Tu as terminé cette étape.",
+  "Continúa a tu ritmo.": "Continue à ton rythme.",
+  "Meta diaria alcanzada.": "Objectif quotidien atteint.",
+  "Completaste tu objetivo de hoy.": "Tu as atteint ton objectif d’aujourd’hui.",
+  "Buen trabajo con tu hábito de hoy.": "Bravo pour ton habitude d’aujourd’hui.",
+  "Tu meta está cumplida; sigue escuchando a tu cuerpo.": "Ton objectif est atteint ; continue à écouter ton corps.",
+  "Hoy alcanzaste tu objetivo.": "Tu as atteint ton objectif aujourd’hui."
+};
+function tr(message){return language==='fr'?(FR[message]??message):message;}
+function chooseLanguage(value){
+  if(!['es','fr'].includes(value))return;
+  localStorage.setItem(K_LANGUAGE,value);
+  if(value!==language)location.reload();
+}
+function localizeInterface(){
+  document.documentElement.lang=language;
+  document.getElementById('welcome-language').value=language;
+  document.getElementById('set-language').value=language;
+  if(language==='fr')document.querySelector('link[rel="manifest"]').href='manifest-fr.json';
+  if(language!=='fr')return;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const node=walker.currentNode;
+    if(node.parentElement.closest('script,style'))continue;
+    const key=node.nodeValue.trim();
+    if(Object.hasOwn(FR,key))node.nodeValue=node.nodeValue.replace(key,FR[key]);
+  }
+  for(const element of document.querySelectorAll('[aria-label],[placeholder],[title]')){
+    for(const attr of ['aria-label','placeholder','title']){
+      if(element.hasAttribute(attr))element.setAttribute(attr,tr(element.getAttribute(attr)));
+    }
+  }
+}
+localizeInterface();
+
 // ═══════════════════════════════════════════════
 //  STORAGE  — historial ilimitado
 // ═══════════════════════════════════════════════
@@ -389,7 +686,7 @@ function freezeGoals(){const g=goals(),p=getProfile();if(!p)return;for(const k o
 const CIRC      = 2 * Math.PI * 54;
 
 function allData(){ try{return JSON.parse(localStorage.getItem(K_LOG))||{}}catch{return{}} }
-function saveAll(d){try{localStorage.setItem(K_LOG,JSON.stringify(d));return true;}catch{alert('No se pudo guardar. Guarda una copia de tu progreso y libera espacio.');return false;}}
+function saveAll(d){try{localStorage.setItem(K_LOG,JSON.stringify(d));return true;}catch{alert(tr('No se pudo guardar. Guarda una copia de tu progreso y libera espacio.'));return false;}}
 function getProfile(){ try{return JSON.parse(localStorage.getItem(K_PROFILE))||null}catch{return null} }
 function saveProfile(p){ localStorage.setItem(K_PROFILE,JSON.stringify(p)) }
 function todayKey(){
@@ -411,36 +708,36 @@ function buildGreeting(name, total, goal, streak){
   const h = new Date().getHours();
   const pct = total / goal;
   let period, periodIcon;
-  if(h>=5&&h<12){period='Buenos días';periodIcon='🌅'}
-  else if(h>=12&&h<19){period='Buenas tardes';periodIcon='☀️'}
-  else{period='Buenas noches';periodIcon='🌙'}
+  if(h>=5&&h<12){period=tr('Buenos días');periodIcon='🌅'}
+  else if(h>=12&&h<19){period=tr('Buenas tardes');periodIcon='☀️'}
+  else{period=tr('Buenas noches');periodIcon='🌙'}
 
   let main, sub;
 
   if(total===0){
     if(h<10){
-      main=`${period}, ${name}! 💧`;
-      sub='Empezá el día con un vaso de agua. Tu cuerpo lo agradece antes del café.';
+      main=`${period}, ${name}${language==='fr'?' ':''}! 💧`;
+      sub=tr('Empezá el día con un vaso de agua. Tu cuerpo lo agradece antes del café.');
     } else if(h<14){
-      main=`${period}, ${name}!`;
-      sub='Aún no registraste nada hoy. Una botella ahora te pone en camino.';
+      main=`${period}, ${name}${language==='fr'?' ':''}!`;
+      sub=tr('Aún no registraste nada hoy. Una botella ahora te pone en camino.');
     } else {
       main=`${period}, ${name}.`;
-      sub='La tarde avanza y todavía está en cero. Un buen momento para ponerse al día.';
+      sub=tr('La tarde avanza y todavía está en cero. Un buen momento para ponerse al día.');
     }
   } else if(pct>=1){
-    main=`¡Meta cumplida, ${name}! 🏆`;
-    sub=streak>1?`${streak} días seguidos en meta. Eso es un hábito real.`:'Hidratación perfecta hoy. ¡Seguí así mañana!';
+    main=language==='fr'?`Objectif atteint, ${name} ! 🏆`:`¡Meta cumplida, ${name}! 🏆`;
+    sub=streak>1?(language==='fr'?`${streak} jours consécutifs avec objectif atteint. Une vraie habitude !`:`${streak} días seguidos en meta. Eso es un hábito real.`):tr('Hidratación perfecta hoy. ¡Seguí así mañana!');
   } else if(pct>=0.75){
     const remaining=Math.round(goal-total);
-    main=`Casi llegás, ${name}! 💪`;
-    sub=`Solo faltan ${remaining.toLocaleString('es')} ml. ${h<18?'Vas muy bien para la hora.':'Una botella más y lo lográs.'}`;
+    main=language==='fr'?`Tu y es presque, ${name} ! 💪`:`Casi llegás, ${name}! 💪`;
+    sub=language==='fr'?`Il te reste ${remaining.toLocaleString(numberLocale)} ml. ${h<18?tr('Vas muy bien para la hora.'):tr('Una botella más y lo lográs.')}`:`Solo faltan ${remaining.toLocaleString(numberLocale)} ml. ${h<18?tr('Vas muy bien para la hora.'):tr('Una botella más y lo lográs.')}`;
   } else if(pct>=0.5){
-    main=`Bien encaminada, ${name}. 👍`;
-    sub=h<15?'Vas a la mitad. Mantené el ritmo esta tarde.':'A la mitad del camino — es momento de acelerar un poco.';
+    main=language==='fr'?`Tu es sur la bonne voie, ${name}. 👍`:`Bien encaminada, ${name}. 👍`;
+    sub=h<15?tr('Vas a la mitad. Mantené el ritmo esta tarde.'):tr('A la mitad del camino — es momento de acelerar un poco.');
   } else if(pct>0){
-    main=`Seguimos, ${name}. 🌊`;
-    sub=h<12?'Arrancaste. Ahora mantené el ritmo, vaso a vaso.':'Todavía hay tiempo de llegar a la meta hoy.';
+    main=language==='fr'?`On continue, ${name}. 🌊`:`Seguimos, ${name}. 🌊`;
+    sub=h<12?tr('Arrancaste. Ahora mantené el ritmo, vaso a vaso.'):tr('Todavía hay tiempo de llegar a la meta hoy.');
   }
 
   return {period:`${periodIcon} ${period}`,main,sub};
@@ -460,10 +757,10 @@ function updateGreeting(){
 // ═══════════════════════════════════════════════
 //  ONBOARDING
 // ═══════════════════════════════════════════════
-function showStep(step){for(const id of ['welcome','person','body','goal','install'])document.getElementById('setup-'+id).hidden=id!==step;document.getElementById('onboarding').scrollTop=0;}
+function showStep(step){if(step==='person')localStorage.setItem(K_LANGUAGE,language);for(const id of ['welcome','person','body','goal','install'])document.getElementById('setup-'+id).hidden=id!==step;document.getElementById('onboarding').scrollTop=0;}
 function continuePerson(){const n=document.getElementById('ob-name'),sex=document.getElementById('ob-sex');n.value=n.value.trim();if(!n.reportValidity()||!sex.reportValidity())return;showStep('body');}
 function showSetup(next){showStep(next?'goal':'body');}
-function skipPersonalization(){document.getElementById('ob-goal').value=2000;document.getElementById('goal-hint').textContent='2 litros como punto de partida práctico, no una necesidad individual.';document.getElementById('goal-method').textContent='Sin datos personales, usamos 2 litros como valor inicial editable, no como resultado de una fórmula.';showSetup(true);}
+function skipPersonalization(){document.getElementById('ob-goal').value=2000;document.getElementById('goal-hint').textContent=tr('2 litros como punto de partida práctico, no una necesidad individual.');document.getElementById('goal-method').textContent=tr('Sin datos personales, usamos 2 litros como valor inicial editable, no como resultado de una fórmula.');showSetup(true);}
 function personalizeGoal(){
  const age=document.getElementById('ob-age'),weight=document.getElementById('ob-weight'),sex=document.getElementById('ob-sex');
  if(!age.value||!age.reportValidity()){age.focus();return;}if(!weight.value||!weight.reportValidity()){weight.focus();return;}if(sex.value===''){sex.focus();return;}
@@ -472,8 +769,8 @@ function personalizeGoal(){
  // Approximate beverages: 85% of turnover is food/liquid intake; assume 30% of that is food.
  const proposed=Math.round(turnover*0.85*0.70/100)*100;
  document.getElementById('ob-goal').value=Math.max(500,Math.min(6000,proposed));
- document.getElementById('goal-hint').textContent=(sex.value==='0.5'?'Usamos el promedio de ambos resultados del modelo. ':'')+'Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.';
- document.getElementById('goal-method').textContent='Estimamos el recambio de agua de tu cuerpo según edad, peso, sexo y actividad (estudio de 2022). Suponemos 20 °C, 50 % de humedad, nivel del mar, país de desarrollo alto y persona no atleta. Aproximadamente el 85 % del recambio proviene de alimentos y bebidas; suponemos que el 30 % de esa ingesta viene de comida. El resultado es una aproximación de bebidas, no una necesidad exacta de agua pura.';
+ document.getElementById('goal-hint').textContent=(sex.value==='0.5'?tr('Usamos el promedio de ambos resultados del modelo. '):'')+tr('Estimación orientativa de bebidas, no solo agua pura. Puedes ajustarla.');
+ document.getElementById('goal-method').textContent=tr('Estimamos el recambio de agua de tu cuerpo según edad, peso, sexo y actividad (estudio de 2022). Suponemos 20 °C, 50 % de humedad, nivel del mar, país de desarrollo alto y persona no atleta. Aproximadamente el 85 % del recambio proviene de alimentos y bebidas; suponemos que el 30 % de esa ingesta viene de comida. El resultado es una aproximación de bebidas, no una necesidad exacta de agua pura.');
  showSetup(true);
 }
 function finishSimple(){
@@ -489,13 +786,13 @@ function finishSimple(){
 // ═══════════════════════════════════════════════
 function quickAmounts(){return (getProfile()||{}).quick||[250,350,500];}
 function reminderPrefs(){const r=(getProfile()||{}).reminder;return {start:r?.start||'07:00',end:r?.end||'21:00',gap:120};}
-function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+' · según tu progreso';}
+function refreshPreferences(){quickAmounts().forEach((v,i)=>document.getElementById('quick-'+i).textContent='+ '+v+' ml');const r=reminderPrefs();document.getElementById('notif-status-sub').textContent=r.start+'–'+r.end+tr(' · según tu progreso');}
 let installPrompt=null;
 function installedAgua(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
 function deviceKind(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(navigator.userAgent)?'android':'desktop';}
-function installLabel(){return deviceKind()==='desktop'?'Añadir a mi computadora':'Agregar a pantalla de inicio';}
+function installLabel(){return deviceKind()==='desktop'?tr('Añadir a mi computadora'):tr('Agregar a pantalla de inicio');}
 function refreshInstall(){const section=document.getElementById('install-section');section.hidden=installedAgua();document.getElementById('install-app').textContent=installLabel();document.getElementById('setup-install-button').textContent=installLabel();}
-function showInstallSetup(){const p=getProfile();if(p){document.getElementById('ob-name').value=p.name||'';document.getElementById('ob-goal').value=p.goal;document.getElementById('ob-bottle').value=p.bottleMl;}showStep('install');document.getElementById('install-title').textContent=deviceKind()==='desktop'?'Ten Agua a mano':'Lleva Agua contigo';document.getElementById('install-description').textContent=deviceKind()==='desktop'?'Accede a Agua desde tu computadora como una aplicación.':'Añade Agua a tu pantalla de inicio para encontrarla fácilmente.';refreshInstall();}
+function showInstallSetup(){const p=getProfile();if(p){document.getElementById('ob-name').value=p.name||'';document.getElementById('ob-goal').value=p.goal;document.getElementById('ob-bottle').value=p.bottleMl;}showStep('install');document.getElementById('install-title').textContent=deviceKind()==='desktop'?tr('Ten Agua a mano'):tr('Lleva Agua contigo');document.getElementById('install-description').textContent=deviceKind()==='desktop'?tr('Accede a Agua desde tu computadora como una aplicación.'):tr('Añade Agua a tu pantalla de inicio para encontrarla fácilmente.');refreshInstall();}
 function completeSetup(){localStorage.removeItem('hydro_setup_pending');startApp();}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;refreshInstall();});
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshInstall();if(localStorage.getItem('hydro_setup_pending'))completeSetup();});
@@ -503,14 +800,14 @@ async function installAgua(setup=false){
  if(installPrompt){const p=installPrompt;installPrompt=null;try{await p.prompt();const choice=await p.userChoice;if(choice.outcome==='accepted'&&setup&&localStorage.getItem('hydro_setup_pending'))completeSetup();}catch{}refreshInstall();return;}
  const help=document.getElementById(setup?'setup-install-help':'install-help');help.hidden=false;help.replaceChildren();
  const ua=navigator.userAgent,kind=deviceKind(),embedded=/Instagram|FBAN|FBAV|WhatsApp|Line\//i.test(ua);
- const steps=embedded?['Abre el menú de esta ventana.','Elige abrir en Safari, Chrome o tu navegador habitual.','Vuelve a elegir Agregar a pantalla de inicio.']:kind==='ios'?['Abre Agua en Safari.','Toca Compartir (el cuadrado con una flecha hacia arriba).','Selecciona Agregar a pantalla de inicio y confirma.']:kind==='android'?['Abre Agua en Chrome.','Toca el menú de tres puntos.','Elige Agregar a pantalla de inicio o Instalar aplicación y confirma.']:['Busca la opción de instalar o añadir la aplicación en el menú del navegador.','Si no aparece, guarda Agua como marcador.'];
+ const steps=embedded?[tr('Abre el menú de esta ventana.'),tr('Elige abrir en Safari, Chrome o tu navegador habitual.'),tr('Vuelve a elegir Agregar a pantalla de inicio.')]:kind==='ios'?[tr('Abre Agua en Safari.'),tr('Toca Compartir (el cuadrado con una flecha hacia arriba).'),tr('Selecciona Agregar a pantalla de inicio y confirma.')]:kind==='android'?[tr('Abre Agua en Chrome.'),tr('Toca el menú de tres puntos.'),tr('Elige Agregar a pantalla de inicio o Instalar aplicación y confirma.')]:[tr('Busca la opción de instalar o añadir la aplicación en el menú del navegador.'),tr('Si no aparece, guarda Agua como marcador.')];
  const list=document.createElement('ol');steps.forEach(step=>{const li=document.createElement('li');li.textContent=step;list.append(li);});help.append(list);
- if(setup){const done=document.createElement('button');done.className='btn-ob';done.textContent='Continuar';done.onclick=completeSetup;help.append(done);}
+ if(setup){const done=document.createElement('button');done.className='btn-ob';done.textContent=tr('Continuar');done.onclick=completeSetup;help.append(done);}
 }
-async function updateAgua(){const status=document.getElementById('update-status');status.textContent='Buscando actualizaciones…';try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();status.textContent='Recargando Agua. Tu progreso se conserva.';location.reload();}catch{status.textContent='No se pudo comprobar la actualización. Inténtalo con conexión.';}}
+async function updateAgua(){const status=document.getElementById('update-status');status.textContent=tr('Buscando actualizaciones…');try{const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();status.textContent=tr('Recargando Agua. Tu progreso se conserva.');location.reload();}catch{status.textContent=tr('No se pudo comprobar la actualización. Inténtalo con conexión.');}}
 const MILESTONES=[7,30,100];
 function awardedMilestones(){try{const v=JSON.parse(localStorage.getItem(K_MILESTONES));return Array.isArray(v)?v.filter(n=>MILESTONES.includes(n)):[];}catch{return [];}}
-function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+' días de constancia';note.append(title,document.createTextNode('Un pequeño hábito que ya forma parte de tu día.'));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
+function celebrateMilestone(){const streak=calcStreak(),seen=awardedMilestones(),hit=MILESTONES.filter(n=>n<=streak&&!seen.includes(n));if(!hit.length)return;localStorage.setItem(K_MILESTONES,JSON.stringify([...seen,...hit]));const note=document.getElementById('milestone-note');note.replaceChildren();const title=document.createElement('strong');title.textContent=hit[hit.length-1]+tr(' días de constancia');note.append(title,document.createTextNode(tr('Un pequeño hábito que ya forma parte de tu día.')));note.hidden=false;setTimeout(()=>{note.hidden=true;},12000);}
 function dismissReminderInvite(){localStorage.setItem('hydro_reminder_invite','1');document.getElementById('reminder-invite').hidden=true;}
 async function acceptReminderInvite(){dismissReminderInvite();if(!notifEnabled())await toggleNotifications();}
 async function protectLocalStorage(){try{if(navigator.storage?.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist();}catch{}}
@@ -520,20 +817,20 @@ let pendingNfc=null,nfcBusy=false;
 function parseNfcAmount(value){return typeof value==='string'&&/^\d{1,4}$/.test(value)&&Number(value)>=1&&Number(value)<=5000?Number(value):null;}
 function captureNfc(){const u=new URL(location.href);if(!u.searchParams.has('add'))return;const values=u.searchParams.getAll('add');const ml=values.length===1?parseNfcAmount(values[0]):null;u.searchParams.delete('add');u.searchParams.delete('source');history.replaceState(history.state,'',u.pathname+u.search+u.hash);if(ml===null)return;pendingNfc={ml,at:Date.now()};try{sessionStorage.setItem(NFC_PENDING,JSON.stringify(pendingNfc));}catch{}}
 function clearNfc(){pendingNfc=null;try{sessionStorage.removeItem(NFC_PENDING);}catch{}}
-function showNfc(){if(!pendingNfc){try{pendingNfc=JSON.parse(sessionStorage.getItem(NFC_PENDING));}catch{}}if(!pendingNfc)return;if(!parseNfcAmount(String(pendingNfc.ml))||Date.now()-pendingNfc.at>30*60*1000){clearNfc();return;}const d=document.getElementById('nfc-dialog');if(d.open)return;const ml=pendingNfc.ml;document.getElementById('nfc-amount').textContent=ml.toLocaleString('es')+' ml';document.getElementById('nfc-confirm').textContent='Agregar '+ml.toLocaleString('es')+' ml';document.getElementById('nfc-status').textContent='';document.getElementById('nfc-confirm').disabled=false;d.showModal();}
+function showNfc(){if(!pendingNfc){try{pendingNfc=JSON.parse(sessionStorage.getItem(NFC_PENDING));}catch{}}if(!pendingNfc)return;if(!parseNfcAmount(String(pendingNfc.ml))||Date.now()-pendingNfc.at>30*60*1000){clearNfc();return;}const d=document.getElementById('nfc-dialog');if(d.open)return;const ml=pendingNfc.ml;document.getElementById('nfc-amount').textContent=ml.toLocaleString(numberLocale)+' ml';document.getElementById('nfc-confirm').textContent=tr('Agregar ')+ml.toLocaleString(numberLocale)+' ml';document.getElementById('nfc-status').textContent='';document.getElementById('nfc-confirm').disabled=false;d.showModal();}
 function cancelNfc(){clearNfc();document.getElementById('nfc-dialog').close();}
-async function confirmNfc(){if(nfcBusy||!pendingNfc)return;const ml=pendingNfc.ml;nfcBusy=true;const btn=document.getElementById('nfc-confirm');btn.disabled=true;const commit=()=>{if(!pendingNfc)return;let last;try{last=JSON.parse(localStorage.getItem(NFC_LAST));}catch{}if(last&&last.ml===ml&&Date.now()-last.at<10000){document.getElementById('nfc-status').textContent='Esta cantidad ya se registró hace unos segundos.';return;}if(!addWater(ml)){document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';return;}try{localStorage.setItem(NFC_LAST,JSON.stringify({ml,at:Date.now()}));}catch{}cancelNfc();};try{if(navigator.locks?.request)await navigator.locks.request('agua-nfc-register',commit);else commit();}catch{document.getElementById('nfc-status').textContent='No se pudo registrar. Inténtalo de nuevo.';}finally{nfcBusy=false;btn.disabled=false;}}
+async function confirmNfc(){if(nfcBusy||!pendingNfc)return;const ml=pendingNfc.ml;nfcBusy=true;const btn=document.getElementById('nfc-confirm');btn.disabled=true;const commit=()=>{if(!pendingNfc)return;let last;try{last=JSON.parse(localStorage.getItem(NFC_LAST));}catch{}if(last&&last.ml===ml&&Date.now()-last.at<10000){document.getElementById('nfc-status').textContent=tr('Esta cantidad ya se registró hace unos segundos.');return;}if(!addWater(ml)){document.getElementById('nfc-status').textContent=tr('No se pudo registrar. Inténtalo de nuevo.');return;}try{localStorage.setItem(NFC_LAST,JSON.stringify({ml,at:Date.now()}));}catch{}cancelNfc();};try{if(navigator.locks?.request)await navigator.locks.request('agua-nfc-register',commit);else commit();}catch{document.getElementById('nfc-status').textContent=tr('No se pudo registrar. Inténtalo de nuevo.');}finally{nfcBusy=false;btn.disabled=false;}}
 document.getElementById('nfc-dialog').addEventListener('cancel',clearNfc);
 function refreshNfcLink(){const ml=parseNfcAmount(document.getElementById('nfc-capacity').value),out=document.getElementById('nfc-link');const u=new URL('./',location.href);if(ml){u.searchParams.set('add',String(ml));u.searchParams.set('source','nfc');}out.value=ml?u.href:'';document.getElementById('nfc-copy').disabled=!ml;document.getElementById('nfc-copy-status').textContent='';}
-async function copyNfcLink(){const input=document.getElementById('nfc-link'),status=document.getElementById('nfc-copy-status');if(!input.value)return;try{await navigator.clipboard.writeText(input.value);status.textContent='Enlace copiado.';}catch{input.focus();input.select();status.textContent='Selecciona y copia el enlace.';}}
+async function copyNfcLink(){const input=document.getElementById('nfc-link'),status=document.getElementById('nfc-copy-status');if(!input.value)return;try{await navigator.clipboard.writeText(input.value);status.textContent=tr('Enlace copiado.');}catch{input.focus();input.select();status.textContent=tr('Selecciona y copia el enlace.');}}
 captureNfc();
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
   const p=getProfile(); if(!p) return;
   document.getElementById('header-date').textContent=
-    new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
-  document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl||900} ml`;
+    new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('btn-main-label').textContent=(language==='fr'?`J’ai bu une bouteille — ${p.bottleMl||900} ml`:`Tomé una botella — ${p.bottleMl||900} ml`);
   freezeGoals();
   refreshPreferences();
   refreshInstall();
@@ -544,7 +841,7 @@ function startApp(){
   if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua()&&'Notification' in window&&Notification.permission!=='denied')document.getElementById('reminder-invite').hidden=false;
 }
 
-let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
+let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
 window.addEventListener('load',()=>{
  if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
   const p=getProfile();
@@ -637,13 +934,13 @@ function currentHourKey(){
 }
 
 const SMART_MESSAGES={
- morning:['Un vaso de agua para empezar bien el día.','¿Ya hiciste tu primera pausa para hidratarte?','Tu botella te espera. Empieza poco a poco.','Un buen momento para tu primer vaso.','Empieza el día a tu ritmo, con un poco de agua.'],
- behind:['Una pequeña pausa para hidratarte puede venir bien.','¿Qué tal un vaso de agua cuando tengas un momento?','Tu próximo objetivo está en camino. Ve poco a poco.','Haz una pausa y escucha a tu cuerpo.','Unos sorbos ahora pueden ayudarte a mantener el hábito.','No hace falta recuperar todo de golpe.','¿Tienes tu botella cerca?','Un momento para cuidarte entre actividades.'],
- idle:['Hace un rato que no registras agua. ¿Has bebido algo?','Si ya bebiste, puedes registrarlo ahora.','Una pausa breve puede ayudarte a recordar tu hidratación.','¿Cómo va tu botella hoy?','Recuerda registrar lo que ya bebiste.'],
- evening:['Termina el día a tu ritmo, sin forzarte.','Si tienes sed, toma unos sorbos. No hace falta compensar de golpe.','Tu meta es orientativa. Escucha a tu cuerpo.','Cada pequeño hábito cuenta, incluso al final del día.','No necesitas beber todo lo pendiente antes de dormir.'],
- ahead:['Vas a buen ritmo.','Tu constancia cuenta.','Sigue a tu ritmo.','Tu progreso va bien.','Un hábito a la vez.'],
- milestone:['Objetivo intermedio alcanzado.','Un paso más en tu hábito diario.','Buen avance durante el día.','Ya completaste esta etapa.','Continúa a tu ritmo.'],
- done:['Meta diaria alcanzada.','Completaste tu objetivo de hoy.','Buen trabajo con tu hábito de hoy.','Tu meta está cumplida; sigue escuchando a tu cuerpo.','Hoy alcanzaste tu objetivo.']
+ morning:[tr('Un vaso de agua para empezar bien el día.'),tr('¿Ya hiciste tu primera pausa para hidratarte?'),tr('Tu botella te espera. Empieza poco a poco.'),tr('Un buen momento para tu primer vaso.'),tr('Empieza el día a tu ritmo, con un poco de agua.')],
+ behind:[tr('Una pequeña pausa para hidratarte puede venir bien.'),tr('¿Qué tal un vaso de agua cuando tengas un momento?'),tr('Tu próximo objetivo está en camino. Ve poco a poco.'),tr('Haz una pausa y escucha a tu cuerpo.'),tr('Unos sorbos ahora pueden ayudarte a mantener el hábito.'),tr('No hace falta recuperar todo de golpe.'),tr('¿Tienes tu botella cerca?'),tr('Un momento para cuidarte entre actividades.')],
+ idle:[tr('Hace un rato que no registras agua. ¿Has bebido algo?'),tr('Si ya bebiste, puedes registrarlo ahora.'),tr('Una pausa breve puede ayudarte a recordar tu hidratación.'),tr('¿Cómo va tu botella hoy?'),tr('Recuerda registrar lo que ya bebiste.')],
+ evening:[tr('Termina el día a tu ritmo, sin forzarte.'),tr('Si tienes sed, toma unos sorbos. No hace falta compensar de golpe.'),tr('Tu meta es orientativa. Escucha a tu cuerpo.'),tr('Cada pequeño hábito cuenta, incluso al final del día.'),tr('No necesitas beber todo lo pendiente antes de dormir.')],
+ ahead:[tr('Vas a buen ritmo.'),tr('Tu constancia cuenta.'),tr('Sigue a tu ritmo.'),tr('Tu progreso va bien.'),tr('Un hábito a la vez.')],
+ milestone:[tr('Objetivo intermedio alcanzado.'),tr('Un paso más en tu hábito diario.'),tr('Buen avance durante el día.'),tr('Ya completaste esta etapa.'),tr('Continúa a tu ritmo.')],
+ done:[tr('Meta diaria alcanzada.'),tr('Completaste tu objetivo de hoy.'),tr('Buen trabajo con tu hábito de hoy.'),tr('Tu meta está cumplida; sigue escuchando a tu cuerpo.'),tr('Hoy alcanzaste tu objetivo.')]
 };
 const clockMinute=t=>Number(t.slice(0,2))*60+Number(t.slice(3));
 function hydrationPlan(goal,now=new Date(),prefs=reminderPrefs()){
@@ -659,9 +956,9 @@ function renderSmart(){
  const status=document.getElementById('smart-status'),next=document.getElementById('smart-next'),marks=document.getElementById('ring-marks');
  marks.replaceChildren();for(const v of plan.targets.slice(0,2)){const a=v/p.goal*2*Math.PI;const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');for(const [k,n] of Object.entries({cx:65+54*Math.cos(a),cy:65+54*Math.sin(a),r:3.5}))dot.setAttribute(k,n);dot.setAttribute('fill',total>=v?'#22c98a':'#0b1220');dot.setAttribute('stroke',total>=v?'#93ead0':'#a6b8d0');dot.setAttribute('stroke-width','1.5');marks.append(dot);}
  const idx=plan.targets.findIndex((v,i)=>i>=plan.index&&v>total);
- status.textContent=total>=p.goal?'Meta diaria alcanzada':plan.minute>=plan.end?'Termina el día sin forzarte':total>=plan.expected?'Vas a buen ritmo':'Una pequeña pausa para hidratarte';
+ status.textContent=total>=p.goal?tr('Meta diaria alcanzada'):plan.minute>=plan.end?tr('Termina el día sin forzarte'):total>=plan.expected?tr('Vas a buen ritmo'):tr('Una pequeña pausa para hidratarte');
  status.classList.toggle('on-track',total>=plan.expected);
- const stages=document.getElementById('smart-stages');stages.replaceChildren();for(const [i,v] of plan.targets.entries()){const item=document.createElement('div');item.className='smart-stage'+(total>=v?' reached':i===idx?' upcoming':'');const name=document.createElement('span');name.textContent=(total>=v?'✓ ':'')+['Mañana','Tarde','Noche'][i];const amount=document.createElement('strong');amount.textContent=v.toLocaleString('es')+' ml';const time=document.createElement('small');time.textContent=formatClock(plan.bounds[i]);item.append(name,amount,time);stages.append(item);}next.textContent=total>=p.goal||plan.minute>=plan.end?'':idx<0?'Objetivo intermedio alcanzado':(plan.targets[idx]-total).toLocaleString('es')+' ml para tu próximo objetivo';next.hidden=!next.textContent;
+ const stages=document.getElementById('smart-stages');stages.replaceChildren();for(const [i,v] of plan.targets.entries()){const item=document.createElement('div');item.className='smart-stage'+(total>=v?' reached':i===idx?' upcoming':'');const name=document.createElement('span');name.textContent=(total>=v?'✓ ':'')+[tr('Mañana'),tr('Tarde'),tr('Noche')][i];const amount=document.createElement('strong');amount.textContent=v.toLocaleString(numberLocale)+' ml';const time=document.createElement('small');time.textContent=formatClock(plan.bounds[i]);item.append(name,amount,time);stages.append(item);}next.textContent=total>=p.goal||plan.minute>=plan.end?'':idx<0?tr('Objetivo intermedio alcanzado'):(plan.targets[idx]-total).toLocaleString(numberLocale)+tr(' ml para tu próximo objetivo');next.hidden=!next.textContent;
 }
 function chooseMessage(kind){const list=SMART_MESSAGES[kind];let recent=[];try{recent=JSON.parse(localStorage.getItem('hydro_recent_messages')||'[]');if(!Array.isArray(recent))recent=[];}catch{}const candidates=list.filter(m=>!recent.includes(m));const pool=candidates.length?candidates:list;const msg=pool[Math.floor(Math.random()*pool.length)];localStorage.setItem('hydro_recent_messages',JSON.stringify([...recent,msg].slice(-4)));return msg;}
 function checkReminderNow(fromSW){
@@ -677,7 +974,7 @@ function checkReminderNow(fromSW){
  localStorage.setItem(K_LAST_NOTIF,String(now.getTime()));fireNotification(p,total,chooseMessage(kind));
 }
 function fireNotification(p,total,body){
- const title='Agua · Una pausa para ti';
+ const title=tr('Agua · Una pausa para ti');
   if(swRegistration){
     swRegistration.showNotification(title, {
       body,
@@ -706,7 +1003,7 @@ async function toggleNotifications(){
   }
 
   if(!('Notification' in window)){
-    alert('Tu navegador no soporta notificaciones.');
+    alert(tr('Tu navegador no soporta notificaciones.'));
     return;
   }
 
@@ -715,7 +1012,7 @@ async function toggleNotifications(){
     perm = await Notification.requestPermission();
   }
   if(perm !== 'granted'){
-    alert('Sin permiso de notificaciones no podemos avisarte. Podés habilitarlo desde los ajustes del navegador.');
+    alert(tr('Sin permiso de notificaciones no podemos avisarte. Podés habilitarlo desde los ajustes del navegador.'));
     updateNotifToggleUI();
     return;
   }
@@ -727,8 +1024,8 @@ async function toggleNotifications(){
 
   // Notificación de confirmación
   if(swRegistration){
-    swRegistration.showNotification('💧 Recordatorios activados', {
-      body: 'Te avisaremos según tu progreso y tu horario habitual.',
+    swRegistration.showNotification(tr('💧 Recordatorios activados'), {
+      body: tr('Te avisaremos según tu progreso y tu horario habitual.'),
       icon: PWA_ICON,
       tag: 'water-reminder-setup',
     });
@@ -740,33 +1037,33 @@ function updateNotifToggleUI(){
   const note = document.getElementById('notif-note');
   if(!btn) return;
   const on = notifEnabled() && (typeof Notification !== 'undefined' && Notification.permission === 'granted');
-  btn.textContent = on ? 'Activado ✓' : 'Activar';
+  btn.textContent = on ? tr('Activado ✓') : tr('Activar');
   btn.classList.toggle('on', on);
   if(note) note.style.display = on ? 'block' : 'none';
 }
 
 function testNotification(){
   if(!('Notification' in window)){
-    alert('Tu navegador no soporta notificaciones.');
+    alert(tr('Tu navegador no soporta notificaciones.'));
     return;
   }
   if(Notification.permission !== 'granted'){
-    alert(`Permiso actual: "${Notification.permission}". Activá los recordatorios primero (botón de arriba) para conceder el permiso.`);
+    alert((language==='fr'?`Autorisation actuelle : "${Notification.permission}". Active d’abord les rappels (bouton ci-dessus) pour donner l’autorisation.`:`Permiso actual: "${Notification.permission}". Activá los recordatorios primero (botón de arriba) para conceder el permiso.`));
     return;
   }
   const p = getProfile();
   const total = todayEntries().reduce((s,e)=>s+e.ml,0);
-  const title = '💧 Notificación de prueba';
-  const body = `Si ves esto, las notificaciones funcionan en este navegador. ${p?p.name:''} — ${total} ml hoy.`;
+  const title = tr('💧 Notificación de prueba');
+  const body = (language==='fr'?`Si tu vois ce message, les notifications fonctionnent dans ce navigateur. ${p?p.name:''} — ${total} ml aujourd’hui.`:`Si ves esto, las notificaciones funcionan en este navegador. ${p?p.name:''} — ${total} ml hoy.`);
   if(swRegistration){
     swRegistration.showNotification(title, { body, icon: PWA_ICON, tag: 'water-test' })
       .then(()=>console.log('Notificación de prueba enviada vía SW'))
-      .catch(e=>alert('Error al mostrar notificación vía service worker: '+e.message));
+      .catch(e=>alert(tr('Error al mostrar notificación vía service worker: ')+e.message));
   } else {
     try{
       new Notification(title, { body, icon: PWA_ICON });
     }catch(e){
-      alert('Error al mostrar notificación: '+e.message);
+      alert(tr('Error al mostrar notificación: ')+e.message);
     }
   }
 }
@@ -777,11 +1074,11 @@ function addBottle(){
   if(!addWater(p?p.bottleMl:900))return;
   const btn=document.getElementById('btn-main');
   btn.classList.add('success');
-  btn.querySelector('#btn-main-label').textContent='✓ ¡Registrado!';
+  btn.querySelector('#btn-main-label').textContent=tr('✓ ¡Registrado!');
   setTimeout(()=>{
     btn.classList.remove('success');
     const bml=(getProfile()||{bottleMl:900}).bottleMl;
-    btn.querySelector('#btn-main-label').textContent=`Tomé una botella — ${bml} ml`;
+    btn.querySelector('#btn-main-label').textContent=(language==='fr'?`J’ai bu une bouteille — ${bml} ml`:`Tomé una botella — ${bml} ml`);
   },1400);
 }
 
@@ -799,13 +1096,13 @@ function addWater(ml){
   const entries=todayEntries();
   entries.push({ml,time:now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}),ts:now.getTime()});
   if(!saveToday(entries))return false;
-  lastUndo={day:todayKey(),ts:now.getTime()};clearTimeout(undoTimer);document.getElementById('undo-text').textContent=ml+' ml registrados';document.getElementById('undo-bar').hidden=false;undoTimer=setTimeout(()=>{document.getElementById('undo-bar').hidden=true;lastUndo=null},12000);
+  lastUndo={day:todayKey(),ts:now.getTime()};clearTimeout(undoTimer);document.getElementById('undo-text').textContent=ml+tr(' ml registrados');document.getElementById('undo-bar').hidden=false;undoTimer=setTimeout(()=>{document.getElementById('undo-bar').hidden=true;lastUndo=null},12000);
   const after=entries.reduce((s,e)=>s+e.ml,0);
   render();
   updateGreeting();
   if(before<goal&&after>=goal&&!celebrationShown){
     celebrationShown=true;
-    document.getElementById('undo-text').textContent=ml+' ml · Meta alcanzada';
+    document.getElementById('undo-text').textContent=ml+tr(' ml · Meta alcanzada');
     celebrateMilestone();
   }
   if(!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&(installedAgua()||deviceKind()!=='ios')&&'Notification' in window&&Notification.permission!=='denied')document.getElementById('reminder-invite').hidden=false;
@@ -832,17 +1129,17 @@ function removeEntry(ts){
 //  CELEBRATION
 // ═══════════════════════════════════════════════
 const MESSAGES=[
-  ['🎉','¡Meta cumplida!','Tu cuerpo te lo agradece. Hidratación perfecta hoy.'],
-  ['💧','¡Increíble!','Completaste tu meta de hidratación. ¡Seguí así!'],
-  ['🏆','¡Campeona!','Tu disciplina con el agua es un hábito poderoso.'],
-  ['✨','¡Lo lograste!','Cada célula de tu cuerpo está feliz ahora mismo.'],
-  ['🌊','¡Meta lograda!','El agua es vida — y vos la tomás en serio.'],
+  ['🎉',tr('¡Meta cumplida!'),tr('Tu cuerpo te lo agradece. Hidratación perfecta hoy.')],
+  ['💧',tr('¡Increíble!'),tr('Completaste tu meta de hidratación. ¡Seguí así!')],
+  ['🏆',tr('¡Campeona!'),tr('Tu disciplina con el agua es un hábito poderoso.')],
+  ['✨',tr('¡Lo lograste!'),tr('Cada célula de tu cuerpo está feliz ahora mismo.')],
+  ['🌊',tr('¡Meta lograda!'),tr('El agua es vida — y vos la tomás en serio.')],
 ];
 
 function showCelebration(name){
   const m=MESSAGES[Math.floor(Math.random()*MESSAGES.length)];
   document.getElementById('cel-emoji').textContent=m[0];
-  document.getElementById('cel-title').textContent=name?`¡${name}, ${m[1].replace(/[¡!]/g,'')}!`:m[1];
+  document.getElementById('cel-title').textContent=name?(language==='fr'?`${name}, ${m[1].replace(/!/g,'').trim()} !`:`¡${name}, ${m[1].replace(/[¡!]/g,'')}!`):m[1];
   document.getElementById('cel-msg').textContent=m[2];
   document.getElementById('celebration').classList.add('show');
   spawnConfetti();
@@ -899,7 +1196,7 @@ function calcBestStreak(){
 //  RENDER TODAY
 // ═══════════════════════════════════════════════
 function render(){
-  const name=(getProfile()||{}).name||'';const label=document.getElementById('header-name');label.hidden=!name;label.textContent=name?'Hola, '+name:'';
+  const name=(getProfile()||{}).name||'';const label=document.getElementById('header-name');label.hidden=!name;label.textContent=name?tr('Hola, ')+name:'';
   const p=getProfile(); const goal=p?p.goal:2700;
   const entries=todayEntries();
   const total=entries.reduce((s,e)=>s+e.ml,0);
@@ -907,18 +1204,18 @@ function render(){
   const pct=Math.min(100,Math.round((total/goal)*100));
   const remaining=Math.max(0,goal-total);
 
-  document.getElementById('hero-val').textContent=total.toLocaleString('es');
+  document.getElementById('hero-val').textContent=total.toLocaleString(numberLocale);
   document.getElementById('hero-remaining').textContent=remaining>0
-    ?`Faltan ${remaining.toLocaleString('es')} ml para tu meta`
-    :'¡Meta alcanzada hoy! 🎉';
+    ?(language==='fr'?`Il te reste ${remaining.toLocaleString(numberLocale)} ml avant ton objectif`:`Faltan ${remaining.toLocaleString(numberLocale)} ml para tu meta`)
+    :tr('¡Meta alcanzada hoy! 🎉');
 
   const offset=CIRC*(1-Math.min(1,total/goal));
   document.getElementById('ring-fill').style.strokeDashoffset=offset;
   document.getElementById('ring-fill').style.stroke=pct>=100?'var(--green)':'url(#water-gradient)';document.getElementById('ring-percent').textContent=pct+' %';
-  document.getElementById('ring-pct').textContent=total.toLocaleString('es');
-  document.getElementById('ring-sub').textContent='de '+goal.toLocaleString('es')+' ml';
-  document.getElementById('remaining-compact').textContent=remaining?'Te faltan '+remaining.toLocaleString('es')+' ml':'Meta alcanzada';
-  document.getElementById('streak-compact').textContent=calcStreak()+' días de constancia';
+  document.getElementById('ring-pct').textContent=total.toLocaleString(numberLocale);
+  document.getElementById('ring-sub').textContent='de '+goal.toLocaleString(numberLocale)+' ml';
+  document.getElementById('remaining-compact').textContent=remaining?tr('Te faltan ')+remaining.toLocaleString(numberLocale)+' ml':tr('Meta alcanzada');
+  document.getElementById('streak-compact').textContent=calcStreak()+(language==='fr'&&calcStreak()===1?' jour de régularité':tr(' días de constancia'));
   renderSmart();
 
   document.getElementById('stat-total').textContent=total>=1000
@@ -928,17 +1225,17 @@ function render(){
 
   const list=document.getElementById('log-list');
   if(entries.length===0){
-    list.innerHTML='<div class="log-empty">Sin registros — acercá el chip o tocá el botón</div>';
+    list.innerHTML=tr('<div class="log-empty">Sin registros — acercá el chip o tocá el botón</div>');
   } else {
     list.innerHTML=[...entries].reverse().map(e=>`
       <div class="log-item">
         <div class="log-left"><div class="log-dot"></div>
           <div class="log-info">
-            <span class="log-ml">+${e.ml.toLocaleString('es')} ml</span>
+            <span class="log-ml">+${e.ml.toLocaleString(numberLocale)} ml</span>
             <span class="log-time">${e.time}</span>
           </div>
         </div>
-        <button class="btn-del" onclick="removeEntry(${e.ts})" aria-label="Eliminar">✕</button>
+        <button class="btn-del" onclick="removeEntry(${e.ts})" aria-label="${tr('Eliminar')}">✕</button>
       </div>`).join('');
   }
 }
@@ -973,23 +1270,23 @@ function renderHistory(){
  document.getElementById('hist-sum-pct').textContent=achieved+'/'+keys.length;
  document.getElementById('hist-sum-avg').textContent=avg>=1000?(avg/1000).toFixed(1).replace('.',',')+' L':avg+' ml';
  const chartKeys=keys.slice(-60);
- document.getElementById('hist-chart-label').textContent=histDays===0?'Últimos '+chartKeys.length+' días del historial':'Últimos '+histDays+' días';
+ document.getElementById('hist-chart-label').textContent=histDays===0?tr('Últimos ')+chartKeys.length+tr(' días del historial'):tr('Últimos ')+histDays+tr(' días');
  const max=Math.max(1,...chartKeys.map(k=>Math.max(totalFor(data,k),goalFor(k))));
  document.getElementById('bar-chart').innerHTML=chartKeys.map(k=>{
- const t=totalFor(data,k),done=t>=goalFor(k),date=new Date(k+'T12:00:00'),lbl=chartKeys.length<=7?date.toLocaleDateString('es',{weekday:'short'}):date.getDate()+'/'+(date.getMonth()+1);
+ const t=totalFor(data,k),done=t>=goalFor(k),date=new Date(k+'T12:00:00'),lbl=chartKeys.length<=7?date.toLocaleDateString(numberLocale,{weekday:'short'}):date.getDate()+'/'+(date.getMonth()+1);
  return '<button type="button" class="bar-col chart-day" onclick="openDay(\''+k+'\')" aria-label="'+k+': '+t+' ml"><div class="bar-outer"><div class="bar-inner '+(done?'done':'')+'" style="height:'+Math.round(t/max*100)+'%"></div></div><div class="bar-day">'+lbl+'</div></button>';
  }).join('');
  const list=document.getElementById('hist-list');list.innerHTML=keys.slice().reverse().map(k=>{
  const t=totalFor(data,k),g=goalFor(k),pct=Math.min(100,Math.round(t/g*100)),done=t>=g;
- const label=new Date(k+'T12:00:00').toLocaleDateString('es',{weekday:'long',day:'numeric',month:'short'});
- return '<button type="button" class="hist-day day-button" onclick="openDay(\''+k+'\')"><div class="hist-day-header"><span class="hist-day-date">'+(k===todayKey()?'Hoy · ':'')+label+'</span><span class="hist-day-total '+(done?'done':'')+'">'+t+' ml ›</span></div><div class="hist-bar-bg"><div class="hist-bar-fill '+(done?'done':'')+'" style="width:'+pct+'%"></div></div><div class="hist-meta"><span>'+pct+'% de '+g+' ml</span><span>'+(done?'Meta lograda':t?'Registrado':'Sin registro')+'</span></div></button>';
- }).join('')||'<p class="hist-empty">Todavía no hay registros.</p>';
+ const label=new Date(k+'T12:00:00').toLocaleDateString(numberLocale,{weekday:'long',day:'numeric',month:'short'});
+ return '<button type="button" class="hist-day day-button" onclick="openDay(\''+k+'\')"><div class="hist-day-header"><span class="hist-day-date">'+(k===todayKey()?tr('Hoy · '):'')+label+'</span><span class="hist-day-total '+(done?'done':'')+'">'+t+' ml ›</span></div><div class="hist-bar-bg"><div class="hist-bar-fill '+(done?'done':'')+'" style="width:'+pct+'%"></div></div><div class="hist-meta"><span>'+pct+'% de '+g+' ml</span><span>'+(done?tr('Meta lograda'):t?tr('Registrado'):tr('Sin registro'))+'</span></div></button>';
+ }).join('')||tr('<p class="hist-empty">Todavía no hay registros.</p>');
 }
 let selectedDay=null;
 function validDay(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&k>='1900-01-01'&&k<=todayKey()&&dateKey(new Date(k+'T12:00:00'))===k;}
 function openDay(k){if(!validDay(k))return;selectedDay=k;document.getElementById('edit-date').max=todayKey();document.getElementById('edit-date').value=k;document.getElementById('day-dialog').showModal();renderDay();}
-function renderDay(){const entries=allData()[selectedDay]||[], list=document.getElementById('edit-list');list.replaceChildren();document.getElementById('edit-total').textContent=totalFor(allData(),selectedDay)+' ml registrados';for(const [i,e] of entries.entries()){
- const row=document.createElement('div');row.className='edit-entry';const amount=document.createElement('input');amount.type='number';amount.min=1;amount.max=5000;amount.value=e.ml;amount.setAttribute('aria-label','Cantidad en ml del registro '+(i+1));const time=document.createElement('span');time.textContent=e.time||'';const save=document.createElement('button');save.textContent='Guardar';save.onclick=()=>{if(!amount.reportValidity()||!amount.value)return;changeDay(i,Number(amount.value));};const del=document.createElement('button');del.textContent='Eliminar';del.onclick=()=>{if(confirm('¿Eliminar este registro?'))changeDay(i,null);};row.append(time,amount,save,del);list.append(row);}
+function renderDay(){const entries=allData()[selectedDay]||[], list=document.getElementById('edit-list');list.replaceChildren();document.getElementById('edit-total').textContent=totalFor(allData(),selectedDay)+tr(' ml registrados');for(const [i,e] of entries.entries()){
+ const row=document.createElement('div');row.className='edit-entry';const amount=document.createElement('input');amount.type='number';amount.min=1;amount.max=5000;amount.value=e.ml;amount.setAttribute('aria-label',tr('Cantidad en ml del registro ')+(i+1));const time=document.createElement('span');time.textContent=e.time||'';const save=document.createElement('button');save.textContent=tr('Guardar');save.onclick=()=>{if(!amount.reportValidity()||!amount.value)return;changeDay(i,Number(amount.value));};const del=document.createElement('button');del.textContent=tr('Eliminar');del.onclick=()=>{if(confirm(tr('¿Eliminar este registro?')))changeDay(i,null);};row.append(time,amount,save,del);list.append(row);}
 }
 function changeDay(i,ml){const d=allData(),arr=d[selectedDay]||[];if(!arr[i])return;if(ml===null)arr.splice(i,1);else arr[i].ml=ml;d[selectedDay]=arr;saveAll(d);render();renderHistory();renderDay();}
 function addPast(){const field=document.getElementById('edit-amount');if(!field.value||!field.reportValidity())return;const d=allData(),g=goals();if(!g[selectedDay])g[selectedDay]=goalFor(selectedDay);localStorage.setItem(K_GOALS,JSON.stringify(g));const now=new Date();const ts=selectedDay===todayKey()?now.getTime():new Date(selectedDay+'T12:00:00').getTime();const arr=d[selectedDay]||[];let unique=ts;while(arr.some(e=>e.ts===unique))unique++;arr.push({ml:Number(field.value),time:selectedDay===todayKey()?now.toLocaleTimeString('es-CA',{hour:'2-digit',minute:'2-digit'}):'12:00',ts:unique});d[selectedDay]=arr;saveAll(d);field.value='';render();renderHistory();renderDay();}
@@ -1024,7 +1321,7 @@ async function exportData(){
   });
   const blob=new Blob([JSON.stringify(export_obj,null,2)],{type:'application/json'});
   const filename='agua-historial-'+todayKey()+'.json';
-  if(typeof File!=='undefined'&&navigator.canShare&&navigator.share){const file=new File([blob],filename,{type:'application/json'});try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mi progreso en Agua'});return;}}catch(e){if(e.name==='AbortError')return;}}
+  if(typeof File!=='undefined'&&navigator.canShare&&navigator.share){const file=new File([blob],filename,{type:'application/json'});try{if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:tr('Mi progreso en Agua')});return;}}catch(e){if(e.name==='AbortError')return;}}
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
@@ -1044,12 +1341,12 @@ function importData(event){
  reader.onload=()=>{
  try{
  const parsed=JSON.parse(reader.result),p=parsed.profile,logs=parsed.daily_log,valid=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
- if(!p||!logs||typeof logs!=='object'||Array.isArray(logs)||!valid(p.daily_goal_ml,500,6000)||!valid(p.bottle_ml,50,3000))throw Error('Perfil o historial inválido');
+ if(!p||!logs||typeof logs!=='object'||Array.isArray(logs)||!valid(p.daily_goal_ml,500,6000)||!valid(p.bottle_ml,50,3000))throw Error(tr('Perfil o historial inválido'));
  const newLog={},newGoals={};
  for(const [k,d] of Object.entries(logs)){
- if(!validDay(k)||!d||!Array.isArray(d.entries))throw Error('Fecha o registros inválidos');
+ if(!validDay(k)||!d||!Array.isArray(d.entries))throw Error(tr('Fecha o registros inválidos'));
  const used=new Set();newLog[k]=d.entries.map((e,i)=>{
- if(!e||!valid(e.ml,1,5000)||typeof e.time!=='string'||e.time.length>32||/[<>]/.test(e.time))throw Error('Cantidad u hora inválida');
+ if(!e||!valid(e.ml,1,5000)||typeof e.time!=='string'||e.time.length>32||/[<>]/.test(e.time))throw Error(tr('Cantidad u hora inválida'));
  const parsedTs=parseTimeStringToTs(k,e.time);let ts=Number.isSafeInteger(e.ts)&&e.ts>0&&e.ts<=Date.now()?e.ts:(parsedTs??new Date(k+'T12:00:00').getTime())+i;while(used.has(ts))ts++;used.add(ts);return {ml:e.ml,time:e.time,ts};
  });newGoals[k]=valid(d.goal_ml,500,6000)?d.goal_ml:p.daily_goal_ml;
  }
@@ -1057,11 +1354,11 @@ function importData(event){
  const r=p.reminder,clock=v=>typeof v==='string'&&/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(v);
  const reminder=r&&clock(r.start)&&clock(r.end)&&r.start<r.end?{start:r.start,end:r.end,gap:120}:{start:'07:00',end:'21:00',gap:120};
  const profile={name:typeof p.name==='string'?p.name.slice(0,100):'',goal:p.daily_goal_ml,bottleMl:p.bottle_ml,quick,reminder};
- if(!confirm('Importar '+Object.keys(newLog).length+' días? Se reemplazará el historial actual.'))return;
+ if(!confirm(tr('Importar ')+Object.keys(newLog).length+tr(' días? Se reemplazará el historial actual.')))return;
  const keys=[K_LOG,K_GOALS,K_PROFILE,K_MILESTONES],old=keys.map(k=>localStorage.getItem(k));try{localStorage.setItem(K_LOG,JSON.stringify(newLog));localStorage.setItem(K_GOALS,JSON.stringify(newGoals));localStorage.setItem(K_PROFILE,JSON.stringify(profile));localStorage.setItem(K_MILESTONES,JSON.stringify(Array.isArray(parsed.milestones)?parsed.milestones.filter(n=>MILESTONES.includes(n)):[]));}catch(err){keys.forEach((k,i)=>{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i]);});throw err;}
- lastUndo=null;document.getElementById('undo-bar').hidden=true;document.getElementById('settings-sheet').classList.remove('show');startApp();renderHistory();alert('Historial restaurado.');
- }catch(err){alert('No se pudo importar la copia: '+err.message);}finally{event.target.value='';}
- };reader.onerror=()=>{alert('No se pudo leer la copia.');event.target.value='';};reader.readAsText(file);
+ lastUndo=null;document.getElementById('undo-bar').hidden=true;document.getElementById('settings-sheet').classList.remove('show');startApp();renderHistory();alert(tr('Historial restaurado.'));
+ }catch(err){alert(tr('No se pudo importar la copia: ')+err.message);}finally{event.target.value='';}
+ };reader.onerror=()=>{alert(tr('No se pudo leer la copia.'));event.target.value='';};reader.readAsText(file);
 }
 
 // Intenta convertir "14:32" (formato de hora local guardado en el export)
@@ -1088,7 +1385,7 @@ async function shareDay(){
   const pct=Math.min(100,Math.round((total/p.goal)*100));
   const done=total>=p.goal;
   const streak=calcStreak();
-  const today=new Date().toLocaleDateString('es-CA',{weekday:'long',day:'numeric',month:'long'});
+  const today=new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
 
   const canvas=document.getElementById('share-canvas');
   const ctx=canvas.getContext('2d');
@@ -1109,7 +1406,7 @@ async function shareDay(){
   ctx.fillStyle='rgba(59,158,255,0.85)';
   ctx.font='700 36px -apple-system,system-ui,sans-serif';
   ctx.textAlign='center';
-  ctx.fillText('HIDRATACIÓN DEL DÍA', W/2, 100);
+  ctx.fillText(tr('HIDRATACIÓN DEL DÍA'), W/2, 100);
 
   // Name · date
   ctx.fillStyle='rgba(240,244,255,0.9)';
@@ -1143,13 +1440,13 @@ async function shareDay(){
   ctx.fillText(pct+'%', cx, cy+20);
   ctx.fillStyle='rgba(240,244,255,0.5)';
   ctx.font='34px -apple-system,system-ui,sans-serif';
-  ctx.fillText('de meta', cx, cy+68);
+  ctx.fillText(tr('de meta'), cx, cy+68);
 
   // Stats row
   const stats=[
-    {val:total>=1000?(total/1000).toFixed(1)+' L':total+' ml', lbl:'tomados'},
-    {val:p.goal>=1000?(p.goal/1000).toFixed(1)+' L':p.goal+' ml', lbl:'meta'},
-    {val:streak+' día'+(streak!==1?'s':''), lbl:'racha'},
+    {val:total>=1000?(total/1000).toFixed(1)+' L':total+' ml', lbl:tr('tomados')},
+    {val:p.goal>=1000?(p.goal/1000).toFixed(1)+' L':p.goal+' ml', lbl:tr('meta')},
+    {val:streak+tr(' día')+(streak!==1?'s':''), lbl:tr('racha')},
   ];
   const statW=280, statH=130, statY=670, statGap=30;
   const totalStatW=stats.length*statW+(stats.length-1)*statGap;
@@ -1179,8 +1476,8 @@ async function shareDay(){
       try{
         await navigator.share({
           files:[new File([blob],'mi-hidratacion.png',{type:'image/png'})],
-          title:`Mi hidratación de hoy — ${pct}%`,
-          text:`${p.name} tomó ${total.toLocaleString('es')} ml hoy — ${pct}% de su meta 💧`
+          title:(language==='fr'?`Mon hydratation du jour — ${pct} %`:`Mi hidratación de hoy — ${pct}%`),
+          text:(language==='fr'?`${p.name} a bu ${total.toLocaleString(numberLocale)} ml aujourd’hui — ${pct} % de son objectif 💧`:`${p.name} tomó ${total.toLocaleString(numberLocale)} ml hoy — ${pct}% de su meta 💧`)
         });
       }catch(e){if(e.name!=='AbortError') downloadCanvas(blob);}
     } else {
@@ -1221,6 +1518,7 @@ function switchView(view,btn){
 //  SETTINGS
 // ═══════════════════════════════════════════════
 function openSettings(){
+  document.getElementById('set-language').value=language;
   const p=getProfile()||{};
   document.getElementById('set-name-val').value=p.name||'';
   document.getElementById('set-goal').value=p.goal||2700;
@@ -1235,7 +1533,7 @@ function saveSettings(){
   const p=getProfile()||{};const nameField=document.getElementById('set-name-val');nameField.value=nameField.value.trim();p.name=nameField.value.slice(0,60);
   if(!document.getElementById('set-goal').reportValidity()||!document.getElementById('set-bottle').reportValidity())return;
   const fields=[0,1,2].map(i=>document.getElementById('set-quick-'+i));for(const field of fields){if(!field.value||!field.reportValidity()){field.closest('details').open=true;field.focus();return;}}
-  const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert('El horario debe comenzar antes de terminar, dentro del mismo día.');return;}
+  const start=document.getElementById('set-rem-start').value,end=document.getElementById('set-rem-end').value;if(!start||!end||start>=end){alert(tr('El horario debe comenzar antes de terminar, dentro del mismo día.'));return;}
   p.quick=fields.map(f=>Number(f.value));p.reminder={start,end,gap:120};
   freezeGoals();
   p.goal=Math.min(6000,Math.max(500,parseInt(document.getElementById('set-goal').value)||2700));
@@ -1243,14 +1541,14 @@ function saveSettings(){
   const g=goals();g[todayKey()]=p.goal;localStorage.setItem(K_GOALS,JSON.stringify(g));
   saveProfile(p);
   refreshPreferences();
-  document.getElementById('btn-main-label').textContent=`Tomé una botella — ${p.bottleMl} ml`;
+  document.getElementById('btn-main-label').textContent=(language==='fr'?`J’ai bu une bouteille — ${p.bottleMl} ml`:`Tomé una botella — ${p.bottleMl} ml`);
   document.getElementById('settings-sheet').classList.remove('show');
   celebrationShown=false;
   render();
   updateGreeting();
 }
 function resetAll(){
-  if(!confirm('¿Segura? Esto borra todo tu historial y perfil.')) return;
+  if(!confirm(tr('¿Segura? Esto borra todo tu historial y perfil.'))) return;
   for(const k of [K_LOG,K_PROFILE,K_GOALS,K_NOTIF_ENABLED,K_LAST_NOTIF,K_MILESTONES,"hydro_setup_pending","hydro_reminder_invite","hydro_recent_messages",NFC_LAST])localStorage.removeItem(k);clearNfc(); location.reload();
 }
 document.getElementById('settings-sheet').addEventListener('click',function(e){
@@ -1259,3 +1557,4 @@ document.getElementById('settings-sheet').addEventListener('click',function(e){
 </script>
 </body>
 </html>
+
