@@ -202,15 +202,30 @@
 .smart-progress{text-align:center;margin:0 0 14px;font-size:14px;color:var(--muted);line-height:1.5}.smart-progress #smart-status{font-weight:600;color:#efbd70}.smart-progress #smart-status.on-track{color:#22c98a}.smart-progress #smart-next{font-size:13px;margin-top:4px}.smart-invite{padding:14px;border:1px solid var(--border);border-radius:14px;margin:14px 0}.smart-invite p{font-size:13px;color:var(--muted);margin:8px 0}.smart-invite button{width:100%}
 .install-illustration{text-align:center;margin:0 0 20px}.install-guide{margin:12px 0;font-size:14px;line-height:1.6;color:var(--muted)}.install-guide ol,#install-help ol{padding-left:22px}.install-guide li,#install-help li{margin:8px 0}
 .welcome{text-align:center}.welcome img{margin:0 auto 18px;display:block;border-radius:24px}.welcome .ob-title{font-size:38px}.step-top,.settings-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.step-top{color:var(--muted);font-size:13px}.back-btn{border:1px solid var(--border);background:var(--surface2);color:inherit;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}.settings-heading .sheet-title{margin:0}.step-track{height:4px;border-radius:4px;background:var(--surface2);margin-bottom:24px}.step-track i{display:block;background:var(--blue);height:100%;border-radius:4px}.name-input{width:50%;min-width:0}.header-name{color:var(--muted);font-size:13px}
-.ring-wrap svg{width:210px;height:210px}.ring-bg,.ring-fill{stroke-width:7}.ring-label{gap:1px}.ring-kicker,.ring-percent{font-size:11px;letter-spacing:.08em;color:var(--muted)}.ring-pct{font-size:37px;line-height:1.15}.ring-percent{color:#79c9ff;margin-top:5px}.smart-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}.smart-stage{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px;border-bottom:2px solid var(--surface2);padding:5px 0 9px}.smart-stage strong{font-size:14px;color:inherit}.smart-stage.reached{color:#22c98a;border-color:#22c98a}.smart-stage.upcoming{color:#79c9ff;border-color:#399cf5}.smart-progress #smart-next:not([hidden]){border-radius:10px;background:var(--surface2);padding:9px;color:var(--muted)}.nfc-dialog{text-align:center;max-width:360px}.nfc-art{margin:0 auto 8px}.nfc-dialog h2{font-size:21px}.nfc-amount{color:#79c9ff;font-size:32px;font-weight:700;margin:8px 0}.nfc-dialog .btn-sheet-primary{margin-top:16px;width:100%}.nfc-dialog .btn-ob-ghost{width:100%}.nfc-link{width:100%;padding:10px;border-radius:10px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:13px;margin-bottom:8px}
-.language-field{max-width:240px;margin:0 auto 20px;text-align:left}#set-language{width:auto;min-width:120px} html[lang="fr"] .btn-main{font-size:clamp(14px,4vw,18px)}
+.ring-wrap svg{width:210px;height:210px}.ring-bg,.ring-fill{stroke-width:7}.ring-label{gap:1px}.ring-kicker,.ring-percent{font-size:11px;letter-spacing:.08em;color:var(--muted)}.ring-pct{font-size:37px;line-height:1.15}.ring-percent{color:#79c9ff;margin-top:5px}.smart-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;gap:6px}.smart-stage{display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:12px;border-bottom:2px solid var(--surface2);padding:5px 0 9px}.smart-stage strong{font-size:14px;color:inherit}.smart-stage.reached{color:#22c98a;border-color:#22c98a}.smart-stage.upcoming{color:#79c9ff;border-color:#399cf5}.smart-progress #smart-next:not([hidden]){color:var(--muted);font-size:12px;line-height:1.4;margin:6px 0 0}.nfc-dialog{text-align:center;max-width:360px}.nfc-art{margin:0 auto 8px}.nfc-dialog h2{font-size:21px}.nfc-amount{color:#79c9ff;font-size:32px;font-weight:700;margin:8px 0}.nfc-dialog .btn-sheet-primary{margin-top:16px;width:100%}.nfc-dialog .btn-ob-ghost{width:100%}.nfc-link{width:100%;padding:10px;border-radius:10px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:13px;margin-bottom:8px}
+.language-field{margin:0 auto 20px;text-align:center;max-width:360px}
+.language-label{font-size:13px;color:var(--muted);margin-bottom:10px}
+.language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.language-card{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:12px 8px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.language-flag{font-size:24px;line-height:1}
+.language-card[aria-pressed="true"]{background:var(--blue-dim);border-color:var(--blue);color:#79c9ff}
+.header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:9px}
+.header-meta{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.header-meta #header-name{min-width:0;overflow-wrap:anywhere;font-size:clamp(15px,4vw,17px);font-weight:600;color:var(--text);line-height:1.3}
+.header-meta #header-date{margin-left:auto;text-align:right;flex-shrink:0;font-size:12px;color:var(--muted);line-height:1.3}
+.tab-bar{padding-top:.8rem}
+.hist-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.8rem}
+.hist-heading .hist-title{margin:0}
+.hist-date-action{background:none;border:0;color:#79c9ff;font:inherit;font-size:clamp(12px,3.2vw,14px);font-weight:500;min-height:44px;padding:6px 0;cursor:pointer;text-align:right;flex-shrink:0;display:flex;align-items:center;gap:5px}
+@media(max-width:340px){.language-card{gap:5px;font-size:13px}.header-meta #header-date{font-size:11px}}
+#set-language{width:auto;min-width:120px} html[lang="fr"] .btn-main{font-size:clamp(14px,4vw,18px)}
 </style>
 </head>
 <body>
 
 <!-- ══ ONBOARDING ══ -->
 <div id="onboarding"><div class="ob-wrap">
-<section id="setup-welcome" class="welcome"><img src="./icons/agua.svg" alt="" width="100" height="100"><h1 class="ob-title">Agua</h1><p class="ob-sub">Hidrátate mejor, sin complicarte.</p><div class="ob-field language-field"><label for="welcome-language">Idioma / Langue</label><select id="welcome-language" onchange="chooseLanguage(this.value)"><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option></select></div><button class="btn-ob" onclick="showStep('person')">Comenzar</button><button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)"></section>
+<section id="setup-welcome" class="welcome"><img src="./icons/agua.svg" alt="" width="100" height="100"><h1 class="ob-title">Agua</h1><p class="ob-sub">Hidrátate mejor, sin complicarte.</p><div class="language-field"><p class="language-label" id="welcome-language-label">Idioma / Langue</p><div class="language-options" role="group" aria-labelledby="welcome-language-label"><button type="button" class="language-card" data-language="es" lang="es" aria-pressed="true" onclick="chooseLanguage('es')"><span class="language-flag" aria-hidden="true">🇪🇸</span><span>Español</span></button><button type="button" class="language-card" data-language="fr" lang="fr" aria-pressed="false" onclick="chooseLanguage('fr')"><span class="language-flag" aria-hidden="true">🇨🇦</span><span>Français</span></button></div></div><button class="btn-ob" onclick="showStep('person')">Comenzar</button><button class="btn-ob-ghost" onclick="document.getElementById('import-file-input-ob').click()">Recuperar mi progreso</button><input type="file" id="import-file-input-ob" accept=".json,application/json" hidden onchange="importData(event)"></section>
 <section id="setup-person" hidden><div class="step-top"><button class="back-btn" onclick="showStep('welcome')" aria-label="Volver">←</button><span>Paso 1 de 4</span></div><div class="step-track"><i style="width:25%"></i></div><h1 class="ob-title">Cuéntanos sobre ti</h1><div class="ob-fields"><div class="ob-field"><label for="ob-name">¿Cómo te llamas?</label><input id="ob-name" type="text" maxlength="60" required autocomplete="nickname" placeholder="Tu nombre o apodo"></div>
 <div class="ob-field"><label for="ob-sex">Sexo (para la estimación)</label><select id="ob-sex" required><option value="">Seleccionar</option><option value="0">Femenino</option><option value="1">Masculino</option><option value="0.5">Prefiero no decirlo</option></select></div><div class="ob-field"><label for="ob-activity">Actividad habitual</label><select id="ob-activity"><option value="1.5">Baja · Mayormente sentado</option><option value="1.75" selected>Moderada · Vida activa</option><option value="2">Alta · Actividad frecuente</option></select></div></div><button class="btn-ob" onclick="continuePerson()">Continuar</button></section>
 <section id="setup-body" hidden><div class="step-top"><button class="back-btn" onclick="showStep('person')" aria-label="Volver">←</button><span>Paso 2 de 4</span></div><div class="step-track"><i style="width:50%"></i></div><h1 class="ob-title">Conozcamos tus necesidades</h1><p class="ob-sub">Estos datos ayudan a estimar tu meta. Se quedan en tu dispositivo.</p><div class="ob-fields"><div class="ob-field"><label for="ob-age">Edad (años)</label><input id="ob-age" type="number" min="18" max="100" step="1" inputmode="numeric" required></div><div class="ob-field"><label for="ob-weight">Peso (kg)</label><input id="ob-weight" type="number" min="30" max="250" step="any" inputmode="decimal" required></div></div><button class="btn-ob" onclick="personalizeGoal()">Continuar</button><button class="btn-ob-ghost" onclick="skipPersonalization()">Usar una meta sin estimación</button></section>
@@ -234,9 +249,12 @@
   <div class="header">
     <div class="header-left">
       <h1>💧 Agua</h1>
-      <p id="header-date">cargando...</p><p id="header-name" class="header-name" hidden></p>
     </div>
     <button class="btn-settings" onclick="openSettings()" aria-label="Ajustes">⚙️</button>
+    <div class="header-meta">
+      <p id="header-name" class="header-name" hidden></p>
+      <p id="header-date">cargando...</p>
+    </div>
   </div>
 
   <div class="tab-bar">
@@ -306,7 +324,7 @@
 
   <!-- HISTORY -->
   <div id="view-history" class="view">
-    <p class="hist-title">Tu progreso</p><button class="btn-sheet-secondary" onclick="openDay(todayKey())">Consultar o corregir un día</button>
+    <div class="hist-heading"><h2 class="hist-title">Tu progreso</h2><button type="button" class="hist-date-action" onclick="openDay(todayKey())" aria-label="Consultar o corregir un día"> <span>Elegir fecha</span></button></div>
 
     <div class="hist-summary">
       <div class="hist-sum-card"><div class="hist-sum-val" id="hist-sum-days">0</div><div class="hist-sum-lbl">días del período</div></div>
@@ -368,7 +386,7 @@
       <button class="btn-sheet-secondary" onclick="exportData()">Guardar una copia de mi progreso</button>
       <button class="btn-sheet-secondary" onclick="document.getElementById('import-file-input').click()">Recuperar mi progreso</button>
       <input type="file" id="import-file-input" accept="application/json,.json" style="display:none" onchange="importData(event)">
-      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.7</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
+      <button class="btn-reset" onclick="resetAll()">Borrar mis datos</button><p class="goal-note">Agua · Versión 1.7.1</p><button class="btn-sheet-secondary" onclick="updateAgua()">Buscar actualizaciones</button><p id="update-status" class="goal-note" role="status"></p>
     </div>
   </div>
 </div>
@@ -451,6 +469,7 @@ const FR = {
   "Registro de hoy": "Journal du jour",
   "Tu progreso": "Ta progression",
   "Consultar o corregir un día": "Consulter ou modifier une journée",
+  "Elegir fecha": "Choisir une date",
   "días del período": "jours de la période",
   "mejor racha del período": "meilleure série de la période",
   "días con meta": "jours avec objectif atteint",
@@ -490,7 +509,7 @@ const FR = {
   "Guardar cambios": "Enregistrer les modifications",
   "Guardar una copia de mi progreso": "Sauvegarder ma progression",
   "Borrar mis datos": "Effacer mes données",
-  "Agua · Versión 1.7": "Agua · Version 1.7",
+  "Agua · Versión 1.7.1": "Agua · Version 1.7.1",
   "Buscar actualizaciones": "Rechercher des mises à jour",
   "¿Terminaste tu botella?": "Tu as terminé ta bouteille ?",
   "Agrega esta cantidad a tu progreso de hoy.": "Ajoute cette quantité à ta progression du jour.",
@@ -654,7 +673,7 @@ function chooseLanguage(value){
 }
 function localizeInterface(){
   document.documentElement.lang=language;
-  document.getElementById('welcome-language').value=language;
+  document.querySelectorAll('.language-card').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
   document.getElementById('set-language').value=language;
   if(language==='fr')document.querySelector('link[rel="manifest"]').href='manifest-fr.json';
   if(language!=='fr')return;
@@ -824,12 +843,12 @@ document.getElementById('nfc-dialog').addEventListener('cancel',clearNfc);
 function refreshNfcLink(){const ml=parseNfcAmount(document.getElementById('nfc-capacity').value),out=document.getElementById('nfc-link');const u=new URL('./',location.href);if(ml){u.searchParams.set('add',String(ml));u.searchParams.set('source','nfc');}out.value=ml?u.href:'';document.getElementById('nfc-copy').disabled=!ml;document.getElementById('nfc-copy-status').textContent='';}
 async function copyNfcLink(){const input=document.getElementById('nfc-link'),status=document.getElementById('nfc-copy-status');if(!input.value)return;try{await navigator.clipboard.writeText(input.value);status.textContent=tr('Enlace copiado.');}catch{input.focus();input.select();status.textContent=tr('Selecciona y copia el enlace.');}}
 captureNfc();
+function formatHeaderDate(){return new Date().toLocaleDateString(locale,{weekday:'short',day:'numeric',month:'short'});}
 function startApp(){
   document.getElementById('onboarding').style.display='none';
   document.getElementById('app').style.display='block';
   const p=getProfile(); if(!p) return;
-  document.getElementById('header-date').textContent=
-    new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById('header-date').textContent=formatHeaderDate();
   document.getElementById('btn-main-label').textContent=(language==='fr'?`J’ai bu une bouteille — ${p.bottleMl||900} ml`:`Tomé una botella — ${p.bottleMl||900} ml`);
   freezeGoals();
   refreshPreferences();
@@ -841,7 +860,7 @@ function startApp(){
   if(todayEntries().length&&!notifEnabled()&&!localStorage.getItem('hydro_reminder_invite')&&installedAgua()&&'Notification' in window&&Notification.permission!=='denied')document.getElementById('reminder-invite').hidden=false;
 }
 
-let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=new Date().toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'});render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
+let displayedDay=todayKey();function refreshDay(){if(!getProfile()||displayedDay===todayKey())return;displayedDay=todayKey();celebrationShown=false;document.getElementById('header-date').textContent=formatHeaderDate();render();updateGreeting();if(document.getElementById('view-history').classList.contains('active'))renderHistory();}document.addEventListener('visibilitychange',refreshDay);setInterval(()=>{refreshDay();if(getProfile())renderSmart();},30000);
 window.addEventListener('load',()=>{
  if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
   const p=getProfile();
@@ -1557,4 +1576,3 @@ document.getElementById('settings-sheet').addEventListener('click',function(e){
 </script>
 </body>
 </html>
-
