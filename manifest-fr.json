@@ -1,0 +1,21 @@
+{
+  "name": "Agua — Hydratation quotidienne",
+  "short_name": "Agua",
+  "description": "Suivi personnalisé de ton hydratation avec rappels",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/agua.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "lang": "fr-CA"
+}
